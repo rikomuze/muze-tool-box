@@ -548,6 +548,18 @@
       "url": "https://mazzel.tokyo/",
       "note": "FC限定。11/26放送回。",
       "source": "MUZEUM公式アーカイブ画面（ユーザー提供）"
+    },
+    {
+      "id": "venue101-20261128-nhk-one",
+      "short": "Venue101 MAZZEL 見逃し",
+      "title": "NHK「Venue101」11/28放送 MAZZEL出演 見逃し配信期限",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "NHK ONE",
+      "end": "2026-12-05T23:30:00+09:00",
+      "url": "https://www.web.nhk/tv/an/venue101/pl/series-tep-WX1N9WR8GY/ep/53KSSRMYZ1",
+      "note": "11/28(土)23:00〜23:30放送。12/5(土)23:30配信終了（NHK公式画面で確認）。",
+      "source": "NHK ONE 当該回配信画面（ユーザー提供）"
     }
   ]
 }
