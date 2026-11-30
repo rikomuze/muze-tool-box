@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -560,6 +560,21 @@
       "url": "https://www.web.nhk/tv/an/venue101/pl/series-tep-WX1N9WR8GY/ep/53KSSRMYZ1",
       "note": "11/28(土)23:00〜23:30放送。12/5(土)23:30配信終了（NHK公式画面で確認）。",
       "source": "NHK ONE 当該回配信画面（ユーザー提供）"
+    },
+    {
+      "id": "fanmeet-vol2-dec-late-goods-line-20261202",
+      "short": "ファンミ12月後半 グッズ整理券",
+      "title": "MAZZEL 2nd Fan Meeting Vol.2 12月後半公演 グッズ先行販売整理券 抽選申込締切",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "ファンミ",
+      "start": "2026-11-30T20:00:00+09:00",
+      "end": "2026-12-02T23:59:00+09:00",
+      "resultAt": "2026-12-04T15:00:00+09:00",
+      "resultNote": "整理券抽選結果発表予定",
+      "url": "https://lin.ee/zIxZOKU",
+      "note": "対象：12/7福岡（11:00〜）、12/11愛知、12/15香川、12/16高知、12/21静岡（各13:00〜）、12/23熊本（12:00〜）。販売開始は予定。LINE「BMSG 整理券」で無料抽選。先行販売は当日の公演チケット所持者のみ。複数枠申込可、当選は1公演1枚まで。福岡は昼夜通しの場外販売。開演後（2公演日は夜の部）からチケットなしのMUZEUM会員も購入可。公式詳細：https://mazzel.tokyo/tour/play_at_the_muzeum2/news/107/",
+      "source": "MAZZEL公式 2026/11/30 会場販売のお知らせ（提供PDF）"
     }
   ]
 }
