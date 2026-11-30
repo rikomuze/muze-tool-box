@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-11-30",
   "items": [
     {
       "id": "eiki-20261022-onemorning-catchup",
@@ -160,11 +160,12 @@
       "station": "東海テレビ・フジテレビ系全国ネット",
       "start": "2026-12-05T23:40:00+09:00",
       "url": "https://www.tokai-tv.com/saiseinouzume/",
-      "note": "最終回にEIKIがカメオ出演。放送終了時刻・出演時間帯は未発表。",
-      "source": "MAZZEL公式X（ユーザー提供画像・2026/11/7）",
+      "note": "最終回にEIKIがカメオ出演。",
+      "source": "MAZZEL公式週間スケジュール（2026/11/30）",
       "category": "tv",
       "flow": "watch",
-      "tag": "再生のウズメ EIKI カメオ"
+      "tag": "再生のウズメ EIKI カメオ",
+      "airEnd": "2026-12-06T00:30:00+09:00"
     },
     {
       "id": "eiki-20261113-arinoya2-fuji",
@@ -192,6 +193,19 @@
       "url": "https://tver.jp/episodes/epx4q9bfdy?utm_source=x&utm_medium=social&utm_campaign=official_mp",
       "source": "TVer当該回ページ（ユーザー提供画像・2026/11/13）",
       "note": "11/12(木)放送分。EIKI副店長出演、ゲスト：安田大サーカス・クロちゃん。TVerで見逃し配信中。11/13時点の表示は『配信終了まで1週間以上』で、正確な配信終了日時は未確認。開始日時は放送日を示す仮置き（放送開始時刻ではない）。"
+    },
+    {
+      "id": "eiki-20261130-arinoya3",
+      "short": "有野屋書店2号店 #3",
+      "title": "FOD「有野屋書店 2号店」#3 EIKI出演",
+      "category": "stream",
+      "station": "FOD",
+      "flow": "watch",
+      "tag": "有野屋書店",
+      "start": "2026-11-30T18:00:00+09:00",
+      "url": "https://fod.fujitv.co.jp/title/502r/",
+      "source": "MAZZEL公式週間スケジュール（2026/11/30）",
+      "note": "第3回配信開始。視聴期限未発表。"
     }
   ]
 }
