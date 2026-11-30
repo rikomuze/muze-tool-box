@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -761,6 +761,30 @@
       "url": "https://www.tv-asahi.co.jp/music/",
       "note": "MAZZEL出演決定。個別出演時刻は未発表。",
       "source": "MAZZEL公式X（ユーザー提供画像・11/27）"
+    },
+    {
+      "id": "app-20261228-mtv-mazzel-starglow",
+      "short": "MAZZEL × STARGLOW特番（再放送）",
+      "title": "MAZZEL × STARGLOW Special -Heading to BMSG FES'26-",
+      "media": "tv",
+      "station": "MTV",
+      "start": "2026-12-28T12:30:00+09:00",
+      "airEnd": "2026-12-28T13:00:00+09:00",
+      "url": "https://www.mtvjapan.com/music/programs/202612-018",
+      "note": "アンコール放送。両グループの独占インタビュー。",
+      "source": "MTV公式発表（2026/11/30） https://prtimes.jp/main/html/rd/p/000000063.000149509.html"
+    },
+    {
+      "id": "app-20261228-mtv-bmsg-backstage",
+      "short": "BMSG FES'26 舞台裏特番（初回）",
+      "title": "BMSG FES'26 Special -Backstage Interview-",
+      "media": "tv",
+      "station": "MTV",
+      "start": "2026-12-28T15:30:00+09:00",
+      "airEnd": "2026-12-28T16:00:00+09:00",
+      "url": "https://www.mtvjapan.com/music/programs/202612-094",
+      "note": "初回放送。MAZZEL出演、独占インタビューとライブ映像。",
+      "source": "MTV公式発表（2026/11/30） https://prtimes.jp/main/html/rd/p/000000063.000149509.html"
     }
   ]
 }
