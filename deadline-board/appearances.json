@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-30",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -692,6 +692,41 @@
       "source": "MAZZEL公式X（ユーザー提供・2026/11/21）"
     },
     {
+      "id": "app-20261130-arinoya3",
+      "short": "有野屋書店2号店 #3 EIKI",
+      "title": "FOD「有野屋書店 2号店」#3 配信 EIKI出演",
+      "media": "stream",
+      "station": "FOD",
+      "start": "2026-11-30T18:00:00+09:00",
+      "url": "https://fod.fujitv.co.jp/title/502r/",
+      "note": "EIKI出演",
+      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像・2026/11/30）"
+    },
+    {
+      "id": "app-20261204-duo-mission",
+      "short": "MAZZEL DUO MISSION 地上波",
+      "title": "MAZZEL DUO MISSION（声優＆タップダンス回）",
+      "media": "tv",
+      "station": "フジテレビ",
+      "start": "2026-12-04T01:25:00+09:00",
+      "url": "https://bangumi.org/",
+      "note": "12/3（木）25:25〜26:25。シーズン2 #3（声優＆タップダンス回）。",
+      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像・2026/11/30）",
+      "airEnd": "2026-12-04T02:25:00+09:00"
+    },
+    {
+      "id": "app-20261205-talkabout-kairyu",
+      "short": "TALK ABOUT KAIRYU",
+      "title": "TBSラジオ「TALK ABOUT」KAIRYU生出演",
+      "media": "radio",
+      "station": "TBSラジオ",
+      "start": "2026-12-05T22:00:00+09:00",
+      "airEnd": "2026-12-05T23:30:00+09:00",
+      "url": "https://www.tbsradio.jp/talk/",
+      "note": "生出演",
+      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像・2026/11/30）"
+    },
+    {
       "id": "app-20261205-saiseinouzume-eiki",
       "short": "再生のウズメ EIKI カメオ",
       "title": "東海テレビ・フジテレビ系全国ネット「再生のウズメ」最終回 EIKI カメオ出演",
@@ -700,7 +735,8 @@
       "start": "2026-12-05T23:40:00+09:00",
       "url": "https://www.tokai-tv.com/saiseinouzume/",
       "note": "最終回にカメオ出演",
-      "source": "MAZZEL公式X（ユーザー提供画像・2026/11/7）"
+      "source": "MAZZEL公式X（ユーザー提供画像・2026/11/7）",
+      "airEnd": "2026-12-06T00:30:00+09:00"
     },
     {
       "id": "app-20261207-mazzel-switch",
@@ -725,17 +761,6 @@
       "url": "https://www.tv-asahi.co.jp/music/",
       "note": "MAZZEL出演決定。個別出演時刻は未発表。",
       "source": "MAZZEL公式X（ユーザー提供画像・11/27）"
-    },
-    {
-      "id": "app-20261204-duo-mission",
-      "short": "MAZZEL DUO MISSION 地上波",
-      "title": "MAZZEL DUO MISSION（声優＆タップダンス回）",
-      "media": "tv",
-      "station": "フジテレビ",
-      "start": "2026-12-04T01:25:00+09:00",
-      "url": "https://bangumi.org/",
-      "note": "12/3（木）25:25〜。終了時刻未確認。",
-      "source": "ユーザー提供のGガイド紹介投稿画像"
     }
   ]
 }
