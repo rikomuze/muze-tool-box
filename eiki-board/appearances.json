@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "items": [
     {
       "id": "eiki-20261022-onemorning-catchup",
@@ -196,16 +196,17 @@
     },
     {
       "id": "eiki-20261130-arinoya3",
-      "short": "有野屋書店2号店 #3",
-      "title": "FOD「有野屋書店 2号店」#3 EIKI出演",
+      "short": "有野屋書店2号店 #3 FOD",
+      "title": "有野屋書店 2号店 第3回（EIKI出演）FOD配信",
       "category": "stream",
       "station": "FOD",
       "flow": "watch",
       "tag": "有野屋書店",
       "start": "2026-11-30T18:00:00+09:00",
-      "url": "https://fod.fujitv.co.jp/title/502r/",
-      "source": "MAZZEL公式週間スケジュール（2026/11/30）",
-      "note": "第3回配信開始。視聴期限未発表。"
+      "url": "https://fod.fujitv.co.jp/title/502r/502r110004/?waad=f0ByQZkP",
+      "source": "FOD当該回ページ（ユーザー提供画像）",
+      "note": "ゲスト：キャイ〜ン・天野ひろゆき。47分。配信終了日時はFOD表示で確認。",
+      "end": "2026-12-15T23:59:00+09:00"
     }
   ]
 }
