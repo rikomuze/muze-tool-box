@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "items": [
     {
       "id": "eiki-20261022-onemorning-catchup",
@@ -207,6 +207,18 @@
       "source": "FOD当該回ページ（ユーザー提供画像）",
       "note": "ゲスト：キャイ〜ン・天野ひろゆき。47分。配信終了日時はFOD表示で確認。",
       "end": "2026-12-15T23:59:00+09:00"
+    },
+    {
+      "id": "eiki-20261204-birthday-live",
+      "short": "EIKI BIRTHDAY LIVE",
+      "title": "MUZEUM EIKI BIRTHDAY LIVE 生配信",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "誕生日",
+      "station": "MUZEUM",
+      "start": "2026-12-04T16:40:00+09:00",
+      "note": "FC限定生配信。開始時間は前後する可能性あり。MAZZEL全員の出演はなし。出演メンバーは後日案内。個別配信URL・終了時刻未発表。",
+      "source": "MUZEUM公式告知（ユーザー提供画像・2026/12/2）"
     }
   ]
 }
