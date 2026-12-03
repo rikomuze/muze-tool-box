@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-04",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -500,18 +500,6 @@
       "url": "https://lin.ee/zIxZOKU",
       "note": "対象：11/25兵庫（19:00以降）、12/1埼玉（18:00以降）、12/4栃木（18:00以降）。開演後販売の整理券（LINE無料抽選）。公演チケットなしでも申込可。購入はMUZEUM会員限定。複数枠申込可、当選は1公演1枚まで。整理券所持者の案内終了後、整理券なしの方への販売を予定。",
       "source": "MAZZEL公式 2026/11/20 開演後会場販売のお知らせ"
-    },
-    {
-      "id": "muzeum-archive-20261126",
-      "short": "MUZEUM館内放送（NAOYA・SEITO）",
-      "title": "MUZEUM館内放送 11/26 NAOYA・SEITO アーカイブ公開期限",
-      "category": "stream",
-      "flow": "watch",
-      "tag": "アーカイブ",
-      "end": "2026-12-03T23:59:00+09:00",
-      "url": "https://mazzel.tokyo/",
-      "note": "FC限定。11/26放送回。",
-      "source": "MUZEUM公式アーカイブ画面（ユーザー提供）"
     },
     {
       "id": "venue101-20261128-nhk-one",
