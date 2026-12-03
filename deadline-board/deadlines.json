@@ -554,6 +554,18 @@
       "resultAt": "2027-01-15T15:00:00+09:00",
       "note": "2/20(土) USJ グラマシーパーク特設会場。開場10:00、開演11:15〜12:15。パーク入場券付きライブチケットのみ。年パス所持者も購入必要。申込URLは受付開始前のため未確認。",
       "source": "USJ公式・MUZEUM先行案内（ユーザー提供画像、2026/12/2）"
+    },
+    {
+      "id": "duo-mission-s2-03-tver-20261204",
+      "short": "DUO MISSION S2 第3回 見逃し",
+      "title": "MAZZEL DUO MISSION シーズン2 第3回 MAZZELが声優とタップダンスに挑戦！",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "end": "",
+      "url": "https://tver.jp/episodes/ep9td8jtlc",
+      "note": "配信期限未定（TVer表示：終了まで1週間以上）。12/3(木)深夜放送。",
+      "source": "TVer当該回配信画面（ユーザー提供）"
     }
   ]
 }
