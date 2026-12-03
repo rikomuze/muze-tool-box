@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-04",
   "items": [
     {
       "id": "eiki-20261022-onemorning-catchup",
@@ -210,15 +210,15 @@
     },
     {
       "id": "eiki-20261204-birthday-live",
-      "short": "EIKI BIRTHDAY LIVE",
-      "title": "MUZEUM EIKI BIRTHDAY LIVE 生配信",
+      "short": "EIKI BIRTHDAY LIVE（EIKI・NAOYA）",
+      "title": "MUZEUM EIKI BIRTHDAY LIVE 生配信（EIKI・NAOYA）",
       "category": "stream",
       "flow": "watch",
       "tag": "誕生日",
       "station": "MUZEUM",
       "start": "2026-12-04T16:40:00+09:00",
-      "note": "FC限定生配信。開始時間は前後する可能性あり。MAZZEL全員の出演はなし。出演メンバーは後日案内。個別配信URL・終了時刻未発表。",
-      "source": "MUZEUM公式告知（ユーザー提供画像・2026/12/2）"
+      "note": "FC限定生配信。出演：EIKI・NAOYA。開始時間は前後する可能性あり。個別視聴URL・終了時刻未確認。",
+      "source": "MUZEUM公式視聴用告知（ユーザー提供画像・2026/12/3）"
     }
   ]
 }
