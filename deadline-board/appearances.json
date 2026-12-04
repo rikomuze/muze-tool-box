@@ -715,6 +715,26 @@
       "airEnd": "2026-12-04T02:25:00+09:00"
     },
     {
+      "id": "app-20261204-muzeum-ryuki-hayato",
+      "short": "MUZEUM館内放送（RYUKI・HAYATO）",
+      "title": "MUZEUM館内放送（RYUKI・HAYATO）",
+      "media": "stream",
+      "station": "MUZEUM",
+      "start": "2026-12-04T16:00:00+09:00",
+      "note": "FC限定。開始時間は前後する可能性あり。個別視聴URL・終了時刻未確認。",
+      "source": "MUZEUM公式視聴用告知（ユーザー提供画像・2026/12/3）"
+    },
+    {
+      "id": "eiki-20261204-birthday-live",
+      "short": "EIKI BIRTHDAY LIVE（EIKI・NAOYA）",
+      "title": "MUZEUM EIKI BIRTHDAY LIVE 生配信（EIKI・NAOYA）",
+      "media": "stream",
+      "station": "MUZEUM",
+      "start": "2026-12-04T16:40:00+09:00",
+      "note": "FC限定生配信。出演：EIKI・NAOYA。開始時間は前後する可能性あり。個別視聴URL・終了時刻未確認。",
+      "source": "MUZEUM公式視聴用告知（ユーザー提供画像・2026/12/3）"
+    },
+    {
       "id": "app-20261205-talkabout-kairyu",
       "short": "TALK ABOUT KAIRYU",
       "title": "TBSラジオ「TALK ABOUT」KAIRYU生出演",
@@ -751,6 +771,17 @@
       "source": "MUSIC ON! TV 公式番組ページ"
     },
     {
+      "id": "app-20261223-dreamfestival-digest",
+      "short": "ドリフェス2026 ダイジェスト",
+      "title": "15th Anniversary テレビ朝日ドリームフェスティバル2026 ダイジェスト",
+      "media": "tv",
+      "station": "テレビ朝日（関東ローカル）",
+      "start": "2026-12-23T00:45:00+09:00",
+      "airEnd": "2026-12-23T01:45:00+09:00",
+      "note": "12/22(火)深夜24:45〜25:45。3日間のライブと舞台裏のダイジェスト。告知にMAZZELの記載あり。放送演目は未確定。",
+      "source": "ユーザー提供の告知画像（2026/12/4）"
+    },
+    {
       "id": "app-20261225-mstation-superlive",
       "short": "Mステ SUPERLIVE 2026 MAZZEL",
       "title": "テレビ朝日「ミュージックステーション SUPERLIVE 2026」MAZZEL出演",
@@ -785,26 +816,6 @@
       "url": "https://www.mtvjapan.com/music/programs/202612-094",
       "note": "初回放送。MAZZEL出演、独占インタビューとライブ映像。",
       "source": "MTV公式発表（2026/11/30） https://prtimes.jp/main/html/rd/p/000000063.000149509.html"
-    },
-    {
-      "id": "eiki-20261204-birthday-live",
-      "short": "EIKI BIRTHDAY LIVE（EIKI・NAOYA）",
-      "title": "MUZEUM EIKI BIRTHDAY LIVE 生配信（EIKI・NAOYA）",
-      "media": "stream",
-      "station": "MUZEUM",
-      "start": "2026-12-04T16:40:00+09:00",
-      "note": "FC限定生配信。出演：EIKI・NAOYA。開始時間は前後する可能性あり。個別視聴URL・終了時刻未確認。",
-      "source": "MUZEUM公式視聴用告知（ユーザー提供画像・2026/12/3）"
-    },
-    {
-      "id": "app-20261204-muzeum-ryuki-hayato",
-      "short": "MUZEUM館内放送（RYUKI・HAYATO）",
-      "title": "MUZEUM館内放送（RYUKI・HAYATO）",
-      "media": "stream",
-      "station": "MUZEUM",
-      "start": "2026-12-04T16:00:00+09:00",
-      "note": "FC限定。開始時間は前後する可能性あり。個別視聴URL・終了時刻未確認。",
-      "source": "MUZEUM公式視聴用告知（ユーザー提供画像・2026/12/3）"
     }
   ]
 }
