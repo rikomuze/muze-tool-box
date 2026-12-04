@@ -140,6 +140,19 @@
       "xUrl": "https://x.com/mazzel_official/status/2114533355597508669"
     },
     {
+      "id": "eiki-20261112-arinoya-tver",
+      "short": "有野屋書店2号店 TVer見逃し",
+      "title": "フジテレビ「有野屋書店2号店」11/12放送分 EIKI副店長／ゲスト 安田大サーカス・クロちゃん TVer見逃し",
+      "category": "stream",
+      "station": "TVer",
+      "flow": "watch",
+      "tag": "有野屋書店",
+      "start": "2026-11-12T00:00:00+09:00",
+      "url": "https://tver.jp/episodes/epx4q9bfdy?utm_source=x&utm_medium=social&utm_campaign=official_mp",
+      "source": "TVer当該回ページ（ユーザー提供画像・2026/11/13）",
+      "note": "11/12(木)放送分。EIKI副店長出演、ゲスト：安田大サーカス・クロちゃん。TVerで見逃し配信中。11/13時点の表示は『配信終了まで1週間以上』で、正確な配信終了日時は未確認。開始日時は放送日を示す仮置き（放送開始時刻ではない）。"
+    },
+    {
       "id": "eiki-20261112-dayday-eiki",
       "short": "DayDay. EIKI 生出演",
       "title": "日本テレビ「DayDay.」EIKI 生出演",
@@ -154,20 +167,6 @@
       "tag": "DayDay. EIKI 生出演"
     },
     {
-      "id": "eiki-20261205-saiseinouzume-eiki",
-      "short": "再生のウズメ EIKI カメオ",
-      "title": "東海テレビ・フジテレビ系全国ネット「再生のウズメ」最終回 EIKI カメオ出演",
-      "station": "東海テレビ・フジテレビ系全国ネット",
-      "start": "2026-12-05T23:40:00+09:00",
-      "url": "https://www.tokai-tv.com/saiseinouzume/",
-      "note": "最終回にEIKIがカメオ出演。",
-      "source": "MAZZEL公式週間スケジュール（2026/11/30）",
-      "category": "tv",
-      "flow": "watch",
-      "tag": "再生のウズメ EIKI カメオ",
-      "airEnd": "2026-12-06T00:30:00+09:00"
-    },
-    {
       "id": "eiki-20261113-arinoya2-fuji",
       "short": "有野屋書店2号店 EIKI 地上波",
       "title": "フジテレビ「有野屋書店2号店」EIKI出演（副店長）",
@@ -180,19 +179,6 @@
       "url": "https://www.fujitv.co.jp/b_hp/arinoya/",
       "note": "11/12(木)深夜26:15〜26:45＝11/13(金)2:15〜2:45。EIKIが副店長として出演。FOD配信とは別の地上波放送。",
       "source": "出演告知（ユーザー提供画像・2026/11/7）"
-    },
-    {
-      "id": "eiki-20261112-arinoya-tver",
-      "short": "有野屋書店2号店 TVer見逃し",
-      "title": "フジテレビ「有野屋書店2号店」11/12放送分 EIKI副店長／ゲスト 安田大サーカス・クロちゃん TVer見逃し",
-      "category": "stream",
-      "station": "TVer",
-      "flow": "watch",
-      "tag": "有野屋書店",
-      "start": "2026-11-12T00:00:00+09:00",
-      "url": "https://tver.jp/episodes/epx4q9bfdy?utm_source=x&utm_medium=social&utm_campaign=official_mp",
-      "source": "TVer当該回ページ（ユーザー提供画像・2026/11/13）",
-      "note": "11/12(木)放送分。EIKI副店長出演、ゲスト：安田大サーカス・クロちゃん。TVerで見逃し配信中。11/13時点の表示は『配信終了まで1週間以上』で、正確な配信終了日時は未確認。開始日時は放送日を示す仮置き（放送開始時刻ではない）。"
     },
     {
       "id": "eiki-20261130-arinoya3",
@@ -219,6 +205,34 @@
       "start": "2026-12-04T16:40:00+09:00",
       "note": "FC限定生配信。出演：EIKI・NAOYA。開始時間は前後する可能性あり。個別視聴URL・終了時刻未確認。",
       "source": "MUZEUM公式視聴用告知（ユーザー提供画像・2026/12/3）"
+    },
+    {
+      "id": "eiki-20261205-saiseinouzume-eiki",
+      "short": "再生のウズメ EIKI カメオ",
+      "title": "東海テレビ・フジテレビ系全国ネット「再生のウズメ」最終回 EIKI カメオ出演",
+      "station": "東海テレビ・フジテレビ系全国ネット",
+      "start": "2026-12-05T23:40:00+09:00",
+      "url": "https://www.tokai-tv.com/saiseinouzume/",
+      "note": "最終回にEIKIがカメオ出演。",
+      "source": "MAZZEL公式週間スケジュール（2026/11/30）",
+      "category": "tv",
+      "flow": "watch",
+      "tag": "再生のウズメ EIKI カメオ",
+      "airEnd": "2026-12-06T00:30:00+09:00"
+    },
+    {
+      "id": "eiki-20261209-dayday-eiki",
+      "short": "DayDay. EIKI 生出演",
+      "title": "日本テレビ「DayDay.」EIKI 生出演",
+      "category": "tv",
+      "flow": "watch",
+      "tag": "DayDay.",
+      "station": "日本テレビ",
+      "start": "2026-12-09T09:00:00+09:00",
+      "airEnd": "2026-12-09T11:10:00+09:00",
+      "url": "https://www.ntv.co.jp/dayday/",
+      "note": "曜日メンバーとして出演予定。時間は通常の番組放送枠。出演時間帯は未発表。生放送のため変更の可能性あり。",
+      "source": "DayDay.公式X（ユーザー提供画像・2026/12/4）"
     }
   ]
 }
