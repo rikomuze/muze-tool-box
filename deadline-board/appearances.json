@@ -771,6 +771,18 @@
       "source": "MUSIC ON! TV 公式番組ページ"
     },
     {
+      "id": "app-20261209-dayday-eiki",
+      "short": "DayDay. EIKI 生出演",
+      "title": "日本テレビ「DayDay.」EIKI 生出演",
+      "media": "tv",
+      "station": "日本テレビ",
+      "start": "2026-12-09T09:00:00+09:00",
+      "airEnd": "2026-12-09T11:10:00+09:00",
+      "url": "https://www.ntv.co.jp/dayday/",
+      "note": "曜日メンバーとして出演予定。時間は通常の番組放送枠。出演時間帯は未発表。生放送のため変更の可能性あり。",
+      "source": "DayDay.公式X（ユーザー提供画像・2026/12/4）"
+    },
+    {
       "id": "app-20261223-dreamfestival-digest",
       "short": "ドリフェス2026 ダイジェスト",
       "title": "15th Anniversary テレビ朝日ドリームフェスティバル2026 ダイジェスト",
