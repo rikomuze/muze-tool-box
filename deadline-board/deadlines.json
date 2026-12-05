@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -487,18 +487,6 @@
       "url": "https://lin.ee/zIxZOKU",
       "note": "対象：11/25兵庫（19:00以降）、12/1埼玉（18:00以降）、12/4栃木（18:00以降）。開演後販売の整理券（LINE無料抽選）。公演チケットなしでも申込可。購入はMUZEUM会員限定。複数枠申込可、当選は1公演1枚まで。整理券所持者の案内終了後、整理券なしの方への販売を予定。",
       "source": "MAZZEL公式 2026/11/20 開演後会場販売のお知らせ"
-    },
-    {
-      "id": "venue101-20261128-nhk-one",
-      "short": "Venue101 MAZZEL 見逃し",
-      "title": "NHK「Venue101」11/28放送 MAZZEL出演 見逃し配信期限",
-      "category": "stream",
-      "flow": "watch",
-      "tag": "NHK ONE",
-      "end": "2026-12-05T23:30:00+09:00",
-      "url": "https://www.web.nhk/tv/an/venue101/pl/series-tep-WX1N9WR8GY/ep/53KSSRMYZ1",
-      "note": "11/28(土)23:00〜23:30放送。12/5(土)23:30配信終了（NHK公式画面で確認）。",
-      "source": "NHK ONE 当該回配信画面（ユーザー提供）"
     },
     {
       "id": "fanmeet-vol2-dec-late-goods-line-20261202",
