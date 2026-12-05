@@ -389,19 +389,6 @@
       "source": "MAZZEL公式X・公式NEWS（ユーザー提供画像・11/5）"
     },
     {
-      "id": "touch-dl-campaign-reward-download-20261130",
-      "short": "Touch DL特典 受取期限",
-      "title": "「Touch」ダウンロードキャンペーン 特典ダウンロード期限",
-      "category": "stream",
-      "flow": "watch",
-      "tag": "Touch",
-      "end": "2026-11-30T18:00:00+09:00",
-      "note": "応募特典は案内メールからダウンロード・保存",
-      "source": "ユーザー提供のDL期限案内（2026/11/6）",
-      "parentId": "auto-20261013-04",
-      "parentVisibility": "participated"
-    },
-    {
       "id": "dreamfes2026-general-sale-20261110",
       "short": "ドリフェス 一般発売",
       "title": "テレビ朝日ドリームフェスティバル2026 チケット一般発売（全日程・先着）",
