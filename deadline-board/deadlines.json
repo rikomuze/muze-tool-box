@@ -553,6 +553,41 @@
       "url": "https://tver.jp/episodes/ep9td8jtlc",
       "note": "配信期限未定（TVer表示：終了まで1週間以上）。12/3(木)深夜放送。",
       "source": "TVer当該回配信画面（ユーザー提供）"
+    },
+    {
+      "id": "fanmeet-vol2-aichi-postshow-goods-20261207",
+      "short": "愛知 開演後グッズ整理券",
+      "title": "MAZZEL 2nd Fan Meeting Vol.2 愛知公演 開演後グッズ販売 整理券抽選申込締切",
+      "category": "goods",
+      "flow": "lottery",
+      "tag": "ファンミ",
+      "start": "2026-12-05T20:00:00+09:00",
+      "end": "2026-12-07T23:59:00+09:00",
+      "url": "https://lin.ee/zIxZOKU",
+      "note": "LINE「BMSG 整理券」で無料抽選。購入はMUZEUM会員限定。公演チケットなしでも申込可。当落日時は未確認。",
+      "source": "MUZEUM公式案内（ユーザー提供画像）"
+    },
+    {
+      "id": "muzeum-radio-20261204-archive",
+      "short": "MUZEUM館内放送（RYUKI・HAYATO）",
+      "title": "12/4 MUZEUM館内放送（RYUKI・HAYATO）アーカイブ配信期限",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "アーカイブ",
+      "end": "2026-12-11T23:59:00+09:00",
+      "note": "12/4 16:00配信。MUZEUM会員限定。個別URL未確認。",
+      "source": "MUZEUM公式配信画面（ユーザー提供画像）"
+    },
+    {
+      "id": "eiki-birthday-20261204-archive",
+      "short": "EIKI BIRTHDAY生配信 アーカイブ",
+      "title": "12/4 EIKI BIRTHDAY生配信（EIKI・NAOYA）アーカイブ配信期限",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "アーカイブ",
+      "end": "2026-12-11T23:59:00+09:00",
+      "note": "12/4 16:40配信。MUZEUM会員限定。個別URL未確認。",
+      "source": "MUZEUM公式配信画面（ユーザー提供画像）"
     }
   ]
 }
