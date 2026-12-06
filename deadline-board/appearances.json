@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-07",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -781,6 +781,18 @@
       "url": "https://www.ntv.co.jp/dayday/",
       "note": "曜日メンバーとして出演予定。時間は通常の番組放送枠。出演時間帯は未発表。生放送のため変更の可能性あり。",
       "source": "DayDay.公式X（ユーザー提供画像・2026/12/4）"
+    },
+    {
+      "id": "app-20261212-talkabout-kairyu",
+      "short": "TALK ABOUT KAIRYU",
+      "title": "TBSラジオ「TALK ABOUT」KAIRYU出演",
+      "media": "radio",
+      "station": "TBSラジオ",
+      "start": "2026-12-12T22:00:00+09:00",
+      "airEnd": "2026-12-12T23:30:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14314945",
+      "note": "ゲスト：竹下☆ぱらだいす",
+      "source": "radiko番組表・番組公式SNS"
     },
     {
       "id": "app-20261223-dreamfestival-digest",
