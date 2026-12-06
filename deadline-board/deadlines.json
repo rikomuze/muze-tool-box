@@ -573,10 +573,10 @@
       "category": "stream",
       "flow": "watch",
       "tag": "TVer",
-      "end": "",
+      "end": "2026-12-12T23:40:00+09:00",
       "url": "https://tver.jp/episodes/epurdgowxt",
-      "note": "配信終了日時未確認。",
-      "source": "TVer当該回（ユーザー提供リンク・画像）"
+      "note": "配信終了日時はTVer表示で確認。",
+      "source": "TVer当該回配信画面（ユーザー提供画像）"
     }
   ]
 }
