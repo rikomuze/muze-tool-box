@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -565,6 +565,19 @@
       "end": "2026-12-11T23:59:00+09:00",
       "note": "12/4 16:40配信。MUZEUM会員限定。個別URL未確認。",
       "source": "MUZEUM公式配信画面（ユーザー提供画像）"
+    },
+    {
+      "id": "talk-about-20261205-radiko",
+      "short": "TALK ABOUT（KAIRYU）聴き逃し",
+      "title": "12/5 TALK ABOUT（KAIRYU）radikoタイムフリー",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "radiko",
+      "station": "TBSラジオ",
+      "end": "2026-12-12T22:00:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14280085",
+      "note": "12/5 22:00〜23:30放送。無料聴取期限は放送開始から7日として推定。ゲスト：星街すいせい。",
+      "source": "radiko公式当該回ページ"
     }
   ]
 }
