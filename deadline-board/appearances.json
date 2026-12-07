@@ -771,6 +771,17 @@
       "source": "MUSIC ON! TV 公式番組ページ"
     },
     {
+      "id": "app-20261208-kanmurinaki",
+      "short": "冠モナキ インタビュー",
+      "title": "テレビ朝日「冠モナキ」インタビュー出演",
+      "media": "tv",
+      "station": "テレビ朝日",
+      "start": "2026-12-08T02:20:00+09:00",
+      "airEnd": "2026-12-08T02:45:00+09:00",
+      "note": "12/7(月)深夜26:20〜26:45。",
+      "source": "MAZZEL週間SCHEDULE（ユーザー提供画像・12/7〜12/13）"
+    },
+    {
       "id": "app-20261209-dayday-eiki",
       "short": "DayDay. EIKI 生出演",
       "title": "日本テレビ「DayDay.」EIKI 生出演",
@@ -783,6 +794,26 @@
       "source": "DayDay.公式X（ユーザー提供画像・2026/12/4）"
     },
     {
+      "id": "app-20261211-arinoya2",
+      "short": "有野屋書店2号店 第2回 EIKI・RYUKI",
+      "title": "有野屋書店2号店 第2回 EIKI・RYUKI出演",
+      "media": "tv",
+      "station": "フジテレビ",
+      "start": "2026-12-11T01:45:00+09:00",
+      "airEnd": "2026-12-11T02:15:00+09:00",
+      "note": "12/10(木)深夜25:45〜26:15。",
+      "source": "MAZZEL週間SCHEDULE（ユーザー提供画像・12/7〜12/13）"
+    },
+    {
+      "id": "app-20261212-mazzel-room",
+      "short": "MAZZEL ROOM プレミア公開",
+      "title": "MAZZEL ROOM プレミア公開",
+      "media": "stream",
+      "station": "YouTube",
+      "start": "2026-12-12T21:00:00+09:00",
+      "source": "MAZZEL週間SCHEDULE（ユーザー提供画像・12/7〜12/13）"
+    },
+    {
       "id": "app-20261212-talkabout-kairyu",
       "short": "TALK ABOUT KAIRYU",
       "title": "TBSラジオ「TALK ABOUT」KAIRYU出演",
@@ -793,6 +824,16 @@
       "url": "https://radiko.jp/mobile/events/14314945",
       "note": "ゲスト：竹下☆ぱらだいす",
       "source": "radiko番組表・番組公式SNS"
+    },
+    {
+      "id": "app-20261213-cdtv-fes",
+      "short": "CDTV秋の大感謝祭2026 再放送",
+      "title": "CDTVライブ！ライブ！秋の大感謝祭2026 再放送",
+      "media": "tv",
+      "station": "TBSチャンネル1",
+      "start": "2026-12-13T11:30:00+09:00",
+      "airEnd": "2026-12-13T14:15:00+09:00",
+      "source": "MAZZEL週間SCHEDULE（ユーザー提供画像・12/7〜12/13）"
     },
     {
       "id": "app-20261223-dreamfestival-digest",
