@@ -480,7 +480,7 @@
         <li><b>8,000円（税込）以上</b>のお会計で LIMITED SHOPPING BAG を1枚（数量限定・1会計1枚まで）。<b>LIGHT BAND S+ は対象外</b>。会計を分けた後のレシート合算は不可。</li>
         <li>お支払いは現金・クレジットカード・QRコード決済（一括のみ）。<b>現金とカード／QRの併用はできません</b>。</li>
         <li>MZ Mate TIN（各地方）は各会場の先行販売。ツアー後に数量限定でEC・ツリービレッジ販売予定。</li>
-        <li>先行販売は公演ごとのLINE整理券（無料・抽選）を確認してください。神奈川公演は11/1(日)18:00〜11/3(火)23:59受付、11/5(木)15:00当落予定。開演後、チケットをお持ちでない方の購入はMUZEUM会員限定です。</li>
+        <li>先行販売の時間・購入条件は公演ごとの公式案内を確認してください。愛知の開演後販売は、開演前とは別の整理券が必要です。</li>
       </ul>
       <p class="src">出典：<a href="https://mazzel.tokyo/tour/play_at_the_muzeum2/news/83/" target="_blank" rel="noopener noreferrer">公式NEWS（会場販売ルール変更 2026.11.01）</a>。当日の状況で制限が変わる場合があります。</p>
     </details>
@@ -627,11 +627,11 @@ var VENUES = [
   { id:'gunma', date:'2026-12-03', dow:'木', pref:'群馬', hall:'Gメッセ群馬 展示ホールA・B', open:'', region:'kanto' },
   { id:'tochigi', date:'2026-12-04', dow:'金', pref:'栃木', hall:'宇都宮市文化会館 大ホール', open:'', region:'kanto' },
   { id:'fukuoka', date:'2026-12-07', dow:'月', pref:'福岡', hall:'福岡サンパレス', open:'', region:'kyusyu' },
-  { id:'aichi', date:'2026-12-11', dow:'金', pref:'愛知', hall:'愛知県芸術劇場 大ホール', open:'', region:'chubu' },
-  { id:'kagawa', date:'2026-12-15', dow:'火', pref:'香川', hall:'レクザムホール 大ホール', open:'', region:'shikoku' },
-  { id:'kochi', date:'2026-12-16', dow:'水', pref:'高知', hall:'新来島高知重工ホール・オレンジホール', open:'', region:'shikoku' },
-  { id:'shizuoka', date:'2026-12-21', dow:'月', pref:'静岡', hall:'アクトシティ浜松 大ホール', open:'', region:'chubu' },
-  { id:'kumamoto', date:'2026-12-23', dow:'水', pref:'熊本', hall:'熊本城ホール メインホール', open:'', region:'kyusyu' }
+  { id:'aichi', date:'2026-12-11', dow:'金', pref:'愛知', hall:'愛知県芸術劇場 大ホール', open:'13:00', region:'chubu' },
+  { id:'kagawa', date:'2026-12-15', dow:'火', pref:'香川', hall:'レクザムホール 大ホール', open:'13:00', region:'shikoku' },
+  { id:'kochi', date:'2026-12-16', dow:'水', pref:'高知', hall:'新来島高知重工ホール・オレンジホール', open:'13:00', region:'shikoku' },
+  { id:'shizuoka', date:'2026-12-21', dow:'月', pref:'静岡', hall:'アクトシティ浜松 大ホール', open:'13:00', region:'chubu' },
+  { id:'kumamoto', date:'2026-12-23', dow:'水', pref:'熊本', hall:'熊本城ホール メインホール', open:'12:00', region:'kyusyu' }
 ];
 var TIN_REGION_NOTE = {
   kanto:'東京・神奈川・埼玉・群馬・栃木公演', hokkaido:'北海道（札幌・函館）公演', tohoku:'福島・宮城公演',
@@ -830,7 +830,11 @@ function renderVenue() {
   var v = currentVenue(), rid = currentRegion(), r = rid && regionOf(rid);
   var html = '<img src="images/tin-' + (rid || 'kanto') + '.webp" alt="" style="' + (rid ? '' : 'opacity:.25') + '">' +
     '<div><div class="hall">' + esc(v.hall) + '</div><div class="meta">';
-  if (v.date) html += 'グッズ販売 <b>' + shortDate(v.date) + '（' + v.dow + '） ' + v.open + '〜</b>（予定）<br>';
+  if (v.date) html += 'グッズ販売 <b>' + shortDate(v.date) + '（' + v.dow + '） ' + (v.open ? esc(v.open) + '〜</b>（予定）' : '時刻未登録</b>・公式案内をご確認ください') + '<br>';
+  if (v.id === 'aichi') {
+    html += '<p><b>開演前の先行販売</b>：公演チケットと開演前の整理券が必要。公演チケットがあり整理券がない方は、整理券の案内終了後に販売予定（開始時刻未定）。 <a style="text-decoration:underline" href="https://mazzel.tokyo/tour/play_at_the_muzeum2/news/107/">公式案内</a></p>';
+    html += '<p><b>開演後の別枠：18:00以降、LINEの呼出順（予定）</b>。MUZEUM会員かつ開演後枠の整理券が必要。公演チケットは不要。この枠は整理券なしでは購入できません。 <a style="text-decoration:underline" href="https://mazzel.tokyo/tour/play_at_the_muzeum2/news/111/">愛知の開演後販売の公式案内</a></p>';
+  }
   if (r) html += 'この会場の先行TIN：<b>' + r.label + '</b>';
   else html += '公演地方を選ぶと、その地方のTINを表示します。';
   html += '</div>';
