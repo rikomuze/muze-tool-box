@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-09",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -845,6 +845,42 @@
       "airEnd": "2026-12-23T01:45:00+09:00",
       "note": "12/22(火)深夜24:45〜25:45。3日間のライブと舞台裏のダイジェスト。告知にMAZZELの記載あり。放送演目は未確定。",
       "source": "ユーザー提供の告知画像（2026/12/4）"
+    },
+    {
+      "id": "app-20261223-summersonic",
+      "short": "SUMMER SONIC 2026 DAY-2（MAZZEL放送未確認）",
+      "title": "SUMMER SONIC 2026 DAY-2（MAZZEL放送未確認）",
+      "media": "tv",
+      "station": "WOWOW",
+      "start": "2026-12-23T18:00:00+09:00",
+      "airEnd": "2026-12-24T00:30:00+09:00",
+      "url": "https://www.wowow.co.jp/music/summersonic/",
+      "note": "MAZZELの映像が放送対象か未確認。",
+      "source": "WOWOW公式"
+    },
+    {
+      "id": "app-20261223-inazuma",
+      "short": "FEST. INAZUMA 2026 DAY1",
+      "title": "FEST. INAZUMA 2026 DAY1",
+      "media": "tv",
+      "station": "フジテレビNEXT",
+      "start": "2026-12-23T21:00:00+09:00",
+      "airEnd": "2026-12-24T00:00:00+09:00",
+      "url": "https://www.skyperfectv.co.jp/program/detail/?uid=i36504084",
+      "note": "MAZZEL出演者欄記載あり。初回・再放送区分未確認。",
+      "source": "スカパー！番組表"
+    },
+    {
+      "id": "app-20261225-vmaj",
+      "short": "MTV VMAJ 2026 再放送",
+      "title": "MTV VMAJ 2026 再放送",
+      "media": "tv",
+      "station": "MTV",
+      "start": "2026-12-25T12:30:00+09:00",
+      "airEnd": "2026-12-25T16:00:00+09:00",
+      "url": "https://www.skyperfectv.co.jp/program/search/cast/?actorId=TR063493995138",
+      "note": "再放送。",
+      "source": "スカパー！番組表"
     },
     {
       "id": "app-20261225-mstation-superlive",
