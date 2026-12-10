@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-11",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -589,6 +589,18 @@
       "url": "https://tver.jp/episodes/epjaifmhr2",
       "note": "12/7放送回。TVer表示は終了まで1週間以上。正確な終了日時未確認。",
       "source": "TVer当該回（ユーザー提供画像）"
+    },
+    {
+      "id": "arinoya2-20261210-tver",
+      "short": "有野屋書店2号店 第2回 見逃し",
+      "title": "有野屋書店2号店 第2回（EIKI・RYUKI出演）TVer見逃し",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "end": "",
+      "url": "https://tver.jp/episodes/epcvumgt2x",
+      "note": "12/10放送回。TVer表示は終了まで1週間以上。正確な終了日時未確認。",
+      "source": "TVer当該回（ユーザー提供画像・12/11）"
     }
   ]
 }
