@@ -601,6 +601,21 @@
       "url": "https://tver.jp/episodes/epcvumgt2x",
       "note": "12/10放送回。TVer表示は終了まで1週間以上。正確な終了日時未確認。",
       "source": "TVer当該回（ユーザー提供画像・12/11）"
+    },
+    {
+      "id": "piafes-okinawa-2027-first-lottery",
+      "short": "ぴあふぇす沖縄 最速先行",
+      "title": "ぴあふぇす in OKINAWA 2027 ～琉球海音祭～ 最速先行（抽選）",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "ぴあふぇす",
+      "start": "2026-12-10T18:00:00+09:00",
+      "end": "2026-12-21T23:59:00+09:00",
+      "resultAt": "2026-12-23T18:00:00+09:00",
+      "resultNote": "12/23(水)18:00頃から順次",
+      "url": "https://w.pia.jp/t/piafes/",
+      "note": "MAZZEL出演：2027/4/18(日) Day2。AEC オープンエアーシアターぎのわん。開場13:00／開演14:00。公式サイト：https://www.piafes.com/okinawa/",
+      "source": "ぴあふぇす公式・チケットぴあ（ユーザー提供画像）"
     }
   ]
 }
