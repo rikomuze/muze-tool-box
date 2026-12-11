@@ -79,6 +79,13 @@ window.MUZE_DAY_EVENTS = (function () {
       note: "MAZZEL出演日：1/30(土)。先行抽選：2026/11/8 23:59まで。"
     },
     {
+      id: "uniharu-2027-mazzel", date: "2027-02-20", kind: "OTHER", tag: "その他",
+      name: "ユニ春！ライブ 2027", title: "ユニ春！ライブ 2027 MAZZEL",
+      venue: "ユニバーサル・スタジオ・ジャパン グラマシーパーク特設会場",
+      official: [{ label: "開場", time: "10:00" }, { label: "開演", time: "11:15" }],
+      note: "MAZZEL出演日。", source: "https://www.usj.co.jp/web/ja/jp/events/students/spring-2027/live"
+    },
+    {
       id: "piafes-okinawa-2027-2", date: "2027-04-18", kind: "OTHER", tag: "その他",
       name: "ぴあふぇす in OKINAWA 2027 DAY2", title: "ぴあふぇす in OKINAWA 2027～琉球海音祭～",
       venue: "AEC オープンエアーシアターぎのわん",
@@ -106,6 +113,7 @@ window.MUZE_EVENT_GROUPS = [
   { label: "MTV VMAJ 2026", ids: "vmaj26", match: "VMAJ" },
   { label: "ドリームフェスティバル2026", ids: "dreamfes26", match: "ドリーム\\s*フェス|ドリフェス|Dream\\s*Fes" },
   { label: "COUNTDOWN JAPAN 26/27", ids: "cdj2627", match: "COUNTDOWN\\s*JAPAN|CDJ|カウントダウン\\s*ジャパン" },
+  { label: "ユニ春！ライブ 2027", ids: "uniharu-2027", match: "ユニ春" },
   { label: "ぴあふぇす in OKINAWA 2027", ids: "piafes-okinawa-2027", match: "ぴあふぇす.*OKINAWA" }
 ].map(function (g) {
   var dates = (window.MUZE_DAY_EVENTS || []).filter(function (e) { return e.id.indexOf(g.ids) === 0; }).map(function (e) { return e.date; }).sort();
