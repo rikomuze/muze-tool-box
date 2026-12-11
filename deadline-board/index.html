@@ -952,19 +952,6 @@ function saveShare(){
 
 /* 出演のくわしくシート（締め切りと同じシートを使う） */
 function openApp(a){openId="app:"+a.id;fillApp(a);if(!$("detail").open)$("detail").showModal();lockPage()}
-function publicSource(value){
-  return String(value??"")
-    .replace(/[（(]([^（）()]*)[）)]/gu,(whole,body)=>{
-      if(!/ユーザー提供|提供PDF/u.test(body))return whole;
-      const keep=body.split(/[・、,]/u).map(part=>part.trim()).filter(part=>part&&!/ユーザー提供|提供PDF/u.test(part)&&!/^(?:\d{4}\/)?\d{1,2}\/\d{1,2}$/u.test(part));
-      return keep.length?"（"+keep.join("・")+"）":"";
-    })
-    .split(/([・、])/u)
-    .reduce((parts,part,i,all)=>{
-      if(i%2===0&&part.trim()&&!/ユーザー提供|提供PDF/u.test(part))parts.push((parts.length?all[i-1]:"")+part.trim());
-      return parts;
-    },[]).join("");
-}
 function fillApp(a){
   const B=$("detailBody"),now=Date.now(),s0=ts(a.start),s1=ts(a.airEnd);B.textContent="";
   const live=isLive(a,now),mr=el("div","meta-row");
@@ -979,8 +966,7 @@ function fillApp(a){
   if(a.url){const l=el("a","linkb","番組・配信のページをひらく ↗");l.href=a.url;l.target="_blank";l.rel="noopener";B.append(l)}
   if(a.xUrl){const l=el("a","linkb","公式のポストを見る ↗");l.href=a.xUrl;l.target="_blank";l.rel="noopener";B.append(l)}
   if(s0>now)B.append(calBox({id:a.id,short:a.short||a.title,end:a.start,_to:a.airEnd,_pre:"出演 "}));
-  const sourceLabel=publicSource(a.source);
-  if(sourceLabel)B.append(el("div","src","出典："+sourceLabel));
+  if(a.source)B.append(el("div","src","出典："+a.source));
 }
 // 関連する入金期限は、親の抽選で「当選」と記録した人だけに表示する。
 // 各端末の応募・当落状態は既存のローカル保存データを参照する。
@@ -1029,8 +1015,7 @@ function fillDetail(it){
   if(u){const b=el("button","txtb",i.ph==="pass"||i.ph==="done"?"もとに戻す":"ひとつ前に戻す");b.type="button";b.onclick=()=>save(it.id,u,snap(it),"戻したよ");mn.append(b)}else mn.append(el("span"));
   if(it._custom){const e=el("button","txtb","編集");e.type="button";e.onclick=()=>{$("detail").close();openForm(it)};mn.append(e)}
   B.append(mn);
-  const sourceLabel=publicSource(it.source);
-  if(sourceLabel)B.append(el("div","src","出典："+sourceLabel));
+  if(it.source)B.append(el("div","src","出典："+it.source));
 }
 
 /* form */
