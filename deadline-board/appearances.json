@@ -150,8 +150,8 @@
     },
     {
       "id": "app-20261102-lucky7-takuto-ryuki",
-      "short": "LUCKY 7 TAKUTO・RYUKI (2日)",
-      "title": "ニッポン放送「大沢あかね LUCKY 7」TAKUTO・RYUKI ゲスト出演（11/2）",
+      "short": "LUCKY 7 RYUKI・TAKUTO (2日)",
+      "title": "ニッポン放送「大沢あかね LUCKY 7」RYUKI・TAKUTO ゲスト出演（11/2）",
       "media": "radio",
       "station": "ニッポン放送",
       "start": "2026-11-02T21:50:00+09:00",
@@ -169,12 +169,12 @@
       "start": "2026-11-03T15:30:00+09:00",
       "url": "https://mazzel.tokyo/",
       "note": "NAOYA・RYUKI出演。FC限定",
-      "source": "MUZEUMアーカイブ画面（ユーザー提供・11/3）"
+      "source": "MUZEUMアーカイブ画面"
     },
     {
       "id": "app-20261103-lucky7-takuto-ryuki",
-      "short": "LUCKY 7 TAKUTO・RYUKI (3日)",
-      "title": "ニッポン放送「大沢あかね LUCKY 7」TAKUTO・RYUKI ゲスト出演（11/3）",
+      "short": "LUCKY 7 RYUKI・TAKUTO (3日)",
+      "title": "ニッポン放送「大沢あかね LUCKY 7」RYUKI・TAKUTO ゲスト出演（11/3）",
       "media": "radio",
       "station": "ニッポン放送",
       "start": "2026-11-03T21:50:00+09:00",
@@ -185,8 +185,8 @@
     },
     {
       "id": "app-20261104-lucky7-takuto-ryuki",
-      "short": "LUCKY 7 TAKUTO・RYUKI (4日)",
-      "title": "ニッポン放送「大沢あかね LUCKY 7」TAKUTO・RYUKI ゲスト出演（11/4）",
+      "short": "LUCKY 7 RYUKI・TAKUTO (4日)",
+      "title": "ニッポン放送「大沢あかね LUCKY 7」RYUKI・TAKUTO ゲスト出演（11/4）",
       "media": "radio",
       "station": "ニッポン放送",
       "start": "2026-11-04T21:50:00+09:00",
@@ -208,8 +208,8 @@
     },
     {
       "id": "app-20261105-lucky7-takuto-ryuki",
-      "short": "LUCKY 7 TAKUTO・RYUKI (5日)",
-      "title": "ニッポン放送「大沢あかね LUCKY 7」TAKUTO・RYUKI ゲスト出演（11/5）",
+      "short": "LUCKY 7 RYUKI・TAKUTO (5日)",
+      "title": "ニッポン放送「大沢あかね LUCKY 7」RYUKI・TAKUTO ゲスト出演（11/5）",
       "media": "radio",
       "station": "ニッポン放送",
       "start": "2026-11-05T21:50:00+09:00",
@@ -220,8 +220,8 @@
     },
     {
       "id": "app-20261106-lucky7-takuto-ryuki",
-      "short": "LUCKY 7 TAKUTO・RYUKI (6日)",
-      "title": "ニッポン放送「大沢あかね LUCKY 7」TAKUTO・RYUKI ゲスト出演（11/6）",
+      "short": "LUCKY 7 RYUKI・TAKUTO (6日)",
+      "title": "ニッポン放送「大沢あかね LUCKY 7」RYUKI・TAKUTO ゲスト出演（11/6）",
       "media": "radio",
       "station": "ニッポン放送",
       "start": "2026-11-06T21:50:00+09:00",
@@ -240,7 +240,7 @@
       "airEnd": "2026-11-07T02:29:00+09:00",
       "url": "https://tver.jp/episodes/epqcdhnr56",
       "note": "「Trap」「Touch」を披露",
-      "source": "MAZZEL公式X・TVerエピソードURL（ユーザー提供・2026/11/7）"
+      "source": "MAZZEL公式X・TVerエピソードURL"
     },
     {
       "id": "app-20261107-dunk-tv",
@@ -252,7 +252,7 @@
       "airEnd": "2026-11-07T15:00:00+09:00",
       "url": "https://x.com/dunk_dance",
       "note": "D.U.N.K.特別番組・第1回",
-      "source": "D.U.N.K.公式X（ユーザー提供告知画像）"
+      "source": "D.U.N.K.公式X"
     },
     {
       "id": "app-20261107-talkabout-kairyu",
@@ -288,7 +288,7 @@
       "airEnd": "2026-11-09T20:55:00+09:00",
       "url": "https://www.tbs.co.jp/cdtv_livelive/",
       "note": "「Touch」フルサイズ披露／KAIRYU・NAOYA「奏」",
-      "source": "MAZZEL公式X（2026年11月2日投稿・ユーザー提供画像）"
+      "source": "MAZZEL公式X"
     },
     {
       "id": "app-20261109-musicline",
@@ -300,7 +300,7 @@
       "airEnd": "2026-11-09T22:30:00+09:00",
       "url": "https://www.nhk.jp/p/ml/",
       "note": "DJ：TAKUTO・HAYATO／ゲスト：sanetii",
-      "source": "NHK MUSIC公式X（ユーザー提供画像・2026/11/7）"
+      "source": "NHK MUSIC公式X"
     },
     {
       "id": "app-20261110-hirunandes-naoya-ran",
@@ -312,7 +312,7 @@
       "airEnd": "2026-11-10T13:55:00+09:00",
       "url": "https://www.ntv.co.jp/hirunan/",
       "note": "",
-      "source": "出演告知X投稿（ユーザー提供画像・2026/11/7）"
+      "source": "出演告知"
     },
     {
       "id": "app-20261110-musicline",
@@ -324,7 +324,7 @@
       "airEnd": "2026-11-10T22:30:00+09:00",
       "url": "https://www.nhk.jp/p/ml/",
       "note": "DJ：TAKUTO・HAYATO／ゲスト：森大翔",
-      "source": "NHK MUSIC公式X（ユーザー提供画像・2026/11/7）"
+      "source": "NHK MUSIC公式X"
     },
     {
       "id": "app-20261111-musicline",
@@ -336,7 +336,7 @@
       "airEnd": "2026-11-11T22:30:00+09:00",
       "url": "https://www.nhk.jp/p/ml/",
       "note": "DJ：TAKUTO・HAYATO／ゲスト：原因は自分にある。",
-      "source": "NHK MUSIC公式X（ユーザー提供画像・2026/11/7）"
+      "source": "NHK MUSIC公式X"
     },
     {
       "id": "app-20261112-arinoya-tver",
@@ -346,7 +346,7 @@
       "station": "TVer",
       "start": "2026-11-12T00:00:00+09:00",
       "url": "https://tver.jp/episodes/epx4q9bfdy?utm_source=x&utm_medium=social&utm_campaign=official_mp",
-      "source": "TVer当該回ページ（ユーザー提供画像・2026/11/13）",
+      "source": "TVer当該回ページ",
       "note": "EIKI出演／ゲスト：クロちゃん"
     },
     {
@@ -359,7 +359,7 @@
       "airEnd": "2026-11-12T11:10:00+09:00",
       "url": "https://www.ntv.co.jp/dayday/",
       "note": "",
-      "source": "MAZZEL公式X（ユーザー提供画像・2026/11/7）"
+      "source": "MAZZEL公式X"
     },
     {
       "id": "app-20261112-mtv-vmaj2026-artists-special",
@@ -383,7 +383,7 @@
       "airEnd": "2026-11-12T22:30:00+09:00",
       "url": "https://www.nhk.jp/p/ml/",
       "note": "DJ：NAOYA・RYUKI／ゲスト：Kroi",
-      "source": "NHK MUSIC公式X（ユーザー提供画像・2026/11/7）"
+      "source": "NHK MUSIC公式X"
     },
     {
       "id": "app-20261113-arinoya2-eiki-fuji",
@@ -406,7 +406,7 @@
       "start": "2026-11-13T20:00:00+09:00",
       "url": "https://party.spotify.com/",
       "note": "RAN・EIKIほか出演。Spotify Premium会員限定",
-      "source": "Spotify Japan公式X（ユーザー提供画像・2026/11/9）"
+      "source": "Spotify Japan公式X"
     },
     {
       "id": "app-20261113-musicline",
@@ -418,7 +418,7 @@
       "airEnd": "2026-11-13T22:30:00+09:00",
       "url": "https://www.nhk.jp/p/ml/",
       "note": "DJ：NAOYA・RYUKI／ゲスト：Billyrrom",
-      "source": "NHK MUSIC公式X（ユーザー提供画像・2026/11/7）"
+      "source": "NHK MUSIC公式X"
     },
     {
       "id": "app-20261114-dunk-tv",
@@ -430,7 +430,7 @@
       "airEnd": "2026-11-14T15:00:00+09:00",
       "url": "https://x.com/dunk_dance",
       "note": "D.U.N.K.特別番組・第2回",
-      "source": "D.U.N.K.公式X（ユーザー提供告知画像）"
+      "source": "D.U.N.K.公式X"
     },
     {
       "id": "app-20261114-mazzel-room-premiere",
@@ -441,7 +441,7 @@
       "start": "2026-11-14T21:00:00+09:00",
       "url": "https://www.youtube.com/@MAZZEL_official",
       "note": "",
-      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像・2026/11/9）"
+      "source": "MAZZEL公式週間スケジュール"
     },
     {
       "id": "app-20261114-talkabout-kairyu",
@@ -464,7 +464,7 @@
       "start": "2026-11-15T19:30:00+09:00",
       "url": "https://www.telasa.jp/videos/278449",
       "note": "MTV放送・TELASA配信。LIVE・WINNER TALKに出演",
-      "source": "MAZZEL公式X・MTVタイムテーブル（ユーザー提供画像）・TELASA番組ページ",
+      "source": "MAZZEL公式X・MTVタイムテーブル・TELASA番組ページ",
       "airEnd": "2026-11-16T00:00:00+09:00"
     },
     {
@@ -535,7 +535,7 @@
       "start": "2026-11-22T21:00:00+09:00",
       "url": "https://www.tbs.co.jp/tbs-ch/",
       "note": "DAY3をテレビ初独占放送",
-      "source": "TBSチャンネル公式X（ユーザー提供画像）・公式番組表",
+      "source": "TBSチャンネル公式X・公式番組表",
       "airEnd": "2026-11-22T23:40:00+09:00"
     },
     {
@@ -564,15 +564,15 @@
     },
     {
       "id": "app-20261124-koiraji",
-      "short": "ひろしま コイらじ RAN・NAOYA",
-      "title": "NHK広島「ひろしま コイらじ」RAN・NAOYA出演",
+      "short": "ひろしま コイらじ NAOYA・RAN",
+      "title": "NHK広島「ひろしま コイらじ」NAOYA・RAN出演",
       "media": "radio",
       "station": "NHK広島",
       "start": "2026-11-24T17:05:00+09:00",
       "airEnd": "2026-11-24T17:55:00+09:00",
       "url": "https://radiko.jp/mobile/events/14247080",
       "note": "インタビュー出演",
-      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像）"
+      "source": "MAZZEL公式週間スケジュール"
     },
     {
       "id": "app-20261124-musicline",
@@ -595,7 +595,7 @@
       "start": "2026-11-25T11:55:00+09:00",
       "airEnd": "2026-11-25T13:55:00+09:00",
       "url": "https://bangumi.org/",
-      "note": "KAIRYU×松下由樹が上野で最新グルメ探し。Gガイド番組表の出演説明で確認。",
+      "note": "KAIRYU×松下由樹が上野で最新グルメ探し。",
       "source": "Gガイド番組表（2026-11-25放送情報）"
     },
     {
@@ -607,7 +607,7 @@
       "start": "2026-11-26T16:10:00+09:00",
       "url": "https://mazzel.tokyo/",
       "note": "FC限定ラジオ生放送。出演：NAOYA・SEITO。開始時刻は前後する可能性あり。",
-      "source": "MUZEUM公式お知らせ（ユーザー提供画像）"
+      "source": "MUZEUM公式お知らせ"
     },
     {
       "id": "app-20261126-instagram-live",
@@ -618,7 +618,7 @@
       "start": "2026-11-26T16:45:00+09:00",
       "url": "https://www.instagram.com/mazzel_official/",
       "note": "16:45頃から配信予定。",
-      "source": "MAZZEL公式X（ユーザー提供画像）"
+      "source": "MAZZEL公式X"
     },
     {
       "id": "app-20261126-mazzel-switch-m-on",
@@ -630,7 +630,7 @@
       "airEnd": "2026-11-27T00:00:00+09:00",
       "url": "https://www.skyperfectv.co.jp/",
       "note": "8人のONとOFFに迫る特別番組",
-      "source": "スカパー！番組検索（ユーザー提供画像・2026/11/7）"
+      "source": "スカパー！番組検索"
     },
     {
       "id": "app-20261128-dunk-tv",
@@ -642,7 +642,7 @@
       "airEnd": "2026-11-28T15:00:00+09:00",
       "url": "https://x.com/dunk_dance",
       "note": "D.U.N.K.特別番組・第4回",
-      "source": "D.U.N.K.公式X（ユーザー提供告知画像）"
+      "source": "D.U.N.K.公式X"
     },
     {
       "id": "app-20261128-best-artist-2026",
@@ -654,7 +654,7 @@
       "end": "2026-11-28T17:00:00+09:00",
       "url": "https://www.ntv.co.jp/best-artist/",
       "note": "第1部（16:00頃〜、一部地域を除く）に出演。個別の出演時刻は未発表。",
-      "source": "日本テレビ公式タイムテーブル画像（ユーザー提供）"
+      "source": "日本テレビ公式タイムテーブル画像"
     },
     {
       "id": "app-20261128-mazzel-room-premiere",
@@ -665,7 +665,7 @@
       "start": "2026-11-28T21:00:00+09:00",
       "url": "https://www.youtube.com/@MAZZEL_official",
       "note": "",
-      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像）"
+      "source": "MAZZEL公式週間スケジュール"
     },
     {
       "id": "app-20261128-talkabout-kairyu",
@@ -676,8 +676,8 @@
       "start": "2026-11-28T22:00:00+09:00",
       "airEnd": "2026-11-28T23:30:00+09:00",
       "url": "https://www.tbsradio.jp/talk/",
-      "note": "公式週間スケジュールに出演記載あり。Venue101と時間帯が重複。",
-      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像）"
+      "note": "Venue101と時間帯が重複。",
+      "source": "MAZZEL公式週間スケジュール"
     },
     {
       "id": "app-20261128-venue101",
@@ -688,8 +688,8 @@
       "start": "2026-11-28T23:00:00+09:00",
       "airEnd": "2026-11-28T23:30:00+09:00",
       "url": "https://www.web.nhk/tv/an/venue101/",
-      "note": "MAZZEL公式SNSで出演決定を告知。",
-      "source": "MAZZEL公式X（ユーザー提供・2026/11/21）"
+      "note": "",
+      "source": "MAZZEL公式X"
     },
     {
       "id": "app-20261130-arinoya3",
@@ -700,7 +700,7 @@
       "start": "2026-11-30T18:00:00+09:00",
       "url": "https://fod.fujitv.co.jp/title/502r/",
       "note": "EIKI出演",
-      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像・2026/11/30）"
+      "source": "MAZZEL公式週間スケジュール"
     },
     {
       "id": "app-20261204-duo-mission",
@@ -711,7 +711,7 @@
       "start": "2026-12-04T01:25:00+09:00",
       "url": "https://bangumi.org/",
       "note": "12/3（木）25:25〜26:25。シーズン2 #3（声優＆タップダンス回）。",
-      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像・2026/11/30）",
+      "source": "MAZZEL公式週間スケジュール",
       "airEnd": "2026-12-04T02:25:00+09:00"
     },
     {
@@ -721,18 +721,18 @@
       "media": "stream",
       "station": "MUZEUM",
       "start": "2026-12-04T16:00:00+09:00",
-      "note": "FC限定。開始時間は前後する可能性あり。個別視聴URL・終了時刻未確認。",
-      "source": "MUZEUM公式視聴用告知（ユーザー提供画像・2026/12/3）"
+      "note": "FC限定。開始時間は前後する可能性あり。",
+      "source": "MUZEUM公式視聴用告知"
     },
     {
       "id": "eiki-20261204-birthday-live",
-      "short": "EIKI BIRTHDAY LIVE（EIKI・NAOYA）",
-      "title": "MUZEUM EIKI BIRTHDAY LIVE 生配信（EIKI・NAOYA）",
+      "short": "EIKI BIRTHDAY LIVE（NAOYA・EIKI）",
+      "title": "MUZEUM EIKI BIRTHDAY LIVE 生配信（NAOYA・EIKI）",
       "media": "stream",
       "station": "MUZEUM",
       "start": "2026-12-04T16:40:00+09:00",
-      "note": "FC限定生配信。出演：EIKI・NAOYA。開始時間は前後する可能性あり。個別視聴URL・終了時刻未確認。",
-      "source": "MUZEUM公式視聴用告知（ユーザー提供画像・2026/12/3）"
+      "note": "FC限定生配信。出演：NAOYA・EIKI。開始時間は前後する可能性あり。",
+      "source": "MUZEUM公式視聴用告知"
     },
     {
       "id": "app-20261205-talkabout-kairyu",
@@ -744,7 +744,7 @@
       "airEnd": "2026-12-05T23:30:00+09:00",
       "url": "https://www.tbsradio.jp/talk/",
       "note": "生出演",
-      "source": "MAZZEL公式週間スケジュール（ユーザー提供画像・2026/11/30）"
+      "source": "MAZZEL公式週間スケジュール"
     },
     {
       "id": "app-20261205-saiseinouzume-eiki",
@@ -755,7 +755,7 @@
       "start": "2026-12-05T23:40:00+09:00",
       "url": "https://www.tokai-tv.com/saiseinouzume/",
       "note": "最終回にカメオ出演",
-      "source": "MAZZEL公式X（ユーザー提供画像・2026/11/7）",
+      "source": "MAZZEL公式X",
       "airEnd": "2026-12-06T00:30:00+09:00"
     },
     {
@@ -779,7 +779,7 @@
       "start": "2026-12-08T02:20:00+09:00",
       "airEnd": "2026-12-08T02:45:00+09:00",
       "note": "12/7(月)深夜26:20〜26:45。",
-      "source": "MAZZEL週間SCHEDULE（ユーザー提供画像・12/7〜12/13）"
+      "source": "MAZZEL週間SCHEDULE"
     },
     {
       "id": "app-20261209-dayday-eiki",
@@ -791,18 +791,18 @@
       "airEnd": "2026-12-09T11:10:00+09:00",
       "url": "https://www.ntv.co.jp/dayday/",
       "note": "曜日メンバーとして出演予定。時間は通常の番組放送枠。出演時間帯は未発表。生放送のため変更の可能性あり。",
-      "source": "DayDay.公式X（ユーザー提供画像・2026/12/4）"
+      "source": "DayDay.公式X"
     },
     {
       "id": "app-20261211-arinoya2",
-      "short": "有野屋書店2号店 第2回 EIKI・RYUKI",
-      "title": "有野屋書店2号店 第2回 EIKI・RYUKI出演",
+      "short": "有野屋書店2号店 第2回 RYUKI・EIKI",
+      "title": "有野屋書店2号店 第2回 RYUKI・EIKI出演",
       "media": "tv",
       "station": "フジテレビ",
       "start": "2026-12-11T01:45:00+09:00",
       "airEnd": "2026-12-11T02:15:00+09:00",
       "note": "12/10(木)深夜25:45〜26:15。",
-      "source": "MAZZEL週間SCHEDULE（ユーザー提供画像・12/7〜12/13）"
+      "source": "MAZZEL週間SCHEDULE"
     },
     {
       "id": "app-20261212-mazzel-room",
@@ -811,7 +811,7 @@
       "media": "stream",
       "station": "YouTube",
       "start": "2026-12-12T21:00:00+09:00",
-      "source": "MAZZEL週間SCHEDULE（ユーザー提供画像・12/7〜12/13）"
+      "source": "MAZZEL週間SCHEDULE"
     },
     {
       "id": "app-20261212-talkabout-kairyu",
@@ -833,7 +833,7 @@
       "station": "TBSチャンネル1",
       "start": "2026-12-13T11:30:00+09:00",
       "airEnd": "2026-12-13T14:15:00+09:00",
-      "source": "MAZZEL週間SCHEDULE（ユーザー提供画像・12/7〜12/13）"
+      "source": "MAZZEL週間SCHEDULE"
     },
     {
       "id": "app-20261223-dreamfestival-digest",
@@ -843,8 +843,7 @@
       "station": "テレビ朝日（関東ローカル）",
       "start": "2026-12-23T00:45:00+09:00",
       "airEnd": "2026-12-23T01:45:00+09:00",
-      "note": "12/22(火)深夜24:45〜25:45。3日間のライブと舞台裏のダイジェスト。告知にMAZZELの記載あり。放送演目は未確定。",
-      "source": "ユーザー提供の告知画像（2026/12/4）"
+      "note": "12/22(火)深夜24:45〜25:45。3日間のライブと舞台裏のダイジェスト。告知にMAZZELの記載あり。放送演目は未確定。"
     },
     {
       "id": "app-20261223-summersonic",
@@ -892,7 +891,7 @@
       "end": "2026-12-25T23:10:00+09:00",
       "url": "https://www.tv-asahi.co.jp/music/",
       "note": "MAZZEL出演決定。個別出演時刻は未発表。",
-      "source": "MAZZEL公式X（ユーザー提供画像・11/27）"
+      "source": "MAZZEL公式X"
     },
     {
       "id": "app-20261228-mtv-mazzel-starglow",
@@ -904,7 +903,7 @@
       "airEnd": "2026-12-28T13:00:00+09:00",
       "url": "https://www.mtvjapan.com/music/programs/202612-018",
       "note": "アンコール放送。両グループの独占インタビュー。",
-      "source": "MTV公式発表（2026/11/30） https://prtimes.jp/main/html/rd/p/000000063.000149509.html"
+      "source": "MTV公式発表（2026/11/30）"
     },
     {
       "id": "app-20261228-mtv-bmsg-backstage",
@@ -916,16 +915,16 @@
       "airEnd": "2026-12-28T16:00:00+09:00",
       "url": "https://www.mtvjapan.com/music/programs/202612-094",
       "note": "初回放送。MAZZEL出演、独占インタビューとライブ映像。",
-      "source": "MTV公式発表（2026/11/30） https://prtimes.jp/main/html/rd/p/000000063.000149509.html"
+      "source": "MTV公式発表（2026/11/30）"
     },
     {
       "id": "app-20261211-muzeum-kannai",
-      "short": "MUZEUM館内放送（EIKI・RAN）",
-      "title": "MUZEUM館内放送（EIKI・RAN／愛知公演日・FC限定）",
+      "short": "MUZEUM館内放送（RAN・EIKI）",
+      "title": "MUZEUM館内放送（RAN・EIKI／愛知公演日・FC限定）",
       "media": "stream",
       "station": "MUZEUM（FC）",
       "start": "2026-12-11T16:00:00+09:00",
-      "note": "FC限定の生放送。開始時刻は前後する場合あり。出演：EIKI・RAN。視聴リンクは個別記事で案内。"
+      "note": "FC限定の生放送。開始時刻は前後する場合あり。出演：RAN・EIKI。"
     }
   ]
 }
