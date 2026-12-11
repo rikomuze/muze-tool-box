@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f2eb">
+<title>MUZE TOOL BOX アプリ試作版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f2eb;--ink:#302e29;--muted:#77766d;--line:#d8d4ca;--green:#294c40;--rust:#9d4b3c;--serif:"Noto Serif JP","Yu Mincho",serif;--display:"DM Serif Display",Georgia,serif;--sans:"Noto Sans JP","Hiragino Sans",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.75 var(--sans)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}button{border:0;background:none}svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{max-width:720px;margin:auto;min-height:100dvh;padding-bottom:calc(86px + env(safe-area-inset-bottom))}.header{display:flex;align-items:center;justify-content:space-between;padding:calc(15px + env(safe-area-inset-top)) 24px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:3}.brand{font-family:var(--display);font-size:21px;letter-spacing:.02em;line-height:1}.brand small{display:block;font:9px/1.8 var(--sans);letter-spacing:.2em;color:var(--muted)}.round{height:42px;width:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}.main{padding:0 24px}.hero{padding:32px 0 25px;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;letter-spacing:.17em;font-weight:500;text-transform:uppercase;color:var(--muted)}.hero h1{font:normal clamp(45px,10vw,72px)/1.03 var(--display);margin:10px 0 12px;letter-spacing:-.04em}.hero p{font:500 14px/1.8 var(--serif);margin:0}.date{font:normal 27px/1 var(--display);color:var(--green);letter-spacing:.02em}.section{padding:24px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h2{font:500 21px/1.5 var(--serif);margin:0}.linkbtn{font-size:12px;white-space:nowrap;color:var(--green);padding:8px 0;text-decoration:underline;text-underline-offset:4px}.record{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.record:first-of-type{border-top:0}.record .when{min-width:59px;color:var(--green);font:normal 25px/1 var(--display);font-variant-numeric:tabular-nums}.record .when small{font:11px/1.6 var(--sans);display:block;color:var(--muted);margin-top:4px}.record .detail{flex:1;min-width:0}.record strong{font-weight:500;display:block;overflow-wrap:anywhere}.record .meta,.note{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.record .arrow{color:var(--muted);text-decoration:none;padding:10px 0 10px 7px}.empty{color:var(--muted);font-size:13px;padding:10px 0}.urgent{color:var(--rust)!important}.feature{background:var(--green);color:var(--paper);margin:18px 0 0;padding:22px 20px;display:flex;align-items:flex-end;gap:20px;justify-content:space-between}.feature .eyebrow,.feature .meta{color:#c9d3c8}.feature h3{font:500 19px/1.55 var(--serif);margin:8px 0}.feature .big{font:normal 53px/1 var(--display);white-space:nowrap}.feature .big small{font:12px var(--sans)}.feature button{color:inherit;padding:0;text-align:left}.feature .right{text-align:right}.pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}.pair>button{text-align:left;padding:21px 12px 21px 0;min-height:130px}.pair>button+button{border-left:1px solid var(--line);padding-left:20px}.pair .number{font:normal 41px/1.2 var(--display);color:var(--green);display:block;margin:10px 0}.pair h3{font:500 16px var(--serif);margin:0}.page-title{padding:26px 0 20px;border-bottom:1px solid var(--line)}.page-title h1{font:normal 40px/1.1 var(--display);margin:4px 0 8px}.page-title p{margin:0;color:var(--muted)}.solid{display:block;width:100%;border:1px solid var(--green);background:var(--green);color:#fff;padding:13px 16px;text-align:center;text-decoration:none;margin:18px 0;min-height:48px}.outline{display:block;width:100%;border:1px solid var(--line);padding:12px 16px;text-align:center;text-decoration:none;margin:12px 0;min-height:48px}.tabs{display:flex;gap:18px;overflow:auto;border-bottom:1px solid var(--line);margin:13px 0}.tabs button{padding:10px 0;white-space:nowrap;color:var(--muted);border-bottom:2px solid transparent}.tabs button.active{color:var(--ink);border-color:var(--green)}.nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:720px;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 8px calc(7px + env(safe-area-inset-bottom));gap:0}.nav button{display:grid;justify-items:center;gap:3px;padding:6px 0;font-size:10px;color:var(--muted);border-top:2px solid transparent;min-height:52px}.nav button[aria-current=page]{color:var(--green);border-color:var(--green);font-weight:600}.nav svg{width:21px;height:21px}.status{font-size:11px;color:var(--muted);padding:14px 0}.notice{border:1px solid var(--line);padding:14px;margin:14px 0;font-size:12px}.notice strong{display:block}.frame-wrap{height:calc(100dvh - 180px - env(safe-area-inset-bottom));min-height:320px;display:flex;flex-direction:column}.frame-wrap iframe{width:100%;flex:1;border:0;background:white}.framebar{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}.framebar button,.framebar a{padding:8px 0}.footer{font-size:11px;color:var(--muted);padding:22px 0}.task-mark{color:var(--green);font-size:18px;width:25px;flex:none}.settings-row{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}.settings-row span:last-child{color:var(--muted);text-align:right}.error{color:var(--rust)}[hidden]{display:none!important}
+@media(min-width:600px){.main{padding:0 36px}.header{padding-left:36px;padding-right:36px}.hero{padding-top:42px}}@media(max-width:350px){.main{padding:0 15px}.header{padding-left:15px;padding-right:15px}.nav button{font-size:9px}.pair>button+button{padding-left:12px}.feature .big{font-size:38px}}
+.header{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:12px;align-items:center;min-height:88px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:10px}.friend{justify-self:center;display:flex;align-items:center;justify-content:center;width:70px;height:70px;padding:0;border-radius:50%;background:#eeebe3;overflow:hidden}.friend img{display:block;width:100%;height:100%;object-fit:contain;padding:5px}.hero{padding:25px 0 22px}.hero .date{font-size:clamp(35px,8vw,52px);letter-spacing:-.02em;line-height:1.2}.hero .date .eyebrow{display:block;font:500 11px/1.8 var(--sans);letter-spacing:.22em;margin:5px 0 0}.hero .today-note{font:400 12px/1.7 var(--sans);color:var(--muted);margin-top:9px}.round{background:transparent}.friend:focus-visible{outline-offset:3px}@media(min-width:600px){.hero{padding:28px 0 24px}}.frame-wrap{height:calc(100dvh - 205px - env(safe-area-inset-bottom))}.setup{border:0;background:var(--paper);color:var(--ink);width:min(100%,600px);max-width:100%;max-height:100dvh;height:100dvh;margin:auto;padding:0;overflow:auto}.setup::backdrop{background:rgba(48,46,41,.38)}.setup-inner{min-height:100%;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 26px calc(20px + env(safe-area-inset-bottom))}.setup-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.setup-top button{font-size:12px;color:var(--muted);min-height:44px}.setup-progress{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0 25px}.setup-progress span{height:2px;background:var(--line)}.setup-progress span.on{background:var(--green)}.setup-friend{width:96px;height:96px;object-fit:contain;margin:8px auto 20px;display:block}.setup h2{font:500 27px/1.5 var(--serif);margin:10px 0 14px}.setup p{margin:0 0 16px;line-height:1.9}.setup-status{padding:14px 0;border-block:1px solid var(--line);margin:16px 0;color:var(--green)}.setup-actions{margin-top:auto;padding-top:24px}.setup .solid,.setup .outline{margin:10px 0}.setup-back{display:block;margin:8px auto;color:var(--muted);font-size:12px;min-height:44px}.setup-frame{flex:1;width:100%;min-height:380px;border:0;background:#fff}.setup-inner.in-frame{padding:10px}.setup-caption{font-size:12px;color:var(--muted)}</style>
+</head>
+<body><div class="shell">
+<header class="header"><button id="home-button" class="round" aria-label="ホーム"></button><button id="friend" class="friend" data-go="town" aria-label="LITTLE TOWNを開く"></button><button id="settings" class="round" aria-label="設定"></button></header>
+<main id="main" class="main"></main>
+<nav id="nav" class="nav" aria-label="メインメニュー"></nav>
+</div>
+<dialog id="setup" class="setup" aria-labelledby="setup-title"></dialog>
+<script>
+"use strict";
+const BASE=new URL("../",location.href);
+const PAGES={home:"",deadline:"deadline-board/",exchange:"exchange-log/",day:"muze-day/",town:"little-town/"};
+const ICONS={home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',deadline:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 2v6m10-6v6M3 10h18m-13 5h3m3 0h3"/>',exchange:'<path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/>',day:'<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2"/>',town:'<path d="M2 20h20M4 20V11l5-5 5 5v9m0-8 4-4 4 4v8M7 20v-5h4v5M18 15v2"/>',settings:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[k]+'</svg>';
+const LABELS={home:"ホーム",deadline:"締め切り",exchange:"交換",day:"MUZE DAY",town:"LITTLE TOWN"};
+const main=document.querySelector("#main");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];
+function read(k){try{const v=localStorage.getItem(k);return {value:v===null?null:JSON.parse(v),error:false}}catch(e){return {value:null,error:true}}}
+function keyRead(){try{const k=(localStorage.getItem("muze_tool_box_key_v1")||"").toUpperCase().replace(/\s+/g,"").replace(/_/g,"-");return /^MUZE-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(k)?k:""}catch(e){return ""}}
+function jstDate(ms=Date.now()){return Number.isFinite(ms)?new Date(ms+32400000).toISOString().slice(0,10):""}
+const today=()=>jstDate();
+function stamp(s,end=false){if(!s)return NaN;if(/^\d{4}-\d{2}-\d{2}$/.test(s))return Date.parse(s+(end?"T23:59:59+09:00":"T00:00:00+09:00"));return Date.parse(s)}
+function time(s){const t=stamp(s);if(!Number.isFinite(t))return "";return /^\d{4}-\d{2}-\d{2}$/.test(s)?"終日":new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(t)}
+function md(s){const t=stamp(s);if(!Number.isFinite(t))return "未定";const d=new Date(t+32400000);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()}
+const daysUntil=s=>Math.round((stamp(s)-stamp(today()))/86400000);
+const urlFor=k=>new URL(PAGES[k],BASE).href;
+const safeUrl=s=>{try{const u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:""}catch(e){return ""}};
+let active="home",filter="all",frame=false,catalog=null,appearances=null,fetchError=false,loading=false;
+function snapshot(){const deadline=read("muze-deadline-board:v1"),key=keyRead(),exchange=read(key?"muze_exchange_log_v1:"+key:"muze_exchange_log_v1"),day=read("muze_day_v2"),town=read("little-town-rikomuze-v1");return{deadline,key,exchange,day,town}}
+function deadlineRows(s){
+ const st=s.deadline.value&&typeof s.deadline.value==="object"?s.deadline.value:{};
+ const rows=arr(catalog).map(c=>({...c,...(st.state&&Object.hasOwn(st.state,c.id)?st.state[c.id]:{})})).concat(arr(st.custom));
+ const out=[];const now=Date.now();
+ for(const r of rows){
+ const status=r.status||"todo",decision=r.decision||"";
+ if(["lost","paid","watched","skip"].includes(status)||decision==="no")continue;
+ const flow=r.flow||({stream:"watch",payment:"pay",goods:"buy"}[r.category]||"lottery");
+ if(status==="applied"&&flow==="lottery"){out.push({...r,at:r.resultAt||"",kind:"当落",waiting:true});continue}
+ if(status==="applied")continue;
+ if(status==="won"){out.push({...r,at:r.paymentEnd||"",kind:"当選・要確認",waiting:true});continue}
+ const ms=stamp(r.end,true);
+ if(Number.isFinite(ms)&&ms<now&&decision!=="yes")continue;
+ out.push({...r,at:r.end||"",kind:({stream:"配信",payment:"入金",goods:"グッズ",ticket:"チケット",serial:"応募",event:"イベント"}[r.category]||"締め切り"),waiting:decision==="yes"});
+ }
+ return out.sort((a,b)=>(stamp(a.at,true)||Infinity)-(stamp(b.at,true)||Infinity));
+}
+const exchangeDone=r=>["交換完了","受取完了","譲渡完了"].includes(r.status);
+const dayRows=s=>arr(s.day.value?.days).filter(d=>Number.isFinite(stamp(d.date))).sort((a,b)=>a.date.localeCompare(b.date));
+const townTasks=s=>arr(s.town.value?.tasks);
+function townDone(s,t){return arr(s.town.value?.log).some(x=>x.id===t.id&&x.day===today())}
+function rec(title,meta,when,sub,href,urgent=false){return '<div class="record">'+(when?'<div class="when '+(urgent?'urgent':'')+'">'+esc(when)+'<small>'+esc(sub||"")+'</small></div>':'')+'<div class="detail"><strong>'+esc(title)+'</strong><div class="meta">'+esc(meta||"")+'</div></div>'+(href?'<a class="arrow" href="'+esc(href)+'" aria-label="'+esc(title)+' のリンク" target="_blank" rel="noopener noreferrer">↗</a>':'')+'</div>'}
+const empty=t=>'<div class="empty">'+esc(t)+'</div>';
+const section=(en,title,view,body)=>'<section class="section"><div class="eyebrow">'+en+'</div><div class="section-head"><h2>'+title+'</h2>'+(view?'<button class="linkbtn" data-go="'+view+'">すべて見る</button>':'')+'</div>'+body+'</section>';
+const title=(en,jp,sub)=>'<div class="page-title"><div class="eyebrow">'+jp+'</div><h1>'+en+'</h1><p>'+sub+'</p></div>';
+const openBtn=(k,t)=>'<button class="solid" data-open="'+k+'">'+t+'　→</button>';
+const tabs=opts=>'<div class="tabs" role="group" aria-label="表示切替">'+opts.map(([k,l])=>'<button data-filter="'+k+'" class="'+(filter===k?'active':'')+'" aria-pressed="'+(filter===k)+'">'+l+'</button>').join("")+'</div>';
+function dRec(r){return rec(r.short||r.title||"無題",r.kind+(r.waiting?" ・ 要確認":"")+(r.note?" ・ "+r.note:""),md(r.at),time(r.at),safeUrl(r.url),Number.isFinite(stamp(r.at,true))&&jstDate(stamp(r.at,true))<=today())}
+function aRec(a){return rec(a.short||a.title,a.station||a.media||"",md(a.start),time(a.start),safeUrl(a.url))}
+function loadNote(){return fetchError?'<div class="notice error">一部または全部の共通情報を取得できませんでした。取得済みの情報と端末内の追加項目を表示しています。<button class="linkbtn" data-retry>再取得</button></div>':loading?empty("共通情報を読み込み中…"):""}
+function upcomingAir(){return arr(appearances).filter(a=>Number.isFinite(stamp(a.start))&&((Number.isFinite(stamp(a.airEnd))?stamp(a.airEnd):stamp(a.start))>=Date.now())).sort((a,b)=>stamp(a.start)-stamp(b.start))}
+function home(s){
+ const d=deadlineRows(s),my=d.filter(r=>r.waiting&&(!r.at||(jstDate(stamp(r.at,true))&&jstDate(stamp(r.at,true))<=today()))),a=upcomingAir(),next=dayRows(s).find(x=>x.date>=today()),trade=arr(s.exchange.value),tasks=townTasks(s);
+ const dayDate=new Date(stamp(today())+32400000);const dayName=["SUN","MON","TUE","WED","THU","FRI","SAT"][dayDate.getUTCDay()];
+ let h='<div class="hero"><div class="date">'+today().replace(/-/g,".")+' <span class="eyebrow">'+dayName+'</span></div></div>';
+ h+=section("01 / DEADLINE","今日の締め切り","deadline",loadNote()+(d.filter(r=>!r.waiting&&r.at&&jstDate(stamp(r.at,true))===today()).map(dRec).join("")||empty(catalog===null?"共通情報の取得後に表示します。":"今日の未対応の共通締め切りはありません。"))+(my.length?'<div class="eyebrow" style="margin-top:14px">確認すること</div>'+my.slice(0,5).map(dRec).join(""):""));
+ h+=section("02 / ON AIR","次の出演","deadline",a.length?a.slice(0,2).map(aRec).join(""):empty("表示できる出演情報はありません。"));
+ h+='<div class="feature"><button data-go="day"><div class="eyebrow">03 / NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?md(next.date)+" ・ "+(next.venue||""):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
+ h+='<div class="pair"><button data-go="exchange"><div class="eyebrow">04 / EXCHANGE</div><span class="number">'+(s.exchange.value===null?"—":trade.filter(r=>!exchangeDone(r)).length)+'</span><h3>交換対応中</h3></button><button data-go="town"><div class="eyebrow">05 / LITTLE TOWN</div><span class="number">'+(s.town.value===null?"—":tasks.filter(t=>townDone(s,t)).length+" / "+tasks.length)+'</span><h3>今日のタスク</h3></button></div>';
+ return h+'<div class="footer">個人情報は端末内で読み取ります。<br>非公式ファンメイドツール ・ 開発プレビュー v0.2</div>';
+}
+function deadline(s){const d=deadlineRows(s),a=upcomingAir();return title("Deadline","締め切り・出演","応募・当落・見逃しを、一か所で。")+openBtn("deadline","締め切りボードを管理")+loadNote()+tabs([["all","すべて"],["mine","やること"],["air","出演"]])+ (filter==="air"?(a.map(aRec).join("")||empty("出演情報はありません。")):((filter==="mine"?d.filter(r=>r.waiting):d).map(dRec).join("")||empty("該当する締め切りはありません。")))}
+function itemText(list){return arr(list).map(x=>[x.member==="その他"?x.other:x.member,x.type,x.series,x.detail].filter(Boolean).join(" / ")).join("、")}
+function exchange(s){const rows=arr(s.exchange.value).filter(r=>filter==="done"?exchangeDone(r):!exchangeDone(r));return title("Exchange","交換ログ","約束から完了まで。大切なやりとりの記録。")+openBtn("exchange","交換ログを管理・同期")+(s.exchange.value===null?empty("この保存領域に交換ログがありません。管理画面で既存のMUZE KEYを読み込めます。"):'<div class="status">この端末の保存データ ・ クラウド最新状態は管理画面で同期</div>')+tabs([["all","対応中"],["done","完了"]])+(rows.map(r=>rec(r.name||"名前なし",[r.tradeType||"交換",r.status||"仮約束",itemText(r.giveItems),itemText(r.getItems)].filter(Boolean).join(" ・ "),r.dueDate?md(r.dueDate):"",r.dueDate?"予定":"")).join("")||empty("該当する記録はありません。"))}
+function day(s){const rows=dayRows(s).filter(x=>filter==="past"?x.date<today():x.date>=today());return title("MUZE DAY","現場の予定","楽しみな一日を、私だけのしおりに。")+openBtn("day","予定・しおりを管理・同期")+tabs([["all","これから"],["past","思い出"]])+(rows.map(d=>rec(d.title||"現場",d.venue||"",md(d.date),d.date>=today()?(daysUntil(d.date)===0?"当日":"あと"+daysUntil(d.date)+"日"):"終了")).join("")||empty("この端末に該当する予定はありません。管理画面から登録・復元できます。"))}
+function town(s){const tasks=townTasks(s);return title("Little Town","LITTLE TOWN","小さな積み重ねを、街に残そう。")+openBtn("town","街を開く・タスクを記録")+section("TODAY","今日のタスク","",tasks.map(t=>'<div class="record"><div class="task-mark">'+(townDone(s,t)?"✓":"○")+'</div><div class="detail"><strong>'+esc(t.name||"タスク")+'</strong><div class="meta">'+(townDone(s,t)?"DONE":"NOT YET")+'</div></div></div>').join("")||empty("この端末にタスクはありません。"))+'<div class="section"><div class="eyebrow">MY RECORD</div><div class="date">'+arr(s.town.value?.log).length+' <small style="font:12px var(--sans)">records</small></div><p class="note">街やアバターは既存のLITTLE TOWN画面で確認できます。バックアップの書き出し・復元も既存機能を利用します。</p></div>'}
+function settings(s){return title("Settings","設定","既存データとの接続状況")+'<button class="outline" data-setup-start>はじめての使い方・データ引き継ぎ</button>'+'<div class="settings-row"><span>MUZE KEY</span><span>'+(s.key?"この端末に設定済み":"未設定")+'</span></div>'+[["締め切り",s.deadline],["交換",s.exchange],["MUZE DAY",s.day],["LITTLE TOWN",s.town]].map(([label,v])=>'<div class="settings-row"><span>'+label+'</span><span class="'+(v.error?"error":"")+'">'+(v.error?"読み取りエラー":v.value===null?"保存データなし":"端末内にデータあり")+'</span></div>').join("")+'<div class="notice"><strong>データ移行について</strong>同じブラウザ・保存領域では既存データを読み取ります。別端末では交換・MUZE DAYはMUZE KEY、LITTLE TOWNは既存のJSON復元機能を利用してください。締め切りは下の書き出し・取り込みでも移せます。取り込み時に既存項目は上書きしません。</div><button class="outline" data-export>締め切りの個人データを書き出す</button><button class="outline" data-import>締め切りのバックアップを取り込む</button><input id="deadline-import" type="file" accept=".json,application/json" hidden><button class="outline" data-open="exchange">MUZE KEYを管理する</button><button class="outline" data-open="town">LITTLE TOWN バックアップ・復元</button><a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a><p class="note">このプレビューのホーム・一覧は読み取り専用です。通常の編集は既存管理画面で行います。締め切りの取り込みを明示的に実行した場合のみ、保存データに追加します。</p>'}
+function avatarInfo(s){
+ const v=s.town.value;
+ const avatar=typeof v?.avatar==="string"&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(v.avatar)?v.avatar:"";
+ const name=typeof v?.name==="string"&&v.name.trim()?v.name.trim().slice(0,18):"まる";
+ return {src:avatar||new URL("little-town/default-cat.webp",BASE).href,name:!avatar&&name==="まるこ"?"まる":name};
+}
+function paintFriend(s){
+ const f=document.querySelector("#friend"),info=avatarInfo(s);
+ if(f.dataset.avatar!==info.src){const img=document.createElement("img");img.src=info.src;img.alt="";img.addEventListener("error",()=>{const fallback=new URL("little-town/default-cat.webp",BASE).href;if(img.src!==fallback)img.src=fallback});f.replaceChildren(img);f.dataset.avatar=info.src}
+ f.setAttribute("aria-label",info.name+"のLITTLE TOWNを開く");
+}
+function render(){
+ document.querySelector("#nav").innerHTML=Object.keys(LABELS).map(k=>'<button data-go="'+k+'" '+(active===k?'aria-current="page"':'')+'>'+icon(k)+'<span>'+LABELS[k]+'</span></button>').join("");
+ const s=snapshot();paintFriend(s);
+ if(frame)return;
+ const views={home,deadline,exchange,day,town,settings};
+ main.innerHTML=(Object.values(s).some(x=>x?.error)?'<div class="notice error">一部の端末データを読み取れません。上書きは行いません。</div>':'')+views[active](s);
+}
+function go(k){if(!["home","deadline","exchange","day","town","settings"].includes(k))k="home";frame=false;active=k;filter="all";render();window.scrollTo(0,0)}
+function openExisting(k){if(!PAGES[k])return;if(!confirm("既存の管理画面を開きます。編集・同期すると従来版のデータにも反映されます。よろしいですか？"))return;frame=true;const url=urlFor(k);main.innerHTML='<div class="frame-wrap"><div class="framebar"><button data-close>← 一覧へ戻る</button><a href="'+esc(url)+'">従来の画面で開く ↗</a></div><iframe title="'+esc(LABELS[k])+'の既存管理画面" src="'+esc(url)+'"></iframe></div>';window.scrollTo(0,0)}
+async function refresh(){if(loading)return;loading=true;fetchError=false;render();const paths=["deadline-board/deadlines.json","deadline-board/appearances.json"];const results=await Promise.allSettled(paths.map(async p=>{const r=await fetch(new URL(p,BASE),{cache:"no-store"});if(!r.ok)throw Error(r.status);const j=await r.json();if(!Array.isArray(j.items))throw Error("invalid");return j.items}));if(results[0].status==="fulfilled")catalog=results[0].value;if(results[1].status==="fulfilled")appearances=results[1].value;fetchError=results.some(r=>r.status==="rejected");loading=false;render()}
+
+const DEADLINE_KEY="muze-deadline-board:v1";
+function validDeadline(v){
+ if(!v||typeof v!=="object"||Array.isArray(v)||!v.state||typeof v.state!=="object"||Array.isArray(v.state)||!Array.isArray(v.custom))return false;
+ const idOK=id=>typeof id==="string"&&id.length>0&&id.length<=250&&!["__proto__","constructor","prototype"].includes(id);
+ return Object.entries(v.state).every(([id,x])=>idOK(id)&&x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).every(k=>["status","decision"].includes(k))&&(!Object.hasOwn(x,"status")||["todo","applied","won","lost","paid","watched","skip"].includes(x.status))&&(!Object.hasOwn(x,"decision")||["","yes","no"].includes(x.decision)))&&v.custom.every(x=>x&&typeof x==="object"&&!Array.isArray(x)&&idOK(x.id)&&typeof (x.short||x.title)==="string"&&["status","decision","title","short","category","flow","start","end","resultAt","resultNote","tag","note","url","id","source","_custom"].every(k=>!Object.hasOwn(x,k)||["string","boolean"].includes(typeof x[k]))&&!Object.hasOwn(x,"__proto__")&&!Object.hasOwn(x,"constructor")&&!Object.hasOwn(x,"prototype"));
+}
+function mergeDeadline(current,incoming){
+ if(!validDeadline(current)||!validDeadline(incoming))throw Error("形式が違います。");
+ const state=Object.assign(Object.create(null),current.state),custom=current.custom.slice(),ids=new Set(custom.map(x=>x.id));let added=0,skipped=0;
+ for(const [id,v] of Object.entries(incoming.state)){if(Object.hasOwn(state,id))skipped++;else{state[id]=v;added++}}
+ for(const x of incoming.custom){if(ids.has(x.id))skipped++;else{custom.push(x);ids.add(x.id);added++}}
+ return{data:{...current,state,custom},added,skipped}
+}
+function exportDeadline(){
+ const v=read(DEADLINE_KEY);if(v.error||!validDeadline(v.value)){alert("書き出せる締め切りの個人データがありません。");return}
+ const blob=new Blob([JSON.stringify({format:"muze-deadline-backup",version:1,exportedAt:new Date().toISOString(),data:v.value},null,2)],{type:"application/json"});
+ const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="muze-deadline-backup-"+today()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)
+}
+async function importDeadline(file){
+ if(!file)return;
+ try{
+ if(file.size>3*1024*1024)throw Error("3MB以下のファイルを選んでください。");
+ const backup=JSON.parse(await file.text());if(backup.format!=="muze-deadline-backup"||backup.version!==1||!validDeadline(backup.data))throw Error("締め切りのバックアップ形式ではありません。");
+ const before=read(DEADLINE_KEY);if(before.error||before.value!==null&&!validDeadline(before.value))throw Error("既存データを安全に読み取れないため、取り込みを中止しました。");
+ const merged=mergeDeadline(before.value||{state:{},custom:[]},backup.data);
+ if(!merged.added){alert("追加できる新しい項目はありません。既存項目は変更していません。");return}
+ if(!confirm(merged.added+"項目を追加します。既存の"+merged.skipped+"項目（重複）は上書きしません。続けますか？"))return;
+ const latest=read(DEADLINE_KEY);if(latest.error||JSON.stringify(latest.value)!==JSON.stringify(before.value))throw Error("別の画面でデータが変更されました。もう一度取り込んでください。");
+ localStorage.setItem(DEADLINE_KEY,JSON.stringify(merged.data));alert(merged.added+"項目を取り込みました。");render();if(setupDialog.open&&!setupFrame)paintSetup()
+ }catch(e){alert("取り込めませんでした："+(e.message||"エラー"))}
+}
+
+
+const SETUP_KEY="muze-app-onboarding-v1",setupDialog=document.querySelector("#setup");
+let setupStep=0,setupFrame="";
+const steps=[
+ ["WELCOME","はじめまして。","今までの推し活を、ひとつの場所に。","同じブラウザに保存されたデータは自動で読み取ります。初めての方も、必要な項目だけ進めてください。","セットアップを始める"],
+ ["DEADLINE","締め切りを忘れずに。","応募・当落・入金・見逃し配信を管理できます。","以前のバックアップがある場合は取り込めます。既存項目は上書きしません。","交換ログへ進む"],
+ ["EXCHANGE","交換の約束をまとめよう。","交換・買取・譲渡の約束と進捗を管理します。","以前のMUZE KEYで復元・同期できます。管理画面を開くと既存の同期処理が動きます。KEYがない場合は既存画面で発行されます。","MUZE DAYへ進む"],
+ ["MUZE DAY","次の現場を楽しみに。","ライブの予定・持ち物・待ち合わせを一日のしおりに。","以前のKEYを確認して同期します。交換と別のKEYを使っている場合は、無理に変更しないでください。","LITTLE TOWNへ進む"],
+ ["LITTLE TOWN","いつものキャラと、また。","タスクを記録して街を育てよう。登録済みのキャラはホーム上部に表示されます。","別の保存領域ではJSONバックアップから復元できます。既存の街を置き換える場合は先に書き出してください。","確認へ進む"],
+ ["READY","これからも、楽しい推し活を。","下のナビゲーションから4つの機能を使えます。","以下は現在の端末で確認できた記録です。クラウドの同期完了を保証するものではありません。設定からいつでも再確認できます。","ホームを開く"]
+];
+function setupState(){return read(SETUP_KEY).value||{}}
+function rememberSetup(done=false,later=false){try{localStorage.setItem(SETUP_KEY,JSON.stringify({step:setupStep,done,later}))}catch(e){}}
+function setupInfo(s){
+ const d=s.deadline.value,y=s.day.value,t=s.town.value;
+ const desc=(r,ok,label)=>r.error?"読み取りエラー":r.value===null?"この端末に保存データなし":ok?label:"保存形式を確認してください";
+ return {deadline:desc(s.deadline,!!d&&typeof d.state==="object"&&Array.isArray(d.custom),Object.keys(d?.state||{}).length+"件の個人設定・"+arr(d?.custom).length+"件の追加項目"),exchange:desc(s.exchange,Array.isArray(s.exchange.value),arr(s.exchange.value).length+"件の交換ログ"),day:desc(s.day,Array.isArray(y?.days),arr(y?.days).length+"件の予定"),town:desc(s.town,Array.isArray(t?.tasks)&&Array.isArray(t?.log),arr(t?.tasks).length+"件のタスク・"+arr(t?.log).length+"件の記録")};
+}
+const sb=(label,attr,cls="outline")=>'<button type="button" class="'+cls+'" '+attr+'>'+esc(label)+'</button>';
+function paintSetup(){
+ if(!setupDialog.open||setupFrame)return;
+ const s=snapshot(),info=setupInfo(s),step=steps[setupStep],k=["","deadline","exchange","day","town",""][setupStep];
+ let h='<div class="setup-inner"><div class="setup-top"><span class="eyebrow">GETTING STARTED · '+(setupStep+1)+' / 6</span><button data-setup-later>あとで</button></div><div class="setup-progress">'+steps.map((_,i)=>'<span class="'+(i<=setupStep?"on":"")+'"></span>').join("")+'</div>';
+ if([0,4,5].includes(setupStep))h+='<img class="setup-friend" src="'+esc(avatarInfo(s).src)+'" alt="">';
+ h+='<div class="eyebrow">'+step[0]+'</div><h2 id="setup-title">'+step[1]+'</h2><p>'+step[2]+'</p><p class="setup-caption">'+step[3]+'</p>';
+ if(k)h+='<div class="setup-status"><div class="eyebrow">ON THIS DEVICE</div>'+esc(info[k])+'</div>';
+ if(k==="deadline")h+=sb("バックアップを取り込む","data-setup-import")+'<input type="file" id="setup-import" accept=".json,application/json" hidden>'+sb("締め切りボードを見る",'data-setup-tool="deadline"');
+ if(k==="exchange")h+='<p class="setup-caption">MUZE KEY：'+(s.key?"設定済み":"未設定")+'</p>'+sb("MUZE KEYを確認・同期",'data-setup-tool="exchange"');
+ if(k==="day")h+=sb("予定のKEY・同期を確認",'data-setup-tool="day"');
+ if(k==="town")h+=sb("街を開く・バックアップから復元",'data-setup-tool="town"');
+ if(setupStep===5)h+=Object.entries(info).map(([id,v])=>'<div class="settings-row"><span>'+LABELS[id]+'</span><span>'+esc(v)+'</span></div>').join("");
+ h+='<div class="setup-actions">'+sb(step[4],"data-setup-next","solid")+(setupStep?sb("戻る","data-setup-back","setup-back"):"")+'</div></div>';
+ setupDialog.innerHTML=h;setupDialog.scrollTop=0;
+}
+function startSetup(reset=false){if(setupDialog.open)return;const old=setupState();setupStep=reset?0:Math.max(0,Math.min(5,Number.isInteger(old.step)?old.step:0));setupFrame="";setupDialog.showModal();paintSetup()}
+function finishSetup(done){setupFrame="";rememberSetup(done,!done);setupDialog.close();setupDialog.innerHTML="";go("home")}
+function openSetupTool(k){
+ if(!["deadline","exchange","day","town"].includes(k))return;
+ if(!confirm("既存の管理画面を開きます。編集・同期すると従来版のデータにも反映されます。よろしいですか？"))return;
+ setupFrame=k;
+ setupDialog.innerHTML='<div class="setup-inner in-frame"><div class="setup-top"><button data-setup-return>← セットアップへ戻る</button><span class="eyebrow">'+LABELS[k]+'</span></div><p class="setup-caption">同期や復元の処理が終わってから戻ってください。</p><iframe title="'+LABELS[k]+'の管理画面" class="setup-frame" src="'+esc(urlFor(k))+'"></iframe></div>';
+}
+setupDialog.addEventListener("cancel",e=>{e.preventDefault();if(setupFrame){setupFrame="";paintSetup()}else finishSetup(false)});
+setupDialog.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.hasAttribute("data-setup-later"))finishSetup(false);
+ else if(b.hasAttribute("data-setup-next")){if(setupStep===5)finishSetup(true);else{setupStep++;rememberSetup();paintSetup()}}
+ else if(b.hasAttribute("data-setup-back")){setupStep=Math.max(0,setupStep-1);rememberSetup();paintSetup()}
+ else if(b.dataset.setupTool)openSetupTool(b.dataset.setupTool);
+ else if(b.hasAttribute("data-setup-return")){setupFrame="";paintSetup();render()}
+ else if(b.hasAttribute("data-setup-import"))document.querySelector("#setup-import")?.click();
+});
+setupDialog.addEventListener("change",e=>{if(e.target.id==="setup-import"){const f=e.target.files?.[0];e.target.value="";importDeadline(f)}});
+
+document.querySelector("#home-button").innerHTML=icon("home");
+document.querySelector("#home-button").addEventListener("click",()=>go("home"));
+document.querySelector("#settings").innerHTML=icon("settings");
+document.querySelector("#settings").addEventListener("click",()=>go("settings"));
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-setup-start"))startSetup(true);else if(b.dataset.go)go(b.dataset.go);else if(b.dataset.open)openExisting(b.dataset.open);else if(b.hasAttribute("data-close")){frame=false;render()}else if(b.dataset.filter){filter=b.dataset.filter;render()}else if(b.hasAttribute("data-retry"))refresh();else if(b.hasAttribute("data-export"))exportDeadline();else if(b.hasAttribute("data-import"))document.querySelector("#deadline-import")?.click()});
+document.addEventListener("change",e=>{if(e.target.id==="deadline-import"){const f=e.target.files?.[0];e.target.value="";importDeadline(f)}});
+window.addEventListener("storage",()=>{if(!frame)render()});
+window.addEventListener("pageshow",()=>{if(!frame)render()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!frame)refresh()});
+go("home");refresh();
+const onboarding=setupState();if(!onboarding.done&&!onboarding.later)startSetup();
+</script>
+</body></html>
