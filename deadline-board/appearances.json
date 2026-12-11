@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-11",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -917,6 +917,16 @@
       "url": "https://www.mtvjapan.com/music/programs/202612-094",
       "note": "初回放送。MAZZEL出演、独占インタビューとライブ映像。",
       "source": "MTV公式発表（2026/11/30） https://prtimes.jp/main/html/rd/p/000000063.000149509.html"
+    },
+    {
+      "id": "app-20261211-muzeum-kannai",
+      "short": "MUZEUM館内放送（FC限定）",
+      "title": "MUZEUM館内放送（愛知公演日・FC限定）",
+      "media": "stream",
+      "station": "MUZEUM（FC）",
+      "start": "2026-12-11T16:00:00+09:00",
+      "note": "FC限定の生放送。開始時刻は前後する場合あり。出演メンバーと視聴リンクは別途の視聴用記事で案内予定。",
+      "source": "MUZEUM公式お知らせ（ユーザー提供画像・12/11）"
     }
   ]
 }
