@@ -89,7 +89,7 @@ function itemText(list){return arr(list).map(x=>[x.member==="その他"?x.other:
 function exchange(s){const rows=arr(s.exchange.value).filter(r=>filter==="done"?exchangeDone(r):!exchangeDone(r));return title("Exchange","交換ログ","約束から完了まで。大切なやりとりの記録。")+openBtn("exchange","交換ログを管理・同期")+(s.exchange.value===null?empty("この保存領域に交換ログがありません。管理画面で既存のMUZE KEYを読み込めます。"):'<div class="status">この端末の保存データ ・ クラウド最新状態は管理画面で同期</div>')+tabs([["all","対応中"],["done","完了"]])+(rows.map(r=>rec(r.name||"名前なし",[r.tradeType||"交換",r.status||"仮約束",itemText(r.giveItems),itemText(r.getItems)].filter(Boolean).join(" ・ "),r.dueDate?md(r.dueDate):"",r.dueDate?"予定":"")).join("")||empty("該当する記録はありません。"))}
 function day(s){const rows=dayRows(s).filter(x=>filter==="past"?x.date<today():x.date>=today());return title("MUZE DAY","現場の予定","楽しみな一日を、私だけのしおりに。")+openBtn("day","予定・しおりを管理・同期")+tabs([["all","これから"],["past","思い出"]])+(rows.map(d=>rec(d.title||"現場",d.venue||"",md(d.date),d.date>=today()?(daysUntil(d.date)===0?"当日":"あと"+daysUntil(d.date)+"日"):"終了")).join("")||empty("この端末に該当する予定はありません。管理画面から登録・復元できます。"))}
 function town(s){const tasks=townTasks(s);return title("Little Town","LITTLE TOWN","小さな積み重ねを、街に残そう。")+openBtn("town","街を開く・タスクを記録")+section("TODAY","今日のタスク","",tasks.map(t=>'<div class="record"><div class="task-mark">'+(townDone(s,t)?"✓":"○")+'</div><div class="detail"><strong>'+esc(t.name||"タスク")+'</strong><div class="meta">'+(townDone(s,t)?"DONE":"NOT YET")+'</div></div></div>').join("")||empty("この端末にタスクはありません。"))+'<div class="section"><div class="eyebrow">MY RECORD</div><div class="date">'+arr(s.town.value?.log).length+' <small style="font:12px var(--sans)">records</small></div><p class="note">街やアバターは既存のLITTLE TOWN画面で確認できます。バックアップの書き出し・復元も既存機能を利用します。</p></div>'}
-function settings(s){return title("Settings","設定","既存データとの接続状況")+'<div class="settings-row"><span>MUZE KEY</span><span>'+(s.key?"この端末に設定済み":"未設定")+'</span></div>'+[["締め切り",s.deadline],["交換",s.exchange],["MUZE DAY",s.day],["LITTLE TOWN",s.town]].map(([label,v])=>'<div class="settings-row"><span>'+label+'</span><span class="'+(v.error?"error":"")+'">'+(v.error?"読み取りエラー":v.value===null?"保存データなし":"端末内にデータあり")+'</span></div>').join("")+'<div class="notice"><strong>データ移行について</strong>同じブラウザ・保存領域では既存データを読み取ります。別端末では交換・MUZE DAYはMUZE KEY、LITTLE TOWNは既存のJSON復元機能を利用してください。締め切りの別保存領域への移行機能は未実装です。</div><button class="outline" data-open="exchange">MUZE KEYを管理する</button><button class="outline" data-open="town">LITTLE TOWN バックアップ・復元</button><a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a><p class="note">このプレビューのホーム・一覧は読み取り専用です。編集は既存管理画面で行います。</p>'}
+function settings(s){return title("Settings","設定","既存データとの接続状況")+'<div class="settings-row"><span>MUZE KEY</span><span>'+(s.key?"この端末に設定済み":"未設定")+'</span></div>'+[["締め切り",s.deadline],["交換",s.exchange],["MUZE DAY",s.day],["LITTLE TOWN",s.town]].map(([label,v])=>'<div class="settings-row"><span>'+label+'</span><span class="'+(v.error?"error":"")+'">'+(v.error?"読み取りエラー":v.value===null?"保存データなし":"端末内にデータあり")+'</span></div>').join("")+'<div class="notice"><strong>データ移行について</strong>同じブラウザ・保存領域では既存データを読み取ります。別端末では交換・MUZE DAYはMUZE KEY、LITTLE TOWNは既存のJSON復元機能を利用してください。締め切りは下の書き出し・取り込みでも移せます。取り込み時に既存項目は上書きしません。</div><button class="outline" data-export>締め切りの個人データを書き出す</button><button class="outline" data-import>締め切りのバックアップを取り込む</button><input id="deadline-import" type="file" accept=".json,application/json" hidden><button class="outline" data-open="exchange">MUZE KEYを管理する</button><button class="outline" data-open="town">LITTLE TOWN バックアップ・復元</button><a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a><p class="note">このプレビューのホーム・一覧は読み取り専用です。通常の編集は既存管理画面で行います。締め切りの取り込みを明示的に実行した場合のみ、保存データに追加します。</p>'}
 function render(){
  document.querySelector("#nav").innerHTML=Object.keys(LABELS).map(k=>'<button data-go="'+k+'" '+(active===k?'aria-current="page"':'')+'>'+icon(k)+'<span>'+LABELS[k]+'</span></button>').join("");
  if(frame)return;
@@ -99,9 +99,43 @@ function render(){
 function go(k){if(!["home","deadline","exchange","day","town","settings"].includes(k))k="home";frame=false;active=k;filter="all";render();window.scrollTo(0,0)}
 function openExisting(k){if(!PAGES[k])return;frame=true;const url=urlFor(k);main.innerHTML='<div class="frame-wrap"><div class="framebar"><button data-close>← 一覧へ戻る</button><a href="'+esc(url)+'">従来の画面で開く ↗</a></div><iframe title="'+esc(LABELS[k])+'の既存管理画面" src="'+esc(url)+'"></iframe></div>';window.scrollTo(0,0)}
 async function refresh(){if(loading)return;loading=true;fetchError=false;render();const paths=["deadline-board/deadlines.json","deadline-board/appearances.json"];const results=await Promise.allSettled(paths.map(async p=>{const r=await fetch(new URL(p,BASE),{cache:"no-store"});if(!r.ok)throw Error(r.status);const j=await r.json();if(!Array.isArray(j.items))throw Error("invalid");return j.items}));if(results[0].status==="fulfilled")catalog=results[0].value;if(results[1].status==="fulfilled")appearances=results[1].value;fetchError=results.some(r=>r.status==="rejected");loading=false;render()}
+
+const DEADLINE_KEY="muze-deadline-board:v1";
+function validDeadline(v){
+ if(!v||typeof v!=="object"||Array.isArray(v)||!v.state||typeof v.state!=="object"||Array.isArray(v.state)||!Array.isArray(v.custom))return false;
+ const idOK=id=>typeof id==="string"&&id.length>0&&id.length<=250&&!["__proto__","constructor","prototype"].includes(id);
+ return Object.entries(v.state).every(([id,x])=>idOK(id)&&x&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).every(k=>["status","decision"].includes(k))&&(!Object.hasOwn(x,"status")||["todo","applied","won","lost","paid","watched","skip"].includes(x.status))&&(!Object.hasOwn(x,"decision")||["","yes","no"].includes(x.decision)))&&v.custom.every(x=>x&&typeof x==="object"&&!Array.isArray(x)&&idOK(x.id)&&typeof (x.short||x.title)==="string"&&["status","decision","title","short","category","flow","start","end","resultAt","resultNote","tag","note","url","id","source","_custom"].every(k=>!Object.hasOwn(x,k)||["string","boolean"].includes(typeof x[k]))&&!Object.hasOwn(x,"__proto__")&&!Object.hasOwn(x,"constructor")&&!Object.hasOwn(x,"prototype"));
+}
+function mergeDeadline(current,incoming){
+ if(!validDeadline(current)||!validDeadline(incoming))throw Error("形式が違います。");
+ const state=Object.assign(Object.create(null),current.state),custom=current.custom.slice(),ids=new Set(custom.map(x=>x.id));let added=0,skipped=0;
+ for(const [id,v] of Object.entries(incoming.state)){if(Object.hasOwn(state,id))skipped++;else{state[id]=v;added++}}
+ for(const x of incoming.custom){if(ids.has(x.id))skipped++;else{custom.push(x);ids.add(x.id);added++}}
+ return{data:{...current,state,custom},added,skipped}
+}
+function exportDeadline(){
+ const v=read(DEADLINE_KEY);if(v.error||!validDeadline(v.value)){alert("書き出せる締め切りの個人データがありません。");return}
+ const blob=new Blob([JSON.stringify({format:"muze-deadline-backup",version:1,exportedAt:new Date().toISOString(),data:v.value},null,2)],{type:"application/json"});
+ const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="muze-deadline-backup-"+today()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)
+}
+async function importDeadline(file){
+ if(!file)return;
+ try{
+ if(file.size>3*1024*1024)throw Error("3MB以下のファイルを選んでください。");
+ const backup=JSON.parse(await file.text());if(backup.format!=="muze-deadline-backup"||backup.version!==1||!validDeadline(backup.data))throw Error("締め切りのバックアップ形式ではありません。");
+ const before=read(DEADLINE_KEY);if(before.error||before.value!==null&&!validDeadline(before.value))throw Error("既存データを安全に読み取れないため、取り込みを中止しました。");
+ const merged=mergeDeadline(before.value||{state:{},custom:[]},backup.data);
+ if(!merged.added){alert("追加できる新しい項目はありません。既存項目は変更していません。");return}
+ if(!confirm(merged.added+"項目を追加します。既存の"+merged.skipped+"項目（重複）は上書きしません。続けますか？"))return;
+ const latest=read(DEADLINE_KEY);if(latest.error||JSON.stringify(latest.value)!==JSON.stringify(before.value))throw Error("別の画面でデータが変更されました。もう一度取り込んでください。");
+ localStorage.setItem(DEADLINE_KEY,JSON.stringify(merged.data));alert(merged.added+"項目を取り込みました。");render()
+ }catch(e){alert("取り込めませんでした："+(e.message||"エラー"))}
+}
+
 document.querySelector("#settings").innerHTML=icon("settings");
 document.querySelector("#settings").addEventListener("click",()=>go("settings"));
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.go)go(b.dataset.go);else if(b.dataset.open)openExisting(b.dataset.open);else if(b.hasAttribute("data-close")){frame=false;render()}else if(b.dataset.filter){filter=b.dataset.filter;render()}else if(b.hasAttribute("data-retry"))refresh()});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.go)go(b.dataset.go);else if(b.dataset.open)openExisting(b.dataset.open);else if(b.hasAttribute("data-close")){frame=false;render()}else if(b.dataset.filter){filter=b.dataset.filter;render()}else if(b.hasAttribute("data-retry"))refresh();else if(b.hasAttribute("data-export"))exportDeadline();else if(b.hasAttribute("data-import"))document.querySelector("#deadline-import")?.click()});
+document.addEventListener("change",e=>{if(e.target.id==="deadline-import"){const f=e.target.files?.[0];e.target.value="";importDeadline(f)}});
 window.addEventListener("storage",()=>{if(!frame)render()});
 window.addEventListener("pageshow",()=>{if(!frame)render()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!frame)refresh()});
