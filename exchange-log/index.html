@@ -192,7 +192,7 @@ dialog{border:0;border-radius:0;width:min(94vw,620px);max-width:calc(100vw - 24p
   <div><label class="fieldlabel">約束した日</label><input type="date" id="promiseDate"></div>
   <div><label class="fieldlabel" id="dueLabel">発送予定日</label><input type="date" id="dueDate"></div>
 </div>
-<label class="fieldlabel" id="eventLabel">会場・イベント（手渡しの場合）</label><input id="event" placeholder="例：有明アリーナ">
+<label class="fieldlabel" id="eventLabel">会場・イベント（手渡しの場合）</label><input id="event" placeholder="例：有明アリーナ"><label id="eventPresetLabel" class="fieldlabel" for="eventPreset" hidden>これからの公演から選ぶ</label><select id="eventPreset" hidden></select>
 <label class="fieldlabel">メモ</label><textarea id="memo" placeholder="梱包、発送、待ち合わせなど"></textarea></section>
 <section class="fsec" id="statusArea"><div class="secHead"><span class="secNum">6</span><h3>ステータス</h3></div><div class="statusBtns" id="statusBtns"></div></section>
 <div class="saveBar"><p class="formError" id="formError" hidden></p><button class="save" type="submit">保存する</button></div><button class="del" type="button" id="del" hidden>この記録を削除</button>
@@ -200,7 +200,7 @@ dialog{border:0;border-radius:0;width:min(94vw,620px);max-width:calc(100vw - 24p
 <dialog id="photoDlg" class="photoDlg"><button class="close photoClose" type="button" aria-label="閉じる">×</button><img id="photoView" alt=""></dialog>
 <dialog id="keyDlg"><div class="formhead"><b>MUZE KEY</b><button class="close" id="keyClose" type="button">×</button></div><div class="keyPanel"><p>MUZE TOOL BOXで使う共通KEYです。交換約束ログは、このKEYを使ってブラウザ内で暗号化してからクラウド保存します。</p><p><b>このKEYは必ずスクショやメモで保管してください。</b><br>KEYを失うと、運営側でも交換内容を復元できません。</p><input class="keyValue" id="keyValue" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="keyActions"><button id="keyCopy" type="button">コピー</button><button class="primary" id="keyUse" type="button">このKEYを使う</button></div><button class="keyNew" id="keyNew" type="button">新しいMUZE KEYを発行</button><a class="keyHelp" href="../muze-key/"><span>MUZE KEYとは？ 仕組みと使い方を見る →</span></a></div></dialog>
 </div>
-<script src="../assets/muze-key.js"></script><script src="../muze-day/events.js?v=2026.10.16-1"></script>
+<script src="../assets/muze-key.js"></script><script src="../muze-day/events.js?v=2026.12.11-1"></script>
 <script>
 (function(){
 "use strict";
@@ -435,7 +435,7 @@ function persist(){
   render();
   cloudSave();
 }
-function openDialog(){const d=$("#dlg");if(!d)return;let ok=false;if(typeof d.showModal==="function"){try{d.showModal();ok=true}catch(e){}}if(!ok)d.setAttribute("open","");scrollDialogTop()}
+function openDialog(){refreshEventPresets();const d=$("#dlg");if(!d)return;let ok=false;if(typeof d.showModal==="function"){try{d.showModal();ok=true}catch(e){}}if(!ok)d.setAttribute("open","");scrollDialogTop()}
 /* 開いたときは必ず先頭（取引タイプ）から。前回のスクロール位置や自動フォーカスで途中が開かないようにする */
 function scrollDialogTop(){const d=$("#dlg");const top=()=>{d.scrollTop=0;const f=$("#form");if(f)f.scrollTop=0};top();const a=document.activeElement;if(a&&d.contains(a)&&a.blur)a.blur();requestAnimationFrame(()=>{top();setTimeout(top,60)})}
 function closeDialog(){const d=$("#dlg");if(!d)return;if(typeof d.close==="function"){try{d.close();return}catch(e){}}d.removeAttribute("open")}
@@ -554,6 +554,7 @@ function init(){
  renderStatusButtons();
  document.querySelectorAll("#tradeTypeSwitch button").forEach(b=>b.addEventListener("click",()=>{currentTradeType=b.dataset.type;currentStatus="仮約束";syncTradeTypeUI()}));
  $("#method").addEventListener("change",syncDateLabels);
+ $("#eventPreset").addEventListener("change",function(){const opt=this.selectedOptions[0];if(opt&&opt.value)$("#event").value=opt.value;});
  $("#price").addEventListener("input",updateCostTotal);$("#shipping").addEventListener("input",updateCostTotal);
  $("#addGiveItem").addEventListener("click",()=>addItem("give"));
  $("#addGetItem").addEventListener("click",()=>addItem("get"));
@@ -578,6 +579,21 @@ function init(){
  $("#sort").value=sortMode;
  $("#sort").addEventListener("change",()=>{sortMode=$("#sort").value;try{localStorage.setItem(SORT_KEY,sortMode)}catch(e){}render()});
 }
+/* 新規入力候補。保存済みの会場名は読み替えない。 */
+function refreshEventPresets(){
+ const list=$("#eventPreset"), label=$("#eventPresetLabel");
+ if(!list||!label)return;
+ const events=typeof window.MUZE_UPCOMING_EVENTS==="function"?window.MUZE_UPCOMING_EVENTS():[];
+ const placeholder=document.createElement("option");
+ placeholder.value=""; placeholder.textContent="公演を選ぶ（任意）";
+ list.replaceChildren(placeholder,...events.map(e=>{
+  const opt=document.createElement("option");opt.value=e.name;
+  opt.textContent=e.date.replace(/-/g,"/")+"　"+e.name;
+  return opt;
+ }));
+ list.hidden=label.hidden=!events.length;
+}
+
 /* 終わったイベントの取引は薄く表示して、リストの下に回す（イベントが終わったらここに足す） */
 /* 最後の公演日がすぎたイベントを自動で拾う（イベント一覧は muze-day/events.js） */
 const ENDED_EVENTS=(function(){

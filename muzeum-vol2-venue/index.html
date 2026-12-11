@@ -678,10 +678,14 @@ function todayStr() {
   var d = new Date(Date.now() + 9 * 3600 * 1000); // JST
   return d.toISOString().slice(0, 10);
 }
+var NO_VENUE = { id:'other', date:'', dow:'', pref:'会場未選択', hall:'会場を指定せずに計算できます', open:'', region:null };
+function activeVenues(t) { return VENUES.filter(function (v) { return v.date && v.date >= t; }); }
 function defaultVenue() {
-  var t = todayStr();
-  var v = VENUES.find(function (x) { return x.date && x.date >= t; });
-  return v ? v.id : 'other';
+  var v = activeVenues(todayStr())[0];
+  return v ? v.id : NO_VENUE.id;
+}
+function expireSelectedVenue(t) {
+  if (state.venue !== NO_VENUE.id && !activeVenues(t).some(function (v) { return v.id === state.venue; })) state.venue = NO_VENUE.id;
 }
 
 function load() {
@@ -691,7 +695,7 @@ function load() {
       var s = JSON.parse(raw);
       if (s && typeof s === 'object') {
         ['q','so'].forEach(function (k) { if (s[k] && typeof s[k] === 'object') state[k] = s[k]; });
-        if (VENUES.some(function (v) { return v.id === s.venue; })) state.venue = s.venue;
+        if (typeof s.venue === 'string' && s.venue) state.venue = s.venue;
         if (s.region && regionOf(s.region)) state.region = s.region;
         if (CATS.indexOf(s.cat) >= 0) state.cat = s.cat;
         state.split = !!s.split;
@@ -700,6 +704,7 @@ function load() {
     }
   } catch (e) {}
   if (!state.venue) state.venue = defaultVenue();
+  expireSelectedVenue(todayStr());
   // 数量のサニタイズ
   Object.keys(state.q).forEach(function (k) {
     var g = goodsById(k.split('|')[0]);
@@ -721,7 +726,7 @@ function yen(v) { return '¥' + Number(v).toLocaleString('ja-JP'); }
 function clamp(v, limit) { var n = Math.floor(Number(v) || 0); return n < 0 ? 0 : n > limit ? limit : n; }
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function imgCandidates(id) { var b = 'images/' + id; return [b + '.webp', b + '.jpg', b + '.png']; }
-function currentVenue() { return VENUES.find(function (v) { return v.id === state.venue; }); }
+function currentVenue() { return activeVenues(todayStr()).find(function (v) { return v.id === state.venue; }) || NO_VENUE; }
 function currentRegion() { var v = currentVenue(); return (v && v.region) || state.region; }
 function shortDate(s) { var p = s.split('-'); return Number(p[1]) + '/' + Number(p[2]); }
 
@@ -820,13 +825,15 @@ var venueChips = document.getElementById('venueChips');
 var venueInfo = document.getElementById('venueInfo');
 function renderVenue() {
   var t = todayStr();
-  venueChips.innerHTML = VENUES.map(function (v) {
+  expireSelectedVenue(t);
+  var options = activeVenues(t);
+  venueChips.innerHTML = options.map(function (v) {
     var active = v.id === state.venue;
-    var past = v.date && v.date < t;
-    return '<button type="button" role="radio" aria-checked="' + active + '" class="vchip' + (active ? ' active' : '') + (past ? ' past' : '') +
-      '" data-venue="' + v.id + '"><span class="d">' + (v.date ? shortDate(v.date) + '（' + v.dow + '）' : '未発表') +
+    return '<button type="button" role="radio" aria-checked="' + active + '" class="vchip' + (active ? ' active' : '') +
+      '" data-venue="' + v.id + '"><span class="d">' + shortDate(v.date) + '（' + v.dow + '）' +
       '</span><span class="p">' + esc(v.pref) + '</span></button>';
   }).join('');
+  venueChips.hidden = !options.length;
   var v = currentVenue(), rid = currentRegion(), r = rid && regionOf(rid);
   var html = '<img src="images/tin-' + (rid || 'kanto') + '.webp" alt="" style="' + (rid ? '' : 'opacity:.25') + '">' +
     '<div><div class="hall">' + esc(v.hall) + '</div><div class="meta">';
@@ -838,6 +845,8 @@ function renderVenue() {
   if (r) html += 'この会場の先行TIN：<b>' + r.label + '</b>';
   else html += '公演地方を選ぶと、その地方のTINを表示します。';
   html += '</div>';
+  if (!options.length) html += '<p>このツアーの会場販売は終了しました。計算機は引き続き使えます。</p>';
+  else if (v.id === NO_VENUE.id) html += '<p>保存した商品はそのままです。次の会場を選ぶと会場案内が表示されます。</p>';
   if (!v.region) {
     html += '<div class="region-select">' + REGIONS.map(function (x) {
       return '<button type="button" data-region="' + x.id + '" class="' + (state.region === x.id ? 'active' : '') + '">' + x.label + '</button>';
@@ -847,7 +856,7 @@ function renderVenue() {
   venueInfo.innerHTML = html;
 }
 venueChips.addEventListener('click', function (e) {
-  var b = e.target.closest('[data-venue]'); if (!b) return;
+  var b = e.target.closest('[data-venue]'); if (!b || !activeVenues(todayStr()).some(function (v) { return v.id === b.dataset.venue; })) { renderVenue(); return; }
   state.venue = b.dataset.venue; state.showAllTins = false;
   save(); renderVenue(); update();
 });
@@ -1263,6 +1272,13 @@ function setStatus(msg, ok) {
 load();
 splitToggle.checked = state.split;
 budgetInput.value = parseBudget() ? parseBudget().toLocaleString('ja-JP') : '';
+var shownVenueDay = todayStr();
+function refreshVenueDate() {
+  var t = todayStr(); if (t === shownVenueDay) return;
+  shownVenueDay = t; renderVenue(); update();
+}
+window.addEventListener('pageshow', refreshVenueDate);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshVenueDate(); });
 renderVenue();
 update();
 lastTotal = null;

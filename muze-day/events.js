@@ -2,7 +2,7 @@
    kind: "LIVE"（ファンミ・単独）| "OTHER"（フェスなど、その他のイベント）
    official: 公式の時間（開場・開演）。今後は自動取得にしたい。
    終わった公演は自動でかくれる。時間や会場は必ず公式サイトでも確認すること。
-   最終更新: 2026-10-16 */
+   最終更新: 2026-12-11 */
 window.MUZE_DAY_EVENTS = (function () {
   var FM = "MAZZEL 2nd Fan Meeting -Play at the MUZEUM Vol.2-";
   function fm(id, date, city, venue, open, start, part) {
@@ -77,9 +77,23 @@ window.MUZE_DAY_EVENTS = (function () {
       venue: "みずほPayPayドーム福岡",
       official: [{ label: "開場", time: "09:00" }, { label: "開演", time: "10:20" }],
       note: "MAZZEL出演日：1/30(土)。先行抽選：2026/11/8 23:59まで。"
+    },
+    {
+      id: "piafes-okinawa-2027-2", date: "2027-04-18", kind: "OTHER", tag: "その他",
+      name: "ぴあふぇす in OKINAWA 2027 DAY2", title: "ぴあふぇす in OKINAWA 2027～琉球海音祭～",
+      venue: "AEC オープンエアーシアターぎのわん",
+      official: [{ label: "開場", time: "13:00" }, { label: "開演", time: "14:00" }],
+      note: "MAZZEL出演日。", source: "https://corporate.pia.jp/sp/news/detail_piafes_20261210.html"
     }
   ];
 })();
+
+/* 新規入力の候補だけに使う。過去公演の元データは変更・削除しない。 */
+window.MUZE_UPCOMING_EVENTS = function (now) {
+  var today = new Date((now == null ? Date.now() : now) + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  return (window.MUZE_DAY_EVENTS || []).filter(function (e) { return e.date >= today; })
+    .sort(function (a, b) { return a.date === b.date ? 0 : a.date < b.date ? -1 : 1; });
+};
 
 /* イベントのまとまり（交換ログで「終わったイベント」を自動で薄くするのに使う）
    ids: そのまとまりに入る公演IDの頭文字。いちばん遅い日付がすぎたら「終了」あつかい。
@@ -91,7 +105,8 @@ window.MUZE_EVENT_GROUPS = [
   { label: "2nd Fan Meeting", ids: "fm2-", series: "Play at the MUZEUM vol.2", match: "2nd\\s*Fan\\s*Meeting|MUZEUM" },
   { label: "MTV VMAJ 2026", ids: "vmaj26", match: "VMAJ" },
   { label: "ドリームフェスティバル2026", ids: "dreamfes26", match: "ドリーム\\s*フェス|ドリフェス|Dream\\s*Fes" },
-  { label: "COUNTDOWN JAPAN 26/27", ids: "cdj2627", match: "COUNTDOWN\\s*JAPAN|CDJ|カウントダウン\\s*ジャパン" }
+  { label: "COUNTDOWN JAPAN 26/27", ids: "cdj2627", match: "COUNTDOWN\\s*JAPAN|CDJ|カウントダウン\\s*ジャパン" },
+  { label: "ぴあふぇす in OKINAWA 2027", ids: "piafes-okinawa-2027", match: "ぴあふぇす.*OKINAWA" }
 ].map(function (g) {
   var dates = (window.MUZE_DAY_EVENTS || []).filter(function (e) { return e.id.indexOf(g.ids) === 0; }).map(function (e) { return e.date; }).sort();
   g.lastDate = dates[dates.length - 1] || "";

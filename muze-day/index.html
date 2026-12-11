@@ -488,7 +488,7 @@ button.cloudstat{background:none;border:0;padding:4px 0;font-size:11.5px;color:v
 <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true"></div>
 <div id="toast" class="toast hidden" role="status"></div>
 
-<script src="./events.js?v=2026.10.16-1"></script>
+<script src="./events.js?v=2026.12.11-1"></script>
 <script>
 (function () {
 "use strict";
@@ -728,8 +728,7 @@ function render() {
 
 /* ----- 最初の画面 ----- */
 function presets() {
-  var t = todayISO();
-  return (window.MUZE_DAY_EVENTS || []).filter(function (e) { return e.date >= t; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  return typeof window.MUZE_UPCOMING_EVENTS === "function" ? window.MUZE_UPCOMING_EVENTS() : (window.MUZE_DAY_EVENTS || []).filter(function (e) { return e.date >= todayISO(); });
 }
 function presetById(id) { return (window.MUZE_DAY_EVENTS || []).filter(function (e) { return e.id === id; })[0]; }
 function presetSub(e) { var o = (e.official || []).map(function (x) { return x.label + x.time; }).join(" "); return e.venue + (o ? " ・ " + o : " ・ 時間は発表待ち"); }
