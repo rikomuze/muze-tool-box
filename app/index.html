@@ -33,7 +33,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];
 function read(k){try{const v=localStorage.getItem(k);return {value:v===null?null:JSON.parse(v),error:false}}catch(e){return {value:null,error:true}}}
 function keyRead(){try{const k=(localStorage.getItem("muze_tool_box_key_v1")||"").toUpperCase().replace(/\s+/g,"").replace(/_/g,"-");return /^MUZE-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(k)?k:""}catch(e){return ""}}
-function jstDate(ms=Date.now()){return new Date(ms+32400000).toISOString().slice(0,10)}
+function jstDate(ms=Date.now()){return Number.isFinite(ms)?new Date(ms+32400000).toISOString().slice(0,10):""}
 const today=()=>jstDate();
 function stamp(s,end=false){if(!s)return NaN;if(/^\d{4}-\d{2}-\d{2}$/.test(s))return Date.parse(s+(end?"T23:59:59+09:00":"T00:00:00+09:00"));return Date.parse(s)}
 function time(s){const t=stamp(s);if(!Number.isFinite(t))return "";return /^\d{4}-\d{2}-\d{2}$/.test(s)?"終日":new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(t)}
@@ -72,13 +72,13 @@ const openBtn=(k,t)=>'<button class="solid" data-open="'+k+'">'+t+'　→</butto
 const tabs=opts=>'<div class="tabs" role="group" aria-label="表示切替">'+opts.map(([k,l])=>'<button data-filter="'+k+'" class="'+(filter===k?'active':'')+'" aria-pressed="'+(filter===k)+'">'+l+'</button>').join("")+'</div>';
 function dRec(r){return rec(r.short||r.title||"無題",r.kind+(r.waiting?" ・ 要確認":"")+(r.note?" ・ "+r.note:""),md(r.at),time(r.at),safeUrl(r.url),Number.isFinite(stamp(r.at,true))&&jstDate(stamp(r.at,true))<=today())}
 function aRec(a){return rec(a.short||a.title,a.station||a.media||"",md(a.start),time(a.start),safeUrl(a.url))}
-function loadNote(){return fetchError?'<div class="notice error">共通情報を取得できませんでした。端末内の追加項目のみ表示しています。<button class="linkbtn" data-retry>再取得</button></div>':loading?empty("共通情報を読み込み中…"):""}
+function loadNote(){return fetchError?'<div class="notice error">一部または全部の共通情報を取得できませんでした。取得済みの情報と端末内の追加項目を表示しています。<button class="linkbtn" data-retry>再取得</button></div>':loading?empty("共通情報を読み込み中…"):""}
 function upcomingAir(){return arr(appearances).filter(a=>Number.isFinite(stamp(a.start))&&((Number.isFinite(stamp(a.airEnd))?stamp(a.airEnd):stamp(a.start))>=Date.now())).sort((a,b)=>stamp(a.start)-stamp(b.start))}
 function home(s){
- const d=deadlineRows(s),my=d.filter(r=>r.waiting&&(r.kind==="当落"||!r.at||jstDate(stamp(r.at,true))<=today())),a=upcomingAir(),next=dayRows(s).find(x=>x.date>=today()),trade=arr(s.exchange.value),tasks=townTasks(s);
+ const d=deadlineRows(s),my=d.filter(r=>r.waiting&&(!r.at||(jstDate(stamp(r.at,true))&&jstDate(stamp(r.at,true))<=today()))),a=upcomingAir(),next=dayRows(s).find(x=>x.date>=today()),trade=arr(s.exchange.value),tasks=townTasks(s);
  const dayDate=new Date(stamp(today())+32400000);const dayName=["SUN","MON","TUE","WED","THU","FRI","SAT"][dayDate.getUTCDay()];
  let h='<div class="hero"><div class="eyebrow">YOUR DAILY EDITION</div><h1>My MUZE<br>Life.</h1><div class="date">'+today().replace(/-/g,".")+' <span class="eyebrow">'+dayName+'</span></div></div>';
- h+=section("01 / DEADLINE","今日の締め切り","deadline",loadNote()+(d.filter(r=>!r.waiting&&r.at&&jstDate(stamp(r.at,true))===today()).map(dRec).join("")||empty("今日の共通締め切りはありません。"))+(my.length?'<div class="eyebrow" style="margin-top:14px">確認すること</div>'+my.slice(0,5).map(dRec).join(""):""));
+ h+=section("01 / DEADLINE","今日の締め切り","deadline",loadNote()+(d.filter(r=>!r.waiting&&r.at&&jstDate(stamp(r.at,true))===today()).map(dRec).join("")||empty(catalog===null?"共通情報の取得後に表示します。":"今日の未対応の共通締め切りはありません。"))+(my.length?'<div class="eyebrow" style="margin-top:14px">確認すること</div>'+my.slice(0,5).map(dRec).join(""):""));
  h+=section("02 / ON AIR","次の出演","deadline",a.length?a.slice(0,2).map(aRec).join(""):empty("表示できる出演情報はありません。"));
  h+='<div class="feature"><button data-go="day"><div class="eyebrow">03 / NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?md(next.date)+" ・ "+(next.venue||""):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
  h+='<div class="pair"><button data-go="exchange"><div class="eyebrow">04 / EXCHANGE</div><span class="number">'+(s.exchange.value===null?"—":trade.filter(r=>!exchangeDone(r)).length)+'</span><h3>交換対応中</h3></button><button data-go="town"><div class="eyebrow">05 / LITTLE TOWN</div><span class="number">'+(s.town.value===null?"—":tasks.filter(t=>townDone(s,t)).length+" / "+tasks.length)+'</span><h3>今日のタスク</h3></button></div>';
