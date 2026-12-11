@@ -925,6 +925,18 @@
       "station": "MUZEUM（FC）",
       "start": "2026-12-11T16:00:00+09:00",
       "note": "FC限定の生放送。開始時刻は前後する場合あり。出演：RAN・EIKI。"
+    },
+    {
+      "id": "app-20261212-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-12T15:50:00+09:00",
+      "airEnd": "2026-12-12T16:00:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14304791",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "radiko 耳の自習室"
     }
   ]
 }
