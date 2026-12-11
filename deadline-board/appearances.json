@@ -920,13 +920,13 @@
     },
     {
       "id": "app-20261211-muzeum-kannai",
-      "short": "MUZEUM館内放送（FC限定）",
-      "title": "MUZEUM館内放送（愛知公演日・FC限定）",
+      "short": "MUZEUM館内放送（EIKI・RAN）",
+      "title": "MUZEUM館内放送（EIKI・RAN／愛知公演日・FC限定）",
       "media": "stream",
       "station": "MUZEUM（FC）",
       "start": "2026-12-11T16:00:00+09:00",
-      "note": "FC限定の生放送。開始時刻は前後する場合あり。出演メンバーと視聴リンクは別途の視聴用記事で案内予定。",
-      "source": "MUZEUM公式お知らせ（ユーザー提供画像・12/11）"
+      "note": "FC限定の生放送。開始時刻は前後する場合あり。出演：EIKI・RAN。視聴リンクは個別記事で案内。",
+      "source": "MUZEUM公式お知らせ（ユーザー提供画像・12/11）、出演者情報はユーザー提供"
     }
   ]
 }
