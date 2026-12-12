@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1021,6 +1021,29 @@
       "url": "https://bangumi.org/radio_events/r_14304963",
       "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
       "source": "番組表.Gガイド（radiko）"
+    },
+    {
+      "id": "app-20261219-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-19T10:50:00+09:00",
+      "airEnd": "2026-12-19T11:00:00+09:00",
+      "url": "https://bangumi.org/radio_events/r_14305005",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "番組表.Gガイド（radiko）"
+    },
+    {
+      "id": "app-20261219-talkabout-kairyu",
+      "short": "TALK ABOUT（KAIRYU）",
+      "title": "TBSラジオ「TALK ABOUT」KAIRYU出演",
+      "media": "radio",
+      "station": "TBSラジオ",
+      "start": "2026-12-19T22:00:00+09:00",
+      "airEnd": "2026-12-19T23:30:00+09:00",
+      "url": "https://www.tbsradio.jp/talk/",
+      "source": "radiko TBSラジオ番組表"
     }
   ]
 }
