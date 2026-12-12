@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -176,7 +176,7 @@
     },
     {
       "id": "auto-20261016-05",
-      "short": "ワンダンス JPプレミア抽選",
+      "short": "ワンダンス JPプレミア抽選（RAN）",
       "title": "映画『ワンダンス』ジャパンプレミア（10/31 TOHO六本木・RAN登壇）ローチケ プレリク抽選 受付締切",
       "category": "ticket",
       "tag": "ワンダンス",
@@ -226,7 +226,7 @@
     },
     {
       "id": "manual-20261016-01",
-      "short": "RYUJI 舞台挨拶 FC応募",
+      "short": "RYUJI 舞台挨拶 FC応募（RYUKI）",
       "title": "映画『RYUJI 竜二』10/30 TOHOシネマズ新宿 上映前舞台挨拶 MUZEUM会員招待 応募締切",
       "category": "event",
       "flow": "lottery",
@@ -417,7 +417,7 @@
     },
     {
       "id": "wandance-ran-stage-20261116",
-      "short": "ワンダンス 舞台挨拶抽選",
+      "short": "ワンダンス 舞台挨拶抽選（RAN）",
       "title": "映画『ワンダンス』11/28 RAN登壇 公開記念舞台挨拶 プレリク抽選申込締切",
       "category": "ticket",
       "flow": "lottery",
@@ -492,7 +492,7 @@
     },
     {
       "id": "eiki-20261130-arinoya3",
-      "short": "有野屋書店2号店 #3 FOD",
+      "short": "有野屋書店2号店 #3 FOD（EIKI）",
       "title": "有野屋書店 2号店 第3回（EIKI出演）FOD配信",
       "category": "stream",
       "flow": "watch",
@@ -519,7 +519,7 @@
     },
     {
       "id": "duo-mission-s2-03-tver-20261204",
-      "short": "DUO MISSION S2 第3回 見逃し",
+      "short": "DUO MISSION S2 第3回 見逃し（NAOYA・SEITO・TAKUTO・HAYATO）",
       "title": "MAZZEL DUO MISSION シーズン2 第3回 MAZZELが声優とタップダンスに挑戦！",
       "category": "stream",
       "flow": "watch",
@@ -545,30 +545,8 @@
       "resultNote": "整理券抽選結果発表予定"
     },
     {
-      "id": "muzeum-radio-20261204-archive",
-      "short": "MUZEUM館内放送（RYUKI・HAYATO）",
-      "title": "12/4 MUZEUM館内放送（RYUKI・HAYATO）アーカイブ配信期限",
-      "category": "stream",
-      "flow": "watch",
-      "tag": "アーカイブ",
-      "end": "2026-12-11T23:59:00+09:00",
-      "note": "12/4 16:00配信。MUZEUM会員限定。",
-      "source": "MUZEUM公式配信画面"
-    },
-    {
-      "id": "eiki-birthday-20261204-archive",
-      "short": "EIKI BIRTHDAY生配信 アーカイブ",
-      "title": "12/4 EIKI BIRTHDAY生配信（NAOYA・EIKI）アーカイブ配信期限",
-      "category": "stream",
-      "flow": "watch",
-      "tag": "アーカイブ",
-      "end": "2026-12-11T23:59:00+09:00",
-      "note": "12/4 16:40配信。MUZEUM会員限定。",
-      "source": "MUZEUM公式配信画面"
-    },
-    {
       "id": "saiseinouzume-final-tver-20261205",
-      "short": "再生のウズメ 最終回 見逃し",
+      "short": "再生のウズメ 最終回 見逃し（EIKI）",
       "title": "再生のウズメ 第10話 最終回（EIKI出演）TVer見逃し",
       "category": "stream",
       "flow": "watch",
@@ -592,7 +570,7 @@
     },
     {
       "id": "arinoya2-20261210-tver",
-      "short": "有野屋書店2号店 第2回 見逃し",
+      "short": "有野屋書店2号店 第2回 見逃し（RYUKI・EIKI）",
       "title": "有野屋書店2号店 第2回（RYUKI・EIKI出演）TVer見逃し",
       "category": "stream",
       "flow": "watch",
@@ -629,6 +607,17 @@
       "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2636741&rlsCd=003",
       "note": "MAZZEL出演：2027/1/30(土)、みずほPayPayドーム福岡。予定枚数に達し次第終了。リンクは1/30公演の紙チケット。",
       "source": "FUKUOKA MUSIC FES.公式・チケットぴあ"
+    },
+    {
+      "id": "muzeum-radio-20261211-archive",
+      "short": "MUZEUM館内放送 アーカイブ（RAN・EIKI）",
+      "title": "12/11 MUZEUM館内放送（RAN・EIKI）アーカイブ配信期限",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "MUZEUM",
+      "end": "2026-12-18T23:59:00+09:00",
+      "note": "MUZEUM会員限定。B with UのMUZEUM内で視聴。",
+      "source": "MUZEUM公式アーカイブ案内"
     }
   ]
 }

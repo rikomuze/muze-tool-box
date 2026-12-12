@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "id": "app-20261027-musicline",
-      "short": "ミュージックライン",
+      "short": "ミュージックライン（NAOYA・EIKI）",
       "title": "NHK-FM「ミュージックライン」DJ NAOYA・EIKI／ゲストNOA",
       "media": "radio",
       "station": "NHK-FM",
@@ -54,7 +54,7 @@
     },
     {
       "id": "app-20261028-musicline",
-      "short": "ミュージックライン",
+      "short": "ミュージックライン（NAOYA・EIKI）",
       "title": "NHK-FM「ミュージックライン」DJ NAOYA・EIKI／ゲストROIROM",
       "media": "radio",
       "station": "NHK-FM",
@@ -103,7 +103,7 @@
     },
     {
       "id": "app-20261031-ariya",
-      "short": "有野屋書店 2号店 第2回",
+      "short": "有野屋書店 2号店 第2回（RYUKI・EIKI）",
       "title": "FOD「有野屋書店 2号店」第2回配信開始（EIKIレギュラー／ゲストRYUKI）",
       "media": "stream",
       "station": "FOD",
@@ -139,7 +139,7 @@
     },
     {
       "id": "app-20261102-duo-mission-s2e3",
-      "short": "DUO MISSION S2 第3回",
+      "short": "DUO MISSION S2 第3回（NAOYA・SEITO・TAKUTO・HAYATO）",
       "title": "FOD「MAZZEL DUO MISSION」シーズン2 第3回 配信開始",
       "media": "stream",
       "station": "FODプレミアム",
@@ -280,7 +280,7 @@
     },
     {
       "id": "app-20261109-cdtv-livelive",
-      "short": "CDTVライブ！ライブ！",
+      "short": "CDTVライブ！ライブ！（MAZZEL／KAIRYU・NAOYA「奏」）",
       "title": "TBS「CDTVライブ！ライブ！」MAZZEL『Touch』フルサイズ披露／KAIRYU・NAOYA「奏」",
       "media": "tv",
       "station": "TBS系",
@@ -340,7 +340,7 @@
     },
     {
       "id": "app-20261112-arinoya-tver",
-      "short": "有野屋書店2号店 TVer見逃し",
+      "short": "有野屋書店2号店 TVer見逃し（EIKI）",
       "title": "「有野屋書店2号店」11/12放送分 EIKI副店長／ゲスト クロちゃん TVer見逃し",
       "media": "stream",
       "station": "TVer",
@@ -937,6 +937,30 @@
       "url": "https://radiko.jp/mobile/events/14304791",
       "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
       "source": "radiko 耳の自習室"
+    },
+    {
+      "id": "app-20261221-mjtv-mazzel-may",
+      "short": "MAZZEL スペシャル 再放送（RAN・SEITO）",
+      "title": "MAZZEL スペシャル（5月放送分・RAN・SEITO）アンコール放送",
+      "media": "tv",
+      "station": "ミュージック・ジャパンTV",
+      "start": "2026-12-21T15:00:00+09:00",
+      "airEnd": "2026-12-21T15:30:00+09:00",
+      "url": "https://www.mjtv.jp/encore2026_shosai/",
+      "note": "5月放送分の再放送。",
+      "source": "ミュージック・ジャパンTV公式"
+    },
+    {
+      "id": "app-20270106-mjtv-mazzel-may",
+      "short": "MAZZEL スペシャル 再放送（RAN・SEITO）",
+      "title": "MAZZEL スペシャル（5月放送分・RAN・SEITO）アンコール放送",
+      "media": "tv",
+      "station": "ミュージック・ジャパンTV",
+      "start": "2027-01-06T00:00:00+09:00",
+      "airEnd": "2027-01-06T00:30:00+09:00",
+      "url": "https://www.mjtv.jp/encore2026_shosai/",
+      "note": "放送局の表記は1/5(火)24:00。5月放送分の再放送。",
+      "source": "ミュージック・ジャパンTV公式"
     }
   ]
 }
