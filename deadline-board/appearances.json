@@ -939,6 +939,16 @@
       "source": "radiko 耳の自習室"
     },
     {
+      "id": "app-20261218-mazzel-room-christmas-party",
+      "short": "まぜべや クリスマスパーティー2026（生配信）",
+      "title": "MAZZEL ROOM クリスマスパーティー2026 YouTube生配信",
+      "media": "stream",
+      "station": "MAZZEL公式YouTube",
+      "start": "2026-12-18T20:00:00+09:00",
+      "url": "https://www.youtube.com/@MAZZEL_official",
+      "source": "MAZZEL公式X"
+    },
+    {
       "id": "app-20261221-mjtv-mazzel-may",
       "short": "MAZZEL スペシャル 再放送（RAN・SEITO）",
       "title": "MAZZEL スペシャル（5月放送分・RAN・SEITO）アンコール放送",
