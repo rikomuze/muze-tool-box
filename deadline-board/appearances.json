@@ -811,7 +811,8 @@
       "media": "stream",
       "station": "YouTube",
       "start": "2026-12-12T21:00:00+09:00",
-      "source": "MAZZEL週間SCHEDULE"
+      "source": "MAZZEL週間SCHEDULE",
+      "url": "https://www.youtube.com/watch?v=GfY0ai-wlhE"
     },
     {
       "id": "app-20261212-talkabout-kairyu",
@@ -833,7 +834,8 @@
       "station": "TBSチャンネル1",
       "start": "2026-12-13T11:30:00+09:00",
       "airEnd": "2026-12-13T14:15:00+09:00",
-      "source": "MAZZEL週間SCHEDULE"
+      "source": "MAZZEL週間SCHEDULE",
+      "url": "https://www.tbs.co.jp/tbs-ch/item/o3062/"
     },
     {
       "id": "app-20261223-dreamfestival-digest",
@@ -847,14 +849,14 @@
     },
     {
       "id": "app-20261223-summersonic",
-      "short": "SUMMER SONIC 2026 DAY-2（MAZZEL放送未確認）",
-      "title": "SUMMER SONIC 2026 DAY-2（MAZZEL放送未確認）",
+      "short": "SUMMER SONIC 2026 DAY-2 再放送",
+      "title": "SUMMER SONIC 2026 DAY-2 再放送",
       "media": "tv",
       "station": "WOWOW",
       "start": "2026-12-23T18:00:00+09:00",
       "airEnd": "2026-12-24T00:30:00+09:00",
-      "url": "https://www.wowow.co.jp/music/summersonic/",
-      "note": "MAZZELの映像が放送対象か未確認。",
+      "url": "https://www.wowow.co.jp/detail/207220/011/01",
+      "note": "初回のWOWOW放送・配信アーティスト一覧にMAZZEL記載。12/23再放送の演目・出演時刻は未公表。",
       "source": "WOWOW公式"
     },
     {
@@ -889,7 +891,7 @@
       "station": "テレビ朝日",
       "start": "2026-12-25T16:30:00+09:00",
       "end": "2026-12-25T23:10:00+09:00",
-      "url": "https://www.tv-asahi.co.jp/music/",
+      "url": "https://www.tv-asahi.co.jp/music/superlive2026/",
       "note": "MAZZEL出演決定。個別出演時刻は未発表。",
       "source": "MAZZEL公式X"
     },
@@ -971,6 +973,54 @@
       "url": "https://www.mjtv.jp/encore2026_shosai/",
       "note": "放送局の表記は1/5(火)24:00。5月放送分の再放送。",
       "source": "ミュージック・ジャパンTV公式"
+    },
+    {
+      "id": "app-20261213-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-13T19:50:00+09:00",
+      "airEnd": "2026-12-13T20:00:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14304831",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "radiko番組表"
+    },
+    {
+      "id": "app-20261215-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-15T13:50:00+09:00",
+      "airEnd": "2026-12-15T14:00:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14304883",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "radiko番組表"
+    },
+    {
+      "id": "app-20261216-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-16T17:50:00+09:00",
+      "airEnd": "2026-12-16T18:00:00+09:00",
+      "url": "https://bangumi.org/radio_events/r_14304923",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "番組表.Gガイド（radiko）"
+    },
+    {
+      "id": "app-20261217-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-17T21:50:00+09:00",
+      "airEnd": "2026-12-17T22:00:00+09:00",
+      "url": "https://bangumi.org/radio_events/r_14304963",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "番組表.Gガイド（radiko）"
     }
   ]
 }
