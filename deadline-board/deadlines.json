@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -543,18 +543,6 @@
       "source": "MUZEUM公式案内",
       "resultAt": "2026-12-09T15:00:00+09:00",
       "resultNote": "整理券抽選結果発表予定"
-    },
-    {
-      "id": "saiseinouzume-final-tver-20261205",
-      "short": "再生のウズメ 最終回 見逃し（EIKI）",
-      "title": "再生のウズメ 第10話 最終回（EIKI出演）TVer見逃し",
-      "category": "stream",
-      "flow": "watch",
-      "tag": "TVer",
-      "end": "2026-12-12T23:40:00+09:00",
-      "url": "https://tver.jp/episodes/epurdgowxt",
-      "note": "",
-      "source": "TVer当該回配信画面"
     },
     {
       "id": "kanmurinaki-20261207-tver",
