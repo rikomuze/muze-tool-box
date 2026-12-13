@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1080,6 +1080,18 @@
       "airEnd": "2026-12-30T23:15:00+09:00",
       "url": "https://x.com/nhk_kouhaku/status/2131209865951695321",
       "source": "NHK紅白歌合戦 公式X"
+    },
+    {
+      "id": "app-20261220-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-20T14:50:00+09:00",
+      "airEnd": "2026-12-20T15:00:00+09:00",
+      "url": "https://bangumi.org/radio_events/r_14305045",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "番組表.Gガイド（radiko）"
     }
   ]
 }
