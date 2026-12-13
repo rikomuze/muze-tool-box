@@ -1069,6 +1069,17 @@
       "url": "https://www.mjtv.jp/encore2026_shosai/",
       "note": "1/5(火)深夜24:30から。「Vivid」「So Strawberry」などのミュージックビデオ特集。",
       "source": "ミュージック・ジャパンTV公式"
+    },
+    {
+      "id": "app-20261230-musicline-kouhaku",
+      "short": "ミュージックライン 紅白SP（MAZZEL）",
+      "title": "ミュージックライン 紅白スペシャル（DJ：譜久村聖・MAZZELほか）",
+      "media": "radio",
+      "station": "NHK-FM",
+      "start": "2026-12-30T21:15:00+09:00",
+      "airEnd": "2026-12-30T23:15:00+09:00",
+      "url": "https://x.com/nhk_kouhaku/status/2131209865951695321",
+      "source": "NHK紅白歌合戦 公式X"
     }
   ]
 }
