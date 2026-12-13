@@ -24,7 +24,7 @@
       "airEnd": "2026-10-27T22:30:00+09:00",
       "url": "https://www.nhk.or.jp/radio/ondemand/detail.html?p=Z9WGYY3GP5_01",
       "note": "",
-      "source": "mazzel_official (RT nhk_musicjp) / NHK-FM",
+      "source": "NHK-FM・NHK MUSIC公式X",
       "xUrl": "https://x.com/mazzel_official/status/2113562100178235407"
     },
     {
@@ -62,7 +62,7 @@
       "airEnd": "2026-10-28T22:30:00+09:00",
       "url": "https://www.nhk.or.jp/radio/ondemand/detail.html?p=Z9WGYY3GP5_01",
       "note": "",
-      "source": "mazzel_official (RT nhk_musicjp) / NHK-FM",
+      "source": "NHK-FM・NHK MUSIC公式X",
       "xUrl": "https://x.com/mazzel_official/status/2113562100178235407"
     },
     {
@@ -845,7 +845,9 @@
       "station": "テレビ朝日（関東ローカル）",
       "start": "2026-12-23T00:45:00+09:00",
       "airEnd": "2026-12-23T01:45:00+09:00",
-      "note": "12/22(火)深夜24:45〜25:45。3日間のライブと舞台裏のダイジェスト。告知にMAZZELの記載あり。放送演目は未確定。"
+      "note": "12/22(火)深夜24:45〜25:45。MAZZELが出演したドリフェスのライブと舞台裏をダイジェストで放送。全演目の放送ではありません。",
+      "url": "https://dreamfestival.jp/information/",
+      "source": "テレビ朝日ドリームフェスティバル公式"
     },
     {
       "id": "app-20261223-summersonic",
@@ -856,7 +858,7 @@
       "start": "2026-12-23T18:00:00+09:00",
       "airEnd": "2026-12-24T00:30:00+09:00",
       "url": "https://www.wowow.co.jp/detail/207220/011/01",
-      "note": "初回のWOWOW放送・配信アーティスト一覧にMAZZEL記載。12/23再放送の演目・出演時刻は未公表。",
+      "note": "東京会場DAY-2の再放送。",
       "source": "WOWOW公式"
     },
     {
@@ -868,7 +870,7 @@
       "start": "2026-12-23T21:00:00+09:00",
       "airEnd": "2026-12-24T00:00:00+09:00",
       "url": "https://www.skyperfectv.co.jp/program/detail/?uid=i36504084",
-      "note": "MAZZEL出演者欄記載あり。初回・再放送区分未確認。",
+      "note": "MAZZEL出演。",
       "source": "スカパー！番組表"
     },
     {
