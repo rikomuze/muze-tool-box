@@ -1092,6 +1092,19 @@
       "url": "https://bangumi.org/radio_events/r_14305045",
       "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
       "source": "番組表.Gガイド（radiko）"
+    },
+    {
+      "id": "app-20261220-fm802-neonpop-mazzel",
+      "short": "NEO(N)POP（MAZZEL）",
+      "title": "FM802「NEO(N)POP」SPECIAL WEEK（MAZZEL出演）",
+      "media": "radio",
+      "station": "FM802",
+      "start": "2026-12-20T19:00:00+09:00",
+      "airEnd": "2026-12-20T21:00:00+09:00",
+      "url": "https://funky802.com/site/blog/1719",
+      "note": "番組放送枠は19:00〜21:00。",
+      "source": "FM802「NEO(N)POP」公式サイト・公式X",
+      "xUrl": "https://x.com/neonpop802"
     }
   ]
 }
