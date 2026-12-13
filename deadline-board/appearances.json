@@ -1046,6 +1046,29 @@
       "airEnd": "2026-12-19T23:30:00+09:00",
       "url": "https://www.tbsradio.jp/talk/",
       "source": "radiko TBSラジオ番組表"
+    },
+    {
+      "id": "app-20261221-mjtv-mazzel-oct",
+      "short": "MAZZEL スペシャル 再放送（MV特集）",
+      "title": "MAZZEL スペシャル（10月放送分・MV特集）アンコール放送",
+      "media": "tv",
+      "station": "ミュージック・ジャパンTV",
+      "start": "2026-12-21T15:30:00+09:00",
+      "airEnd": "2026-12-21T16:00:00+09:00",
+      "url": "https://www.skyperfectv.co.jp/program/detail/?uid=i36721453",
+      "note": "「Vivid」「So Strawberry」などのミュージックビデオ特集。",
+      "source": "ミュージック・ジャパンTV公式・スカパー！番組表"
+    },
+    {
+      "id": "app-20270106-mjtv-mazzel-oct",
+      "short": "MAZZEL スペシャル 再放送（MV特集）",
+      "title": "MAZZEL スペシャル（10月放送分・MV特集）アンコール放送",
+      "media": "tv",
+      "station": "ミュージック・ジャパンTV",
+      "start": "2027-01-06T00:30:00+09:00",
+      "url": "https://www.mjtv.jp/encore2026_shosai/",
+      "note": "1/5(火)深夜24:30から。「Vivid」「So Strawberry」などのミュージックビデオ特集。",
+      "source": "ミュージック・ジャパンTV公式"
     }
   ]
 }
