@@ -471,6 +471,10 @@ button.cloudstat{background:none;border:0;padding:4px 0;font-size:11.5px;color:v
 </style>
 <script src="https://rikomuze.github.io/muze-tool-box/assets/app-back.js" defer></script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="MUZE DAY">
+
+<style id="muze-touch-default">/* Disable accidental double-tap zoom while preserving scrolling and pinch zoom. Explicit gesture rules take precedence. */
+:where(html,body,button,a,input,select,textarea,label,dialog,[role="button"],[onclick]){touch-action:manipulation}
+</style>
 </head>
 <body>
 <nav class="tool-nav" aria-label="共通ナビゲーション">
