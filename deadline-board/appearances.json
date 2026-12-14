@@ -1039,13 +1039,14 @@
     {
       "id": "app-20261219-talkabout-kairyu",
       "short": "TALK ABOUT（KAIRYU）",
-      "title": "TBSラジオ「TALK ABOUT」KAIRYU出演",
+      "title": "TBSラジオ「TALK ABOUT」KAIRYU生出演",
       "media": "radio",
       "station": "TBSラジオ",
       "start": "2026-12-19T22:00:00+09:00",
       "airEnd": "2026-12-19T23:30:00+09:00",
       "url": "https://www.tbsradio.jp/talk/",
-      "source": "radiko TBSラジオ番組表"
+      "source": "MAZZEL公式・TBSラジオ",
+      "xUrl": "https://x.com/mazzel_official/status/2132312126584930772"
     },
     {
       "id": "app-20261221-mjtv-mazzel-oct",
@@ -1095,16 +1096,16 @@
     },
     {
       "id": "app-20261220-fm802-neonpop-mazzel",
-      "short": "NEO(N)POP（MAZZEL）",
-      "title": "FM802「NEO(N)POP」SPECIAL WEEK（MAZZEL出演）",
+      "short": "NEO(N)POP（SEITO）",
+      "title": "FM802「NEO(N)POP」SPECIAL WEEK（SEITOコメント出演）",
       "media": "radio",
       "station": "FM802",
       "start": "2026-12-20T19:00:00+09:00",
       "airEnd": "2026-12-20T21:00:00+09:00",
       "url": "https://funky802.com/site/blog/1719",
       "note": "番組放送枠は19:00〜21:00。",
-      "source": "FM802「NEO(N)POP」公式サイト・公式X",
-      "xUrl": "https://x.com/neonpop802"
+      "source": "MAZZEL公式・FM802「NEO(N)POP」",
+      "xUrl": "https://x.com/mazzel_official/status/2132312126584930772"
     }
   ]
 }
