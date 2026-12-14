@@ -204,7 +204,7 @@ dialog{border:0;border-radius:0;width:min(94vw,620px);max-width:calc(100vw - 24p
 <dialog id="photoDlg" class="photoDlg"><button class="close photoClose" type="button" aria-label="閉じる">×</button><img id="photoView" alt=""></dialog>
 <dialog id="keyDlg"><div class="formhead"><b>MUZE KEY</b><button class="close" id="keyClose" type="button">×</button></div><div class="keyPanel"><p>MUZE TOOL BOXで使う共通KEYです。交換約束ログは、このKEYを使ってブラウザ内で暗号化してからクラウド保存します。</p><p><b>このKEYは必ずスクショやメモで保管してください。</b><br>KEYを失うと、運営側でも交換内容を復元できません。</p><input class="keyValue" id="keyValue" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="keyActions"><button id="keyCopy" type="button">コピー</button><button class="primary" id="keyUse" type="button">このKEYを使う</button></div><button class="keyNew" id="keyNew" type="button">新しいMUZE KEYを発行</button><a class="keyHelp" href="../muze-key/"><span>MUZE KEYとは？ 仕組みと使い方を見る →</span></a></div></dialog>
 </div>
-<script src="../assets/muze-key.js"></script><script src="../muze-day/events.js?v=2026.12.11-1"></script>
+<script src="../assets/muze-key.js"></script><script src="../assets/exchange-store.js?v=1"></script><script src="../muze-day/events.js?v=2026.12.11-1"></script>
 <script>
 (function(){
 "use strict";
@@ -251,7 +251,7 @@ function loadRows(){
     if(legacy!==null)localStorage.setItem(KEY,legacy);
   }
   try{rows=normalizeRows(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){rows=[]}
-  try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){}
+  // 読み込みだけでは保存し直さない。別画面の更新を上書きしないため。
 }
 loadRows();
 let tab="open",filter="all",formItems={give:[],get:[]},currentStatus="仮約束",currentTradeType="交換",currentApp="";
@@ -390,55 +390,27 @@ async function putEncryptedCloud(value){
   if(!data||data.ok!==true)throw new Error("invalid response");
   return data;
 }
-async function cloudSave(){
-  setSyncStatus("sync","暗号化してクラウド同期中…");
-  try{
-    await putEncryptedCloud(rows);
-    try{localStorage.removeItem(dirtyKey())}catch(e){}
-    setSyncStatus("ok","暗号化してクラウド保存済み");
-    return true;
-  }catch(e){
-    console.error("cloudSave",e);
-    setSyncStatus("local","この端末には保存済み・クラウド未接続");
-    return false;
-  }
-}
+let sharedSyncCount=0;
+function currentExchangeKey(){return KEY.slice(BASE_KEY.length+1)}
 async function syncFromCloud(){
-  setSyncStatus("sync","暗号化クラウドを確認中…");
-  try{
-    const data=await fetchEncryptedCloud();
-    const dirty=localStorage.getItem(dirtyKey())==="1";
-
-    if(dirty){
-      await cloudSave();
-      return;
-    }
-
-    if(data&&data.found){
-      rows=await decryptEnvelope(data.envelope);
-      saveLocal(false);
-      render();
-      setSyncStatus("ok","暗号化データをKEYから復元・同期済み");
-      return;
-    }
-
-    if(rows.length){
-      localStorage.setItem(dirtyKey(),"1");
-      await cloudSave();
-      return;
-    }
-
-    setSyncStatus("ok","暗号化クラウドに接続済み");
-  }catch(e){
-    console.error("syncFromCloud",e);
-    setSyncStatus("local","この端末には保存済み・クラウド未接続");
-  }
+ const key=currentExchangeKey(),seq=++sharedSyncCount;
+ setSyncStatus("sync","暗号化クラウドを確認中…");
+ try{if(!window.MUZEExchangeStore)throw Error("同期処理を読み込めません");
+ const result=await MUZEExchangeStore.sync(key);
+ if(seq!==sharedSyncCount||key!==currentExchangeKey())return;
+ rows=normalizeRows(MUZEExchangeStore.read(key));render();
+ setSyncStatus(result.state==="ok"?"ok":"local",result.state==="ok"?"暗号化クラウド同期済み":"端末に保存済み・再同期が必要");
+ }catch(e){if(seq===sharedSyncCount)setSyncStatus("local","端末の記録を保持・クラウド未接続")}
 }
-function persist(){
-  saveLocal(true);
-  render();
-  cloudSave();
+function cloudSave(){return syncFromCloud()}
+function persist(){render();syncFromCloud()}
+let sharedExpected=null;
+function refreshSharedRows(){
+ try{const k=currentExchangeKey();if(localStorage.getItem("muze_tool_box_key_v1")!==k){setSyncStatus("local","KEYが変更されました。開き直してください");return}rows=normalizeRows(MUZEExchangeStore.read(k));render()}catch(e){}
 }
+window.addEventListener("storage",e=>{if(e.key===KEY||e.key==="muze_tool_box_key_v1")refreshSharedRows()});
+window.addEventListener("pageshow",refreshSharedRows);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshSharedRows()});
 function openDialog(){refreshEventPresets();const d=$("#dlg");if(!d)return;let ok=false;if(typeof d.showModal==="function"){try{d.showModal();ok=true}catch(e){}}if(!ok)d.setAttribute("open","");scrollDialogTop()}
 /* 開いたときは必ず先頭（取引タイプ）から。前回のスクロール位置や自動フォーカスで途中が開かないようにする */
 function scrollDialogTop(){const d=$("#dlg");const top=()=>{d.scrollTop=0;const f=$("#form");if(f)f.scrollTop=0};top();const a=document.activeElement;if(a&&d.contains(a)&&a.blur)a.blur();requestAnimationFrame(()=>{top();setTimeout(top,60)})}
@@ -547,6 +519,7 @@ function updatePartnerHint(){
  el.hidden=false;el.textContent="「"+(hits[0].name||name)+"」さんのカードにまとめて表示します（この相手との取引 "+hits.length+"件）";
 }
 function resetForm(){
+ sharedExpected=null;
  $("#form").reset();$("#editId").value="";formPhotos=[];photosAdded=[];photosRemoved=[];formSaved=false;photoBusy=false;renderPhotoEditor();$("#formError").hidden=true;document.querySelectorAll("#form .err").forEach(x=>x.classList.remove("err"));currentStatus="仮約束";currentTradeType="交換";currentApp="";renderAppSwitch();
  formItems={give:[defaultItem()],get:[defaultItem()]};
  renderItemEditors("give");renderItemEditors("get");
@@ -889,7 +862,7 @@ function render(){
  hydratePhotos(list);
 }
 function openEdit(id){
- const r=rows.find(x=>x.id===id);if(!r)return;resetForm();
+ const r=rows.find(x=>x.id===id);if(!r)return;resetForm();try{sharedExpected=MUZEExchangeStore.read(currentExchangeKey()).find(x=>x.id===id);if(!sharedExpected)throw Error("取引が見つかりません")}catch(e){alert(e.message);return}
  $("#editId").value=id;currentTradeType=["買取","譲渡"].includes(r.tradeType)?r.tradeType:"交換";
  ["name","handle","method","promiseDate","dueDate","event","memo","price","shipping"].forEach(k=>$("#"+k).value=r[k]||"");
  formItems={give:(r.giveItems&&r.giveItems.length?r.giveItems:[defaultItem()]).map(normalizeItem),get:(r.getItems&&r.getItems.length?r.getItems:[defaultItem()]).map(normalizeItem)};
@@ -926,11 +899,11 @@ function submitForm(e){
    price:currentTradeType==="買取"?$("#price").value.trim():"",shipping:currentTradeType==="買取"?$("#shipping").value.trim():"",
    method:$("#method").value,promiseDate:$("#promiseDate").value,dueDate:$("#dueDate").value,event:$("#event").value.trim(),memo:$("#memo").value.trim(),status:currentStatus,photos:formPhotos.slice(0,MAX_PHOTOS),created:new Date().toISOString()
  };
- if(id){const old=rows.find(x=>x.id===id);if(old)obj.created=old.created;rows=rows.map(x=>x.id===id?obj:x)}else{rows.push(obj)}
+ try{if(id&&sharedExpected)obj.created=sharedExpected.created||obj.created;rows=normalizeRows(MUZEExchangeStore.change(currentExchangeKey(),obj.id,id?sharedExpected:null,id?{...sharedExpected,...obj}:obj))}catch(e){alert(e.message||"保存できませんでした");return}
  formSaved=true;photosRemoved.forEach(forgetPhoto);photosAdded=[];photosRemoved=[];
  persist();closeDialog();
 }
-function deleteRow(){const id=$("#editId").value;if(id&&confirm("この取引記録を削除しますか？")){const old=rows.find(x=>x.id===id);rows=rows.filter(x=>x.id!==id);formSaved=true;((old&&old.photos)||[]).concat(photosAdded).forEach(forgetPhoto);photosAdded=[];persist();closeDialog()}}
+function deleteRow(){const id=$("#editId").value;if(id&&confirm("この取引記録を削除しますか？")){const old=sharedExpected;try{rows=normalizeRows(MUZEExchangeStore.change(currentExchangeKey(),id,sharedExpected,null))}catch(e){alert(e.message||"削除できませんでした");return}formSaved=true;((old&&old.photos)||[]).concat(photosAdded).forEach(forgetPhoto);photosAdded=[];persist();closeDialog()}}
 function openSpecificDialog(d){if(typeof d.showModal==="function"){try{d.showModal();return}catch(e){}}d.setAttribute("open","")}
 function closeSpecificDialog(d){if(typeof d.close==="function"){try{d.close();return}catch(e){}}d.removeAttribute("open")}
 function refreshKeyChip(){$("#keyOpen").textContent="KEY "+MUZEKey.get().slice(-4)}
