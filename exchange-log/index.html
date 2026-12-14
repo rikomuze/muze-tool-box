@@ -154,6 +154,10 @@ dialog{border:0;border-radius:0;width:min(94vw,620px);max-width:calc(100vw - 24p
 @media(max-width:460px){.grid2{grid-template-columns:1fr}.handleNote{padding-bottom:0}}
 </style><script src="https://rikomuze.github.io/muze-tool-box/assets/app-back.js" defer></script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="交換ログ">
+
+<style id="muze-touch-default">/* Disable accidental double-tap zoom while preserving scrolling and pinch zoom. Explicit gesture rules take precedence. */
+:where(html,body,button,a,input,select,textarea,label,dialog,[role="button"],[onclick]){touch-action:manipulation}
+</style>
 </head><body>
 <nav class="tool-nav" aria-label="共通ナビゲーション">
   <div class="tool-nav-inner">
