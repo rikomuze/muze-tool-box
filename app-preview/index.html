@@ -176,10 +176,10 @@ function home(s){
  const dayDate=new Date(stamp(today())+32400000);const dayName=["SUN","MON","TUE","WED","THU","FRI","SAT"][dayDate.getUTCDay()];
  let h='<div class="hero"><div class="date">'+today().replace(/-/g,".")+' <span class="eyebrow">'+dayName+'</span></div></div>';
  h+=setupHomeLink()+section("01 / DEADLINE","今日の締め切り","deadline",loadNote()+(d.filter(r=>r.phase==="unset"&&r.at&&jstDate(stamp(r.at,true))===today()).map(dRec).join("")||empty(catalog===null?"共通情報の取得後に表示します。":"今日の未対応の締め切りはありません。"))+(my.length?'<div class="eyebrow" style="margin-top:14px">確認すること</div>'+my.map(dRec).join(""):""));
- h+=section("02 / ON AIR","次の出演","deadline",a.length?a.slice(0,2).map(aRec).join(""):empty("表示できる出演情報はありません。"));
+ h+=section("02 / ON AIR","次の出演","air",a.length?a.slice(0,2).map(aRec).join(""):empty("表示できる出演情報はありません。"));
  h+='<div class="feature"><button data-go="day"><div class="eyebrow">03 / NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?md(next.date)+" ・ "+(next.venue||""):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
  h+='<div class="pair"><button data-go="exchange"><div class="eyebrow">04 / EXCHANGE</div><span class="number">'+(s.exchange.value===null?"—":trade.filter(r=>!exchangeDone(r)).length)+'</span><h3>交換対応中</h3></button><button data-go="town"><div class="eyebrow">05 / LITTLE TOWN</div><span class="number">'+(s.town.value===null?"—":tasks.filter(t=>townDone(s,t)).length+" / "+tasks.length)+'</span><h3>今日のタスク</h3></button></div>';
- return h+'<div class="footer">個人情報は端末内で読み取ります。<br>非公式ファンメイドツール ・ 開発プレビュー v0.6</div>';
+ return h+'<div class="footer">個人情報は端末内で読み取ります。<br>非公式ファンメイドツール ・ 開発プレビュー v0.7</div>';
 }
 function deadline(s){const d=deadlineRows(s).sort((a,b)=>Number(!!deadlineAttention(b))-Number(!!deadlineAttention(a))),a=upcomingAir();return '<div class="dl-heading"><h1>締め切り</h1><button class="linkbtn" data-open="deadline">従来のボード ↗</button></div>'+loadNote()+tabs([["all","すべて"],["mine","やること"],["unset","未定"],["skip","しない"],["air","出演"]])+(filter==="air"?(a.map(aRec).join("")||empty("出演情報はありません。")):(d.filter(r=>deadlineVisible(r,filter)).map(dRec).join("")||empty("該当する締め切りはありません。")))}
 function itemText(list){return arr(list).map(x=>[x.member==="その他"?x.other:x.member,x.type,x.series,x.detail].filter(Boolean).join(" / ")).join("、")}
@@ -205,7 +205,7 @@ function render(){
  const views={home,deadline,exchange,day,town,settings};
  main.innerHTML=(Object.values(s).some(x=>x?.error)?'<div class="notice error">一部の端末データを読み取れません。上書きは行いません。</div>':'')+views[active](s);
 }
-function go(k){if(!["home","deadline","exchange","day","town","settings"].includes(k))k="home";frame=false;active=k;filter="all";render();window.scrollTo(0,0)}
+function go(k){const air=k==="air";if(air)k="deadline";if(!["home","deadline","exchange","day","town","settings"].includes(k))k="home";frame=false;active=k;filter=air?"air":"all";render();window.scrollTo(0,0)}
 function openExisting(k){if(!PAGES[k])return;if(!confirm("既存の管理画面を開きます。編集・同期すると従来版のデータにも反映されます。よろしいですか？"))return;frame=true;const url=urlFor(k);main.innerHTML='<div class="frame-wrap"><div class="framebar"><button data-close>← 一覧へ戻る</button><a href="'+esc(url)+'">従来の画面で開く ↗</a></div><iframe title="'+esc(LABELS[k])+'の既存管理画面" src="'+esc(url)+'"></iframe></div>';window.scrollTo(0,0)}
 async function refresh(){if(loading)return;loading=true;fetchError=false;render();const paths=["deadline-board/deadlines.json","deadline-board/appearances.json"];const results=await Promise.allSettled(paths.map(async p=>{const r=await fetch(new URL(p,BASE),{cache:"no-store"});if(!r.ok)throw Error(r.status);const j=await r.json();if(!Array.isArray(j.items))throw Error("invalid");return j.items}));if(results[0].status==="fulfilled")catalog=results[0].value;if(results[1].status==="fulfilled")appearances=results[1].value;fetchError=results.some(r=>r.status==="rejected");loading=false;render()}
 
