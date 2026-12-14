@@ -231,7 +231,7 @@ function exchange(s){
 }
 function repaintExchangeList(){const el=document.querySelector("#ex-list");if(el)el.innerHTML=exchangeList(snapshot())}
 
-let exDraft=null,exOriginal=null,exKey="",exSyncText="",exBusy=false,exAgain=false;
+let exDraft=null,exOriginal=null,exKey="",exSyncText="",exBusy=false,exAgain=false,exGeneratedKey="";
 const exD=()=>document.querySelector("#ex-editor");
 const exStatuses=t=>t==="買取"?["仮約束","買取確定","支払済","受取完了"]:t==="譲渡"?["仮約束","約束済","発送済","譲渡完了"]:["仮約束","約束済","発送済","交換完了"];
 const exMembers=["KAIRYU","NAOYA","RAN","SEITO","RYUKI","TAKUTO","HAYATO","EIKI","その他"];
@@ -244,7 +244,7 @@ async function syncExchange(){
  exBusy=true;exSyncText="同期中…";paintExSync();
  try{const x=await MUZEExchangeStore.sync(k);exSyncText=x.state==="ok"?"クラウド同期済み":"端末に保存済み・再同期が必要";if(active==="exchange"&&!frame){if(document.activeElement?.id==="ex-search")repaintExchangeList();else render()}else if(active==="home"&&!frame)render()}
  catch(e){exSyncText="端末の記録を保持・同期できませんでした"}
- finally{exBusy=false;paintExSync();if(exAgain){exAgain=false;syncExchange()}}
+ finally{exBusy=false;paintExSync();if(setupDialog.open&&!setupFrame&&!exD().open)paintSetup();if(exAgain){exAgain=false;syncExchange()}}
 }
 function exHead(title){return '<div class="dl-sheet-top"><span class="eyebrow">EXCHANGE</span><button type="button" data-ex-close aria-label="閉じる">×</button></div><h2 id="ex-editor-title">'+esc(title)+'</h2>'}
 function exInput(label,key,value,opts,type="text",attr=""){
@@ -291,18 +291,24 @@ function exFormInput(el,change=false){
  else{exDraft[k]=el.value;if(change&&k==="tradeType"){exDraft.status="仮約束";paintExEditor()}else if(change&&k==="app")paintExEditor()}
 }
 function openExKey(){
- exDraft=null;const k=keyRead();exD().innerHTML='<div class="dl-sheet">'+exHead("MUZE KEY")+'<p class="note">記録を暗号化して同期します。KEYを他の人と共有しないでください。</p><label class="ex-field"><span>現在のKEY・以前のKEY</span><input id="ex-key-value" autocomplete="off" spellcheck="false" value="'+esc(k)+'" placeholder="MUZE-XXXX-XXXX-XXXX"></label><button type="button" class="outline" data-ex-use-key>このKEYで同期</button><button type="button" class="outline" data-ex-sync>今すぐ同期</button><button type="button" class="linkbtn" data-ex-generate>新しいKEYを発行</button></div>';if(!exD().open)exD().showModal();
+ exDraft=null;exGeneratedKey="";const k=keyRead();exD().innerHTML='<div class="dl-sheet">'+exHead("MUZE KEY")+'<p class="note">記録を暗号化して同期します。KEYを他の人と共有しないでください。</p><label class="ex-field"><span>現在のKEY・以前のKEY</span><input id="ex-key-value" autocomplete="off" spellcheck="false" value="'+esc(k)+'" placeholder="MUZE-XXXX-XXXX-XXXX"></label><button type="button" class="outline" data-ex-use-key>このKEYで同期</button><button type="button" class="outline" data-ex-sync>今すぐ同期</button><button type="button" class="linkbtn" data-ex-generate>新しいKEYを発行</button></div>';if(!exD().open)exD().showModal();
 }
-function useExKey(k){
- k=String(k||document.querySelector("#ex-key-value")?.value||"").trim().toUpperCase().replace(/\s+/g,"").replace(/_/g,"-");
+function useExKey(){
+ const k=String(document.querySelector("#ex-key-value")?.value||"").trim().toUpperCase().replace(/\s+/g,"").replace(/_/g,"-");
  if(!window.MUZEExchangeStore?.valid(k)){alert("MUZE KEYの形式を確認してください");return}
- if(k!==keyRead()&&!confirm("MUZE KEYを切り替えます。以前のKEYの記録は削除しません。続けますか？"))return;
- try{if(!keyRead()&&localStorage.getItem(MUZEExchangeStore.slot(k))===null){const legacy=localStorage.getItem(MUZEExchangeStore.slot(""));if(legacy!==null&&MUZEExchangeStore.read("").length&&confirm("この端末のKEY未設定の記録を、新しいKEYへ引き継ぎますか？")){localStorage.setItem("muze_tool_box_key_v1",k);MUZEExchangeStore.write(k,MUZEExchangeStore.read(""));}else localStorage.setItem("muze_tool_box_key_v1",k)}else localStorage.setItem("muze_tool_box_key_v1",k);exD().close();render();syncExchange()}catch(e){alert("KEYまたは記録を保存できませんでした")}
+ const old=keyRead();if(k!==old&&!confirm("MUZE KEYを切り替えます。以前のKEYの記録は削除しません。続けますか？"))return;
+ try{
+ const legacy=!old&&k===exGeneratedKey&&localStorage.getItem(MUZEExchangeStore.slot(k))===null?MUZEExchangeStore.read(""):[];
+ const migrate=legacy.length&&confirm("KEY未設定の端末記録を新しいKEYへ引き継ぎますか？");
+ localStorage.setItem("muze_tool_box_key_v1",k);
+ if(migrate)MUZEExchangeStore.write(k,legacy);
+ exD().close();render();if(setupDialog.open&&!setupFrame)paintSetup();syncExchange();
+ }catch(e){alert("KEYまたは記録を保存できませんでした")}
 }
-function generateExKey(){const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=crypto.getRandomValues(new Uint8Array(12)),v=Array.from(a,x=>alphabet[x%alphabet.length]).join("");useExKey("MUZE-"+v.slice(0,4)+"-"+v.slice(4,8)+"-"+v.slice(8))}
+function generateExKey(){const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=crypto.getRandomValues(new Uint8Array(12)),v=Array.from(a,x=>alphabet[x%alphabet.length]).join("");exGeneratedKey="MUZE-"+v.slice(0,4)+"-"+v.slice(4,8)+"-"+v.slice(8);document.querySelector("#ex-key-value").value=exGeneratedKey;alert("新しいKEYを作りました。コピーして安全な場所に保管してから「このKEYで同期」を押してください。")}
 function day(s){const rows=dayRows(s).filter(x=>filter==="past"?x.date<today():x.date>=today());return title("MUZE DAY","現場の予定","楽しみな一日を、私だけのしおりに。")+openBtn("day","予定・しおりを管理・同期")+tabs([["all","これから"],["past","思い出"]])+(rows.map(d=>rec(d.title||"現場",d.venue||"",md(d.date),d.date>=today()?(daysUntil(d.date)===0?"当日":"あと"+daysUntil(d.date)+"日"):"終了")).join("")||empty("この端末に該当する予定はありません。管理画面から登録・復元できます。"))}
 function town(s){const tasks=townTasks(s);return title("Little Town","LITTLE TOWN","小さな積み重ねを、街に残そう。")+openBtn("town","街を開く・タスクを記録")+townTransferUI(s,"town-page-import")+section("TODAY","今日のタスク","",tasks.map(t=>'<div class="record"><div class="task-mark">'+(townDone(s,t)?"✓":"○")+'</div><div class="detail"><strong>'+esc(t.name||"タスク")+'</strong><div class="meta">'+(townDone(s,t)?"DONE":"NOT YET")+'</div></div></div>').join("")||empty("この端末にタスクはありません。"))+'<div class="section"><div class="eyebrow">MY RECORD</div><div class="date">'+arr(s.town.value?.log).length+' <small style="font:12px var(--sans)">records</small></div><p class="note">街やアバターは既存のLITTLE TOWN画面で確認できます。バックアップの書き出し・復元も既存機能を利用します。</p></div>'}
-function settings(s){return title("Settings","設定","既存データとの接続状況")+'<button class="outline" data-setup-start>チュートリアルを開く・続きから再開</button><button class="outline" data-setup-reset>最初からやり直す</button>'+'<div class="settings-row"><span>MUZE KEY</span><span>'+(s.key?"この端末に設定済み":"未設定")+'</span></div>'+[["締め切り",s.deadline],["交換",s.exchange],["MUZE DAY",s.day],["LITTLE TOWN",s.town]].map(([label,v])=>'<div class="settings-row"><span>'+label+'</span><span class="'+(v.error?"error":"")+'">'+(v.error?"読み取りエラー":v.value===null?"保存データなし":"端末内にデータあり")+'</span></div>').join("")+'<div class="notice"><strong>データ移行について</strong>同じブラウザ・保存領域では既存データを読み取ります。別端末では交換・MUZE DAYはMUZE KEY、LITTLE TOWNは既存のJSON復元機能を利用してください。締め切りは下の書き出し・取り込みでも移せます。取り込み時に既存項目は上書きしません。</div><button class="outline" data-export>締め切りの個人データを書き出す</button><details class="deadline-transfer"><summary>別の端末の締め切り記録を取り込む</summary><p class="note">書き出したJSONファイルがある場合だけ選んでください。同じ保存領域なら不要です。</p><button class="outline" data-import>JSONファイルを選ぶ</button><input id="deadline-import" type="file" accept=".json,application/json" hidden></details><button class="outline" data-ex-key>MUZE KEYを管理する</button>'+townTransferUI(s,'town-settings-import')+'<a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a><p class="note">締め切りの状態は従来版と共通です。その他の編集は既存管理画面で行います。締め切りとLITTLE TOWNのバックアップ取り込みは、確認してから保存します。</p>'}
+function settings(s){return title("Settings","設定","既存データとの接続状況")+'<button class="outline" data-setup-start>チュートリアルを開く・続きから再開</button><button class="outline" data-setup-reset>最初からやり直す</button>'+'<div class="settings-row"><span>MUZE KEY</span><span>'+(s.key?"この端末に設定済み":"未設定")+'</span></div>'+[["締め切り",s.deadline],["交換",s.exchange],["MUZE DAY",s.day],["LITTLE TOWN",s.town]].map(([label,v])=>'<div class="settings-row"><span>'+label+'</span><span class="'+(v.error?"error":"")+'">'+(v.error?"読み取りエラー":v.value===null?"保存データなし":"端末内にデータあり")+'</span></div>').join("")+'<div class="notice"><strong>データ移行について</strong>同じブラウザ・保存領域では既存データを読み取ります。別端末では交換・MUZE DAYはMUZE KEY、LITTLE TOWNは既存のJSON復元機能を利用してください。締め切りは下の書き出し・取り込みでも移せます。取り込み時に既存項目は上書きしません。</div><button class="outline" data-export>締め切りの個人データを書き出す</button><details class="deadline-transfer"><summary>別の端末の締め切り記録を取り込む</summary><p class="note">書き出したJSONファイルがある場合だけ選んでください。同じ保存領域なら不要です。</p><button class="outline" data-import>JSONファイルを選ぶ</button><input id="deadline-import" type="file" accept=".json,application/json" hidden></details><button class="outline" data-ex-key>MUZE KEYを管理する</button>'+townTransferUI(s,'town-settings-import')+'<a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a><p class="note">締め切りの状態と交換ログは従来版と共通です。その他の編集は既存管理画面で行います。締め切りとLITTLE TOWNのバックアップ取り込みは、確認してから保存します。</p>'}
 function avatarInfo(s){
  const v=s.town.value;
  const avatar=typeof v?.avatar==="string"&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(v.avatar)?v.avatar:"";
@@ -412,7 +418,7 @@ function paintSetup(){
  h+='<div class="eyebrow">'+step[0]+'</div><h2 id="setup-title">'+step[1]+'</h2><p>'+step[2]+'</p><p class="setup-caption">'+step[3]+'</p>';
  if(k)h+='<div class="setup-status"><div class="eyebrow">ON THIS DEVICE</div>'+esc(info[k])+'</div>';
  if(k==="deadline")h+=deadlineSetupUI(s);
- if(k==="exchange")h+='<p class="setup-caption">MUZE KEY：'+(s.key?"設定済み":"未設定")+'</p>'+sb("MUZE KEYを確認・同期",'data-setup-tool="exchange"');
+ if(k==="exchange")h+='<p class="setup-caption">MUZE KEY：'+(s.key?"設定済み":"未設定")+'</p>'+sb("MUZE KEYを確認・同期","data-ex-key");
  if(k==="day")h+=sb("予定のKEY・同期を確認",'data-setup-tool="day"');
  if(k==="town")h+=townTransferUI(s,'town-setup-import')+sb("街を開く",'data-setup-tool="town"');
  if(setupStep===5)h+=Object.entries(info).map(([id,v],i)=>'<div class="settings-row"><button class="linkbtn" data-setup-jump="'+(i+1)+'">'+LABELS[id]+' ›</button><span>'+esc(v)+'</span></div>').join("");
@@ -452,6 +458,6 @@ window.addEventListener("pageshow",()=>{if(!frame)render();if(setupDialog.open&&
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!frame){refresh();if(active==="exchange"||active==="home")syncExchange()}});
 go("home");refresh();
 setInterval(()=>{if(!frame&&!setupDialog.open&&!document.querySelector("#deadline-action").open&&(active==="home"||active==="deadline"))render()},30000);
-const onboarding=setupState();if(!onboarding.done&&!onboarding.later)startSetup();
+const onboarding=setupState();if(!onboarding.done&&!onboarding.later)startSetup();if(keyRead())syncExchange();
 </script>
 </body></html>
