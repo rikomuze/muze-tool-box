@@ -459,7 +459,7 @@ const TABS=[["go","やること","rgba(226,122,148,.85)"],["undecided","未定",
 const WD=["日","月","火","水","木","金","土"],DAY=864e5;
 const KEY="muze-deadline-board:v1";
 let catalog=[],appearances=[],store={state:{},custom:[]},items=[],loaded=false,dataDate="";
-function loadStore(){try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");store={state:v.state||{},custom:Array.isArray(v.custom)?v.custom:[]}}catch(e){}}
+function loadStore(){try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(!v||typeof v!=="object"||Array.isArray(v)||v.state!=null&&(typeof v.state!=="object"||Array.isArray(v.state))||v.custom!=null&&!Array.isArray(v.custom))return false;store={state:v.state||{},custom:v.custom||[]};return true}catch(e){return false}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){return false}}
 function rebuild(){items=catalog.map(c=>({...c,...(store.state[c.id]||{})})).concat(store.custom.map(c=>({...c,_custom:true})))}
 let view="cal",tab="go",filter="all",calY=0,calM=0,selDay="",userTab=false;
@@ -621,7 +621,9 @@ const shown=it=>matches(it)&&!retired(it);
 /* writes */
 let tTimer=null;
 function save(id,patch,undo,msg){
+  if(!loadStore()){toast("保存データを確認できなかった。書き換えていないよ");return}rebuild();
   const original=items.find(x=>x.id===id);
+  if(!original||undo&&(snap(original).status!==undo.status||snap(original).decision!==undo.decision)){render();toast("別の画面で状態が変わったよ。もう一度確認してね");return}
   if(original&&isLot(original)&&["lost","won","paid"].includes(patch.status)&&(!Number.isFinite(ts(original.resultAt))||Date.now()<ts(original.resultAt))){
     toast("当落発表前は結果を確定できないよ");return;
   }
@@ -635,7 +637,7 @@ function save(id,patch,undo,msg){
   }
   const ok=persist();rebuild();render();
   if(!ok){toast("この端末に保存できなかった（プライベートモードかも）");return}
-  if(msg)toast(msg,undo?()=>save(id,undo):null);
+  if(msg){const after=items.find(x=>x.id===id);toast(msg,undo&&after?()=>save(id,undo,snap(after)):null)}
 }
 const snap=it=>({status:it.status||"todo",decision:it.decision||""});
 function toast(text,undo){
@@ -1035,7 +1037,7 @@ function openForm(it){
   $("fStart").value=toIn(it?.start);$("fEnd").value=toIn(it?.end);$("fResult").value=toIn(it?.resultAt);$("fResultNote").value=it?.resultNote||"";
   $("fDecision").value=it?.decision||(it?.status==="skip"?"no":"");$("fStatus").value=it?.status||"todo";$("fUrl").value=it?.url||"";$("fNote").value=it?.note||"";
   const dr=$("delRow");dr.textContent="";dr.hidden=!it;
-  if(it){const d=el("button","txtb red","削除");d.type="button";d.onclick=()=>{dr.textContent="";dr.append(el("span","msg","本当に削除する？"));const y=el("button","txtb red","削除する");y.type="button";y.onclick=()=>{store.custom=store.custom.filter(x=>x.id!==it.id);persist();rebuild();render();$("dlg").close();toast("削除したよ")};const n=el("button","txtb","やめる");n.type="button";n.onclick=()=>openForm(it);dr.append(y,n)};dr.append(el("span"),d)}
+  if(it){const d=el("button","txtb red","削除");d.type="button";d.onclick=()=>{dr.textContent="";dr.append(el("span","msg","本当に削除する？"));const y=el("button","txtb red","削除する");y.type="button";y.onclick=()=>{if(!loadStore()){toast("保存データを確認できなかった");return}store.custom=store.custom.filter(x=>x.id!==it.id);persist();rebuild();render();$("dlg").close();toast("削除したよ")};const n=el("button","txtb","やめる");n.type="button";n.onclick=()=>openForm(it);dr.append(y,n)};dr.append(el("span"),d)}
   showMode("manual");if(!$("dlg").open)$("dlg").showModal();
   lockPage();
 }
@@ -1046,7 +1048,8 @@ function commit(){
   if(dec==="no"&&status==="todo")status="skip";if(dec!=="no"&&status==="skip"&&editing?.status==="skip")status="todo";
   const short=$("fShort").value.trim();
   const data={short,title:$("fTitle").value.trim()||short,category:$("fCat").value,flow:$("fFlow").value,tag:$("fTag").value.trim(),status,decision:dec,start:fromIn($("fStart").value),end:fromIn($("fEnd").value),resultAt:fromIn($("fResult").value),resultNote:$("fResultNote").value.trim(),url:$("fUrl").value.trim(),note:$("fNote").value.trim()};
-  if(editing){const cu=store.custom.find(x=>x.id===editing.id);if(cu)Object.assign(cu,data)}else store.custom.push({id:"my-"+Date.now().toString(36),...data});
+  if(!loadStore()){toast("保存データを確認できなかった。書き換えていないよ");return}rebuild();
+  if(editing){const cu=store.custom.find(x=>x.id===editing.id),current=items.find(x=>x.id===editing.id);if(!cu||!current||JSON.stringify(current)!==JSON.stringify(editing)){toast("別の画面で記録が変わったよ。編集を開き直してね");return}Object.assign(cu,data)}else store.custom.push({id:"my-"+Date.now().toString(36),...data});
   const ok=persist();rebuild();render();$("dlg").close();toast(ok?(editing?"保存したよ":"追加したよ"):"この端末に保存できなかった");
 }
 
@@ -1181,6 +1184,11 @@ function bindSheetSwipe(dialog){
   if(dataDate)$("dataDate").textContent=`データ更新：${dataDate.replace(/-/g,"/")}`;
   render();
 })();
+// 新アプリと同じ端末データを利用する。別画面の操作を取り込み、書き込み前にも最新状態を読む。
+function syncPersonalStore(){if(loaded&&loadStore()){rebuild();render()}}
+window.addEventListener("storage",e=>{if(e.key===KEY||e.key===null)syncPersonalStore()});
+window.addEventListener("pageshow",syncPersonalStore);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncPersonalStore()});
 </script>
 <script>
 /* 新しい版が出ていたら読み込み直す。ホーム画面に追加したアプリは開きっぱなしで再読み込みされないため。
