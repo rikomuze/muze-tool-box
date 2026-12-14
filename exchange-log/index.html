@@ -977,6 +977,18 @@ $("#keyNew").addEventListener("click",()=>{if(confirm("新しいMUZE KEYへ切�
 $("#syncNow").addEventListener("click",syncFromCloud);
 $("#downloadImage").addEventListener("click",exportVisibleList);
 render();
-syncFromCloud();
+// アプリ版から取引を直接開く。同期が終わってから既存フォームを使う。
+const appRoute=location.hash.startsWith("#app-")?new URLSearchParams(location.hash.slice(5)):null;
+async function startFromApp(){
+  await syncFromCloud();
+  if(!appRoute)return;
+  const editId=appRoute.get("edit"),mode=appRoute.get("mode");
+  if(editId){
+    if(!rows.some(r=>r.id===editId)){alert("取引が見つかりません。最新の一覧を確認してください。");return}
+    openEdit(editId);
+    if(mode==="status")setTimeout(()=>{$("#statusArea").scrollIntoView({block:"center",behavior:"auto"})},180);
+  }else if(mode==="new"){resetForm();openDialog()}
+}
+startFromApp();
 })();
 </script></body></html>
