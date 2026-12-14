@@ -63,7 +63,7 @@ function deadlineRows(s){
  const st=s.deadline.value&&typeof s.deadline.value==="object"?s.deadline.value:{};
  const rows=arr(catalog).map(c=>({...c,...(st.state&&Object.hasOwn(st.state,c.id)?st.state[c.id]:{})})).concat(arr(st.custom).map(c=>({...c,_custom:true})));
  return rows.filter(r=>typeof r.id==="string").map(r=>{
- const phase=deadlinePhase(r),at=["waiting","resultdone"].includes(phase)?r.resultAt||r.end:phase==="won"?r.paymentEnd||r.resultAt||r.end:r.end;
+ const phase=deadlinePhase(r),at=["waiting","resultdone"].includes(phase)?r.resultAt:phase==="won"?r.paymentEnd||r.resultAt||r.end:r.end;
  return {...r,phase,at:at||"",kind:phase==="waiting"?"当落":phase==="won"?"当選・要確認":"締め切り",waiting:["todo","waiting","won"].includes(phase)};
  }).sort((a,b)=>(stamp(a.at,true)||Infinity)-(stamp(b.at,true)||Infinity));
 }
@@ -98,7 +98,7 @@ function applyDeadlinePatch(store,rows,id,patch){
 let selectedDeadlineId="";
 function openDeadlineAction(id){
  const r=deadlineRows(snapshot()).find(x=>x.id===id);if(!r)return;
- selectedDeadlineId=id;const dialog=document.querySelector("#deadline-action"),url=safeUrl(r.url);dialog.dataset.signature=JSON.stringify([r.id,r.status||"todo",r.decision||"",r.phase]);
+ selectedDeadlineId=id;const dialog=document.querySelector("#deadline-action"),url=safeUrl(r.url);dialog.dataset.signature=JSON.stringify([r.id,r.status||"todo",r.decision||"",r.phase,deadlineOptions(r)]);
  dialog.innerHTML='<div class="dl-sheet"><div class="dl-sheet-top"><span class="eyebrow">'+esc(md(r.at))+'　'+esc(time(r.at))+'</span><button type="button" data-dl-close aria-label="閉じる">×</button></div><h2 id="deadline-action-title">'+esc(r.short||r.title||"無題")+'</h2><p class="note">現在：'+phaseLabel[r.phase]+'</p>'+deadlineOptions(r).map((o,i)=>'<button type="button" class="outline" data-dl-choice="'+i+'">'+esc(o.label)+'</button>').join("")+(url?'<a class="linkbtn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">公式・配信リンク ↗</a>':'')+'</div>';
  if(!dialog.open)dialog.showModal();
 }
@@ -108,7 +108,7 @@ function saveDeadlineChoice(index){
  if(before.error||before.value!==null&&!validDeadline(before.value))throw Error("既存の個人データを安全に読み取れません。変更していません。");
  const rows=deadlineRows({deadline:before}),r=rows.find(x=>x.id===selectedDeadlineId),choice=r&&deadlineOptions(r)[index];if(!choice)throw Error("状態が変わりました。もう一度選んでください。");
  const dialog=document.querySelector("#deadline-action");
- if(dialog.dataset.signature!==undefined&&dialog.dataset.signature!==JSON.stringify([r.id,r.status||"todo",r.decision||"",r.phase]))throw Error("別の画面で状態が変わりました。もう一度選んでください。");
+ if(dialog.dataset.signature!==undefined&&dialog.dataset.signature!==JSON.stringify([r.id,r.status||"todo",r.decision||"",r.phase,deadlineOptions(r)]))throw Error("別の画面で状態が変わりました。もう一度選んでください。");
  const store=before.value||{state:{},custom:[]};
  const next=applyDeadlinePatch(store,rows,r.id,choice.patch),raw=JSON.stringify(next);
  localStorage.setItem(DEADLINE_KEY,raw);if(localStorage.getItem(DEADLINE_KEY)!==raw)throw Error("保存を確認できませんでした。");
