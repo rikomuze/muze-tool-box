@@ -308,6 +308,10 @@ details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--faded)
 .share-acts .linkb{cursor:pointer;font-family:inherit}
 </style>
 
+
+<style id="muze-touch-default">/* Disable accidental double-tap zoom while preserving scrolling and pinch zoom. Explicit gesture rules take precedence. */
+:where(html,body,button,a,input,select,textarea,label,dialog,[role="button"],[onclick]){touch-action:manipulation}
+</style>
 </head>
 <body>
 <div class="wrap">
