@@ -2,7 +2,7 @@
    kind: "LIVE"（ファンミ・単独）| "OTHER"（フェスなど、その他のイベント）
    official: 公式の時間（開場・開演）。今後は自動取得にしたい。
    終わった公演は自動でかくれる。時間や会場は必ず公式サイトでも確認すること。
-   最終更新: 2026-12-11 */
+   最終更新: 2026-12-15 */
 window.MUZE_DAY_EVENTS = (function () {
   var FM = "MAZZEL 2nd Fan Meeting -Play at the MUZEUM Vol.2-";
   function fm(id, date, city, venue, open, start, part) {
@@ -86,6 +86,12 @@ window.MUZE_DAY_EVENTS = (function () {
       note: "MAZZEL出演日。", source: "https://www.usj.co.jp/web/ja/jp/events/students/spring-2027/live"
     },
     {
+      id: "central27-day2", date: "2027-04-04", kind: "OTHER", tag: "その他",
+      name: "CENTRAL27 DAY2", title: "CENTRAL27 Curated by THE FIRST TAKE",
+      venue: "横浜・みなとみらい（複数会場）", official: [],
+      note: "MAZZEL出演日。", source: "https://central-fest.com/message-detail.html"
+    },
+    {
       id: "piafes-okinawa-2027-2", date: "2027-04-18", kind: "OTHER", tag: "その他",
       name: "ぴあふぇす in OKINAWA 2027 DAY2", title: "ぴあふぇす in OKINAWA 2027～琉球海音祭～",
       venue: "AEC オープンエアーシアターぎのわん",
@@ -114,6 +120,7 @@ window.MUZE_EVENT_GROUPS = [
   { label: "ドリームフェスティバル2026", ids: "dreamfes26", match: "ドリーム\\s*フェス|ドリフェス|Dream\\s*Fes" },
   { label: "COUNTDOWN JAPAN 26/27", ids: "cdj2627", match: "COUNTDOWN\\s*JAPAN|CDJ|カウントダウン\\s*ジャパン" },
   { label: "ユニ春！ライブ 2027", ids: "uniharu-2027", match: "ユニ春" },
+  { label: "CENTRAL27", ids: "central27-", match: "CENTRAL\\s*27|セントラルフェス" },
   { label: "ぴあふぇす in OKINAWA 2027", ids: "piafes-okinawa-2027", match: "ぴあふぇす.*OKINAWA" }
 ].map(function (g) {
   var dates = (window.MUZE_DAY_EVENTS || []).filter(function (e) { return e.id.indexOf(g.ids) === 0; }).map(function (e) { return e.date; }).sort();
