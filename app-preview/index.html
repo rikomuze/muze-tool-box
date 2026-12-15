@@ -67,6 +67,38 @@ body:has(.frame-wrap,dialog[open]){overflow:hidden}
 .photo-strip img{width:100%;aspect-ratio:1;object-fit:cover}
 #photo-view img{width:100%;max-height:65dvh;object-fit:contain}
 @media(max-height:690px){.header{padding-block:calc(6px + env(safe-area-inset-top)) 6px}.friend{width:48px;height:48px}.hero{padding:14px 0}.setup-progress{margin-block:6px 12px}.setup-inner{padding-inline:18px}.setup-actions{padding-top:4px}}
+.month-head,.month-caption,.day-links,.key-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.month-head{margin-block:8px;border-bottom:1px solid var(--line)}
+.month-head strong{font:500 18px var(--serif);flex:1}
+.month-head button,.air-row .arrow,.key-actions button{min-width:44px;min-height:44px}
+.month-head button:not(.linkbtn){font-size:25px;color:var(--green)}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.month-grid>span{color:var(--muted);font-size:12px}
+.month-grid button{min-height:44px;padding:4px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.month-grid button span{display:block;height:6px;line-height:6px}
+.month-grid i,.month-caption i{display:inline-block;width:5px;height:5px;margin:0 2px;background:var(--green);vertical-align:middle}
+.month-grid i.air,.month-caption i.air{background:var(--rust);border-radius:50%}
+.month-grid [aria-current=date]{box-shadow:inset 0 0 0 1px var(--green);font-weight:600}
+.month-grid [aria-pressed=true]{background:var(--green);color:var(--paper)}
+.month-grid [aria-pressed=true] i{background:var(--paper)}
+.month-grid [aria-pressed=true] i.air{background:#ffba9f}
+.month-caption{padding:12px 0;border-top:1px solid var(--line);margin-top:8px;color:var(--green)}
+.month-caption span{font-size:12px}
+.month-caption strong{font:22px var(--display)}
+.air-row .detail{text-align:left;padding:0;min-height:44px}
+.air-row .arrow{display:grid;place-content:center;padding:0}
+.air-row{gap:9px}
+.day-links{justify-content:flex-end;gap:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.day-row{border-bottom:none}
+.day-row .record{padding-bottom:4px}
+.day-row .when{min-width:62px}
+.day-row .detail .meta{display:block}
+.day-links .linkbtn,.key-actions button{font-size:13px}
+.day-links button:first-child{margin-right:auto}
+#key-feedback{min-height:1.75em;margin:0}
+#ex-key-value{letter-spacing:.02em}
+#ex-stage{font:16px var(--sans);color:var(--green);background:transparent;border:none;max-width:66%;min-height:44px}
+.month-grid [aria-pressed=true][aria-current=date]{box-shadow:inset 0 0 0 1px var(--green),inset 0 0 0 3px var(--paper)}
 </style>
 
 <style id="muze-touch-default">/* Disable accidental double-tap zoom while preserving scrolling and pinch zoom. Explicit gesture rules take precedence. */
@@ -90,7 +122,11 @@ const main=document.querySelector("#main");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];
 function read(k){try{const v=localStorage.getItem(k);return {value:v===null?null:JSON.parse(v),error:false}}catch(e){return {value:null,error:true}}}
-function keyRead(){try{const k=(localStorage.getItem("muze_tool_box_key_v1")||"").toUpperCase().replace(/\s+/g,"").replace(/_/g,"-");return /^MUZE-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(k)?k:""}catch(e){return ""}}
+function normalizeKey(value){
+ const k=String(value||"").trim().toUpperCase().replace(/[\s_-]/g,"");
+ return /^MUZE[A-Z2-9]{12}$/.test(k)?[k.slice(0,4),k.slice(4,8),k.slice(8,12),k.slice(12)].join("-"):"";
+}
+function keyRead(){try{return normalizeKey(localStorage.getItem("muze_tool_box_key_v1"))}catch(e){return ""}}
 function jstDate(ms=Date.now()){return Number.isFinite(ms)?new Date(ms+32400000).toISOString().slice(0,10):""}
 const today=()=>jstDate();
 function localDay(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
@@ -177,6 +213,7 @@ function deadlineOptions(r,now=Date.now()){
 function applyDeadlinePatch(store,rows,id,patch){
  const row=rows.find(r=>r.id===id);if(!row)throw Error("項目が見つかりません。");
  if(!deadlineOptions(row).some(x=>x.patch.status===patch.status&&x.patch.decision===patch.decision))throw Error("現在の状態では変更できません。もう一度確認してください。");
+ if(rows.filter(x=>x.id===id).length!==1)throw Error("同じIDの締め切りが複数あります。上書きしていません。");
  const custom=store.custom.find(x=>x.id===id);
  if(custom)Object.assign(custom,patch);else store.state[id]={...(store.state[id]||{}),...patch};
  if(row.parentId&&patch.status==="paid")store.state[row.parentId]={...(store.state[row.parentId]||{}),status:"paid"};
@@ -232,7 +269,7 @@ const title=(en,jp,sub)=>'<div class="page-title"><div class="eyebrow">'+jp+'</d
 const openBtn=(k,t)=>'<button class="solid" data-open="'+k+'">'+t+'　→</button>';
 const tabs=opts=>'<div class="tabs" role="group" aria-label="表示切替">'+opts.map(([k,l])=>'<button data-filter="'+k+'" class="'+(filter===k?'active':'')+'" aria-pressed="'+(filter===k)+'">'+l+'</button>').join("")+'</div>';
 function dRec(r){const p=r.phase||deadlinePhase(r),attention=deadlineAttention(r),done=["done","resultdone","closed","skip"].includes(p),isResult=["waiting","resultdone"].includes(p);return '<div class="dl-row'+(done?' is-done':'')+'"><div class="dl-date"><b>'+esc(md(r.at))+'</b><small>'+esc((isResult?"当落 ":"")+(time(r.at)||""))+'</small></div><button type="button" class="dl-name" data-dl-id="'+esc(r.id)+'">'+esc(r.short||r.title||"無題")+(attention?'<small class="dl-attention">'+esc(attention)+'</small>':"")+'</button><button type="button" class="dl-state '+p+'" data-dl-id="'+esc(r.id)+'" aria-label="'+esc((r.short||r.title||"項目")+"："+deadlineLabel(r,p)+"、状態を変更")+'">'+(p==="done"||p==="resultdone"?"✓ ":"")+esc(deadlineLabel(r,p))+' <span aria-hidden="true">›</span></button></div>'}
-function aRec(a){return rec(a.title||a.short,[stamp(a.start)<=Date.now()?"放送中":"",a.station,active==="deadline"?a.note:"",a.media==="radio"||/館内放送|ラジオ|radiko/i.test((a.short||"")+" "+(a.title||""))?"聴く":"見る"].filter(Boolean).join(" ・ "),md(a.start),time(a.start),safeUrl(a.url))}
+
 function loadNote(){return fetchError?'<div class="notice error">一部または全部の共通情報を取得できませんでした。取得済みの情報と端末内の追加項目を表示しています。<button class="linkbtn" data-retry>再取得</button></div>':loading?empty("共通情報を読み込み中…"):""}
 function upcomingAir(){return arr(appearances).filter(a=>Number.isFinite(stamp(a.start))&&((Number.isFinite(stamp(a.airEnd))?stamp(a.airEnd):stamp(a.start))>Date.now())).sort((a,b)=>stamp(a.start)-stamp(b.start))}
 function home(s){
@@ -241,13 +278,82 @@ function home(s){
  let h='<div class="hero"><div class="date">'+today().replace(/-/g,".")+' <span class="eyebrow">'+dayName+'</span></div></div>';
  h+=setupHomeLink()+section("01 / DEADLINE","今日の締め切り","deadline",loadNote()+(d.filter(r=>r.phase==="unset"&&r.at&&jstDate(stamp(r.at,true))===today()).map(dRec).join("")||empty(catalog===null?"共通情報の取得後に表示します。":"今日の未定の締め切りはありません。"))+(my.length?'<div class="eyebrow" style="margin-top:14px">確認すること</div>'+my.map(dRec).join(""):""));
  h+=section("02 / ON AIR",a.some(x=>stamp(x.start)<=Date.now())?"放送中・次の出演":"次の出演","air",a.length?a.slice(0,2).map(aRec).join(""):empty("表示できる出演情報はありません。"));
- h+='<div class="feature"><button data-go="day"><div class="eyebrow">03 / NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?md(next.date)+" ・ "+(next.venue||""):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
+ h+='<div class="feature"><button data-open="day" '+(next?'data-book="'+esc(next.id)+'"':'data-create')+'><div class="eyebrow">03 / NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?[md(next.date),next.venue,"しおりを見る ›"].filter(Boolean).join(" ・ "):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
  h+='<div class="pair"><button data-go="exchange"><div class="eyebrow">04 / EXCHANGE</div><span class="number">'+(s.exchange.value===null?"—":trade.filter(r=>!exchangeDone(r)).length)+'</span><h3>交換対応中</h3></button><button data-go="town"><div class="eyebrow">05 / LITTLE TOWN</div><span class="number">'+(s.town.value===null?"—":tasks.filter(t=>townDone(s,t)).length+" / "+tasks.length)+'</span><h3>今日のタスク</h3></button></div>';
- return h+'<div class="footer">個人情報は端末内で読み取ります。<br>非公式ファンメイドツール ・ 開発プレビュー v0.12</div>';
+ return h+'<div class="footer">交換と予定は、KEYの設定に応じて暗号化して同期します。<br>非公式ファンメイドツール ・ 開発プレビュー v0.13</div>';
 }
-function deadline(s){const d=deadlineRows(s).sort((a,b)=>Number(!!deadlineAttention(b))-Number(!!deadlineAttention(a))),a=upcomingAir();return '<div class="dl-heading"><h1>締め切り</h1><button class="linkbtn" data-custom>＋ 追加</button><button class="linkbtn" data-open="deadline">カレンダー・詳細</button></div>'+loadNote()+tabs([["all","すべて"],["mine","やること"],["unset","未定"],["skip","しない"],["air","出演"],["done","終了"]])+(filter==="air"?(a.map(aRec).join("")||empty("出演情報はありません。")):((filter==="done"?d.filter(r=>deadlineVisible(r,filter)).reverse():d.filter(r=>deadlineVisible(r,filter))).map(dRec).join("")||empty("該当する締め切りはありません。")))}
+// 月の一覧は公開情報と端末の記録から組み立てる。日付の境界はボードと同じ日本時間。
+let calendarDate=today();
+function calendarView(rows){
+ const month=calendarDate.slice(0,7),first=new Date(month+"-01T00:00:00Z");
+ const count=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+ const byDate=new Map();
+ function add(date,type,row){
+  if(!date.startsWith(month))return;
+  if(!byDate.has(date))byDate.set(date,[]);
+  byDate.get(date).push({type,row});
+ }
+ for(const r of rows){
+  if(r.phase!=="skip")add(jstDate(stamp(r.at,true)),"deadline",r);
+ }
+ for(const a of arr(appearances))add(jstDate(stamp(a.start)),"air",a);
+ const head='<div class="month-head"><button data-month="-1" aria-label="前月">‹</button><strong>'+first.getUTCFullYear()+'年 '+(first.getUTCMonth()+1)+'月</strong><button class="linkbtn" data-month="0">今日</button><button data-month="1" aria-label="翌月">›</button></div>';
+ let grid='<div class="month-grid">'+[..."日月火水木金土"].map(s=>'<span>'+s+'</span>').join("")+'<span></span>'.repeat(first.getUTCDay());
+ for(let n=1;n<=count;n++){
+  const date=month+"-"+String(n).padStart(2,"0"),items=byDate.get(date)||[];
+  const flags=[...new Set(items.map(item=>item.type))];
+  grid+='<button data-date="'+date+'" aria-pressed="'+(calendarDate===date)+'" '+(today()===date?'aria-current="date"':'')+' aria-label="'+md(date)+'、'+items.length+'件">'+n+'<span>'+flags.map(type=>'<i class="'+type+'"></i>').join("")+'</span></button>';
+ }
+ const entries=(byDate.get(calendarDate)||[]).sort((a,b)=>stamp(a.row.at||a.row.start,true)-stamp(b.row.at||b.row.start,true));
+ const items=entries.map(({type,row})=>type==="deadline"?dRec(row):aRec(row)).join("");
+ return head+grid+'</div><div class="month-caption"><strong>'+md(calendarDate)+'</strong><span><i class="deadline"></i>締切・当落　<i class="air"></i>出演</span></div>'+(items||empty("この日の記録はありません。"))+
+  '<p class="note">「しない」を除き、終了した項目も表示します。日本時間での表示です。</p>';
+}
+function selectCalendar(button){
+ const shift=Number(button.dataset.month);
+ if(button.dataset.date)calendarDate=button.dataset.date;
+ else if(!shift)calendarDate=today();
+ else{
+  const d=new Date(calendarDate.slice(0,7)+"-01T00:00:00Z");
+  d.setUTCMonth(d.getUTCMonth()+shift);
+  calendarDate=d.toISOString().slice(0,10);
+ }
+ render();history.replaceState(viewState(),"");
+ const target=button.dataset.date?'[data-date="'+calendarDate+'"]':'[data-month="'+shift+'"]';
+ main.querySelector(target)?.focus({preventScroll:true});
+}
+function airDetail(id){
+ const a=arr(appearances).find(item=>item.id===id);if(!a)return;
+ const sheet=document.querySelector("#deadline-action");
+ const links=[[a.url,"番組・配信ページ"],[a.xUrl,"公式ポスト"]].map(([href,label])=>safeUrl(href)?'<a class="outline" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(href))+'">'+label+' ↗</a>':"").join("");
+ sheet.innerHTML='<div class="dl-sheet"><div class="dl-sheet-top"><span class="eyebrow">ON AIR</span><button data-dl-close aria-label="閉じる">×</button></div><h2 id="deadline-action-title">'+esc(a.title||a.short)+'</h2><p>'+esc([airTime(a),a.station].filter(Boolean).join(" ・ "))+'</p>'+(a.note?'<p>'+esc(a.note)+'</p>':"")+links+(a.source?'<p class="note">出典　'+esc(a.source)+'</p>':"")+'</div>';
+ sheet.showModal();sheet.scrollTop=0;
+}
+function airTime(a){
+ const end=a.airEnd,otherDay=end&&jstDate(stamp(a.start))!==jstDate(stamp(end));
+ return md(a.start)+" "+time(a.start)+(end?"〜"+(otherDay?md(end)+" ":"")+time(end):"");
+}
+function aRec(a){
+ const start=stamp(a.start),now=Date.now(),end=stamp(a.airEnd);
+ const label=start>now?"":end>now?"放送中":Number.isFinite(end)?"放送終了":"開始済み";
+ const medium=a.media==="radio"||/館内放送|ラジオ|radiko/i.test(a.short+" "+a.title)?"聴く":"見る";
+ const link=safeUrl(a.url);
+ return '<div class="record air-row"><div class="when">'+esc(md(a.start))+'<small>'+esc(time(a.start))+'</small></div><button class="detail" data-air="'+esc(a.id)+'"><strong>'+esc(a.title||a.short)+'</strong><span class="meta">'+esc([label,a.station,medium,active==="deadline"&&filter==="air"?a.note:""].filter(Boolean).join(" ・ "))+' ›</span></button>'+(link?'<a class="arrow" href="'+esc(link)+'" aria-label="'+esc(a.title||a.short)+' のリンク" target="_blank" rel="noopener noreferrer">↗</a>':"")+'</div>';
+}
+function deadline(s){
+ const d=deadlineRows(s).sort((a,b)=>Number(!!deadlineAttention(b))-Number(!!deadlineAttention(a)));
+ const calendar=filter==="calendar";
+ const header='<div class="dl-heading"><h1>締め切り</h1><button class="linkbtn" data-custom>＋ 追加</button><button class="linkbtn" data-filter="'+(calendar?"all":"calendar")+'">'+(calendar?"一覧へ":"カレンダー")+'</button></div>'+loadNote();
+ const more='<button class="linkbtn" data-open="deadline">詳細ボード・カレンダー書き出し ›</button>';
+ if(calendar)return header+calendarView(d)+more;
+ const nav=tabs([["all","すべて"],["mine","やること"],["unset","未定"],["skip","しない"],["air","出演"],["done","終了"]]);
+ const visible=d.filter(r=>deadlineVisible(r,filter));
+ if(filter==="done")visible.reverse();
+ const body=filter==="air"?upcomingAir().map(aRec).join("")||empty("出演情報はありません。"):visible.map(dRec).join("")||empty("該当する締め切りはありません。");
+ return header+nav+body+more;
+}
 
-let exchangeQuery="",exchangeType="all",exchangeMethod="all",exchangeSort="due";
+let exchangeStage="all",exchangeQuery="",exchangeType="all",exchangeMethod="all",exchangeSort="due";
 function exchangeItems(r,side){
  const list=arr(r[side+"Items"]);if(list.length)return list;
  const item={member:r[side+"Member"],other:r[side+"Other"],type:r[side+"Type"],series:r[side+"Series"],detail:r[side+"Detail"]};
@@ -272,7 +378,7 @@ function eventChoices(){
 }
 function exchangeRows(s){
  const q=exchangeQuery.trim().toLowerCase();
- return arr(s.exchange.value).filter(r=>filter==="done"?exchangeDone(r):!exchangeDone(r)).filter(r=>exchangeType==="all"||exchangeKind(r)===exchangeType).filter(r=>exchangeMethod==="all"||r.method===exchangeMethod).filter(r=>!q||[r.name,r.handle,r.app,r.appOther,r.event,r.method,r.promiseDate,r.dueDate,r.memo,exchangeStatus(r),...["give","get"].flatMap(side=>exchangeItems(r,side).flatMap(i=>[exchangeMember(i),i.type,i.series,i.detail]))].filter(Boolean).join(" ").toLowerCase().includes(q)).sort((a,b)=>{
+ return arr(s.exchange.value).filter(r=>filter==="done"?exchangeDone(r):!exchangeDone(r)).filter(r=>filter==="done"||exchangeStage==="all"||exchangeStatus(r)===exchangeStage).filter(r=>exchangeType==="all"||exchangeKind(r)===exchangeType).filter(r=>exchangeMethod==="all"||r.method===exchangeMethod).filter(r=>!q||[r.name,r.handle,r.app,r.appOther,r.event,r.method,r.promiseDate,r.dueDate,r.memo,exchangeStatus(r),...["give","get"].flatMap(side=>exchangeItems(r,side).flatMap(i=>[exchangeMember(i),i.type,i.series,i.detail]))].filter(Boolean).join(" ").toLowerCase().includes(q)).sort((a,b)=>{
  const ended=Number(!!endedEvent(a))-Number(!!endedEvent(b));
  if(ended)return ended;
  const created=String(b.created||"").localeCompare(String(a.created||""));
@@ -290,10 +396,16 @@ function exchangeCard(r){
  const id=esc(r.id||""),ended=endedEvent(r);
  return '<div class="ex-trade">'+(ended?'<div class="meta">'+esc(ended.label)+' 終了</div>':"")+'<div class="ex-meta-top"><span class="ex-kind">'+esc(kind)+amount+'</span><button type="button" class="ex-state '+(exchangeDone(r)?"finished":status==="仮約束"?"tentative":"")+'" data-ex-edit="'+id+'" data-ex-mode="status" '+(!r.id?"disabled":"")+'>'+esc(status)+' ›</button></div><div class="ex-when"><span>'+esc(r.method||"方法未定")+'</span><span class="'+(late?"ex-late":"")+'">'+(r.dueDate?esc(md(r.dueDate))+' '+dateLabel+(late?" · 予定日経過":""):"日程未定")+'</span></div>'+(r.handle||r.app?'<div class="meta">'+esc([r.handle,r.app==="その他"?r.appOther:r.app].filter(Boolean).join(" ・ "))+'</div>':"")+(r.event?'<div class="ex-event">' +esc(r.event)+'</div>':"")+'<div class="ex-sides '+(kind==="交換"?"":"one")+'">'+(kind!=="買取"?exchangeSide("渡す",give):"")+(kind!=="譲渡"?exchangeSide("受け取る",get):"")+'</div><div class="ex-bottom"><button class="ex-detail" type="button" data-ex-edit="'+id+'" '+(!r.id?"disabled":"")+'>詳細・編集 <span>›</span></button>'+(!exchangeDone(r)?'<button class="ex-complete" type="button" data-ex-complete-id="'+id+'" '+(!r.id?"disabled":"")+'>✓ 完了にする</button>':"")+'</div></div>';
 }
+function stageSelect(){
+ if(filter==="done")return "";
+ const stages=[...new Set(["交換","買取","譲渡"].flatMap(t=>exStatuses(t).slice(0,-1)))];
+ return '<select id="ex-stage" aria-label="進捗で絞り込む"><option value="all">全ステータス</option>'+
+ stages.map(stage=>'<option '+(stage===exchangeStage?"selected":"")+'>'+esc(stage)+'</option>').join("")+'</select>';
+}
 function exchangeList(s){
  const rows=exchangeRows(s),groups=exchangeGroups(rows);
- const reset=exchangeQuery||exchangeType!=="all"||exchangeMethod!=="all"?'<button class="linkbtn" data-reset-search>検索・絞り込みを解除</button>':"";
- return '<div class="ex-count">'+(filter==="done"?"完了":"対応中")+' '+rows.length+'件'+(groups.length!==rows.length?" / "+groups.length+"人":"")+'</div>'+reset+(groups.length?groups.map(g=>'<section class="ex-group"><div class="ex-person"><h2>'+esc(g[0].name||"名前なし")+'</h2>'+(g.length>1?'<span>'+g.length+'件</span>':"")+'</div>'+g.map(exchangeCard).join("")+'</section>').join(""):empty("該当する取引はありません。"));
+ const reset=exchangeQuery||filter!=="done"&&exchangeStage!=="all"||exchangeType!=="all"||exchangeMethod!=="all"?'<button class="linkbtn" data-reset-search>検索・絞り込みを解除</button>':"";
+ return '<div class="ex-tools"><div class="ex-count">' +(filter==="done"?"完了":"対応中")+' '+rows.length+'件'+(groups.length!==rows.length?" / "+groups.length+"人":"")+'</div>'+stageSelect()+'</div>'+reset+(groups.length?groups.map(g=>'<section class="ex-group"><div class="ex-person"><h2>'+esc(g[0].name||"名前なし")+'</h2>'+(g.length>1?'<span>'+g.length+'件</span>':"")+'</div>'+g.map(exchangeCard).join("")+'</section>').join(""):empty("該当する取引はありません。"));
 }
 function exSelect(id,label,options,value){return '<label class="ex-filter"><span>'+label+'</span><select id="'+id+'">'+options.map(([k,l])=>'<option value="'+esc(k)+'" '+(k===value?"selected":"")+'>'+esc(l)+'</option>').join("")+'</select></label>'}
 function exchange(s){
@@ -362,6 +474,7 @@ function saveExDraft(status,remove=false,complete=false){
  for(const [side,items] of [["give",give],["get",get]])for(const k of ["member","other","type","series","detail"])next[side+k[0].toUpperCase()+k.slice(1)]=items[0]?.[k]||"";
  if(t!=="買取"){next.price="";next.shipping=""}
  }}
+ if(MUZEExchangeStore.read(exKey).filter(r=>r.id===exDraft.id).length>1)throw Error("同じIDの取引が複数あります。上書きしていません。");
  protectWrite(exKey,()=>MUZEExchangeStore.change(exKey,exDraft.id,exOriginal,next));
  finishPhotos(next);
  exD().close();exDraft=null;render();exSyncText="端末に保存済み";paintExSync();syncExchange();
@@ -408,11 +521,30 @@ function importLocalRows(){
  }catch(e){alert(e.message)}
 }
 function openExKey(){
- exDraft=null;exGeneratedKey="";const k=keyRead();keyAtOpen=k;exD().innerHTML='<div class="dl-sheet">'+exHead("MUZE KEY")+'<p class="note">記録を暗号化して同期します。KEYを他の人と共有しないでください。</p><label class="ex-field"><span>現在のKEY・以前のKEY</span><input id="ex-key-value" autocapitalize="characters" autocomplete="off" spellcheck="false" value="'+esc(k)+'" placeholder="MUZE-XXXX-XXXX-XXXX"></label><button type="button" class="outline" data-ex-use-key>このKEYで同期</button><button type="button" class="outline" data-ex-sync>今すぐ同期</button><button type="button" class="linkbtn" data-ex-generate>新しいKEYを発行</button>'+legacyAction(k)+'</div>';if(!exD().open)exD().showModal();exD().scrollTop=0;
+ exDraft=null;exGeneratedKey="";const k=keyRead();keyAtOpen=k;exD().innerHTML='<div class="dl-sheet">'+exHead("MUZE KEY")+'<p class="note">記録を暗号化して同期します。KEYを他の人と共有しないでください。</p><label class="ex-field"><span>現在のKEY・以前のKEY</span><input id="ex-key-value" type="password" autocapitalize="characters" autocomplete="off" spellcheck="false" value="'+esc(k)+'" placeholder="MUZE-XXXX-XXXX-XXXX"></label><div class="key-actions"><button class="linkbtn" data-toggle-key aria-pressed="false">KEYを表示</button><button class="linkbtn" data-copy-key>コピー</button></div><p class="note" id="key-feedback" role="status"></p><button type="button" class="outline" data-ex-use-key>このKEYで同期</button><button type="button" class="outline" data-ex-sync>今すぐ同期</button><button type="button" class="linkbtn" data-ex-generate>新しいKEYを発行</button>'+legacyAction(k)+'</div>';if(!exD().open)exD().showModal();exD().scrollTop=0;
+}
+function toggleKey(){
+ const input=document.querySelector("#ex-key-value"),button=document.querySelector("[data-toggle-key]");
+ const reveal=input.type==="password";
+ input.type=reveal?"text":"password";
+ button.setAttribute("aria-pressed",String(reveal));button.textContent=reveal?"KEYを隠す":"KEYを表示";
+}
+async function copyKey(){
+ const input=document.querySelector("#ex-key-value"),message=document.querySelector("#key-feedback");
+ const k=normalizeKey(input.value);
+ if(!window.MUZEExchangeStore?.valid(k)){message.textContent="KEYの形式を確認してください。";return}
+ try{
+  await navigator.clipboard.writeText(k);
+  message.textContent="コピーしました。安全な場所に保管してください。";
+ }catch(e){
+  if(!input.isConnected||!exD().open)return;
+  if(input.type==="password")toggleKey();
+  input.focus();input.select();message.textContent="選択したKEYをコピーしてください。";
+ }
 }
 function useExKey(){
- const k=String(document.querySelector("#ex-key-value")?.value||"").trim().toUpperCase().replace(/\s+/g,"").replace(/_/g,"-");
- if(!window.MUZEExchangeStore?.valid(k)){alert("MUZE KEYの形式を確認してください");return}
+ const k=normalizeKey(document.querySelector("#ex-key-value")?.value);
+if(!window.MUZEExchangeStore?.valid(k)){alert("MUZE KEYの形式を確認してください");return}
  const old=keyRead();if(old!==keyAtOpen){alert("別の画面でKEYが変わりました。開き直してください。");return}if(k!==old&&!confirm("MUZE KEYを切り替えます。以前のKEYの記録は削除しません。続けますか？"))return;
  try{
  const dayData=read("muze_day_v2"),dayLink=read("muze_day_link_v1");
@@ -422,16 +554,40 @@ function useExKey(){
  if(!old&&k!==exGeneratedKey&&arr(read("muze_exchange_log_v1").value).length&&!confirm("KEYなしで保存した取引はこの端末に残りますが、切り替え先には自動で混ぜません。続けますか？"))return;
  const migrate=legacy.length&&confirm("KEY未設定の端末記録を新しいKEYへ引き継ぎますか？");
  const slot="muze_tool_box_key_v1",previous=localStorage.getItem(slot);
- if(keyRead()!==old)throw Error();
+ if(previous&&!old&&!confirm("保存中のKEYは形式が異なります。新しいKEYで置き換えますか？"))return;
+ if(localStorage.getItem(slot)!==previous||keyRead()!==old)throw Error();
  localStorage.setItem(slot,k);
- try{if(migrate)protectWrite(k,()=>MUZEExchangeStore.write(k,legacy))}
+ try{if(migrate){
+  if(MUZEExchangeStore.raw(k)!==null||JSON.stringify(MUZEExchangeStore.read(""))!==JSON.stringify(legacy))throw Error();
+  protectWrite(k,()=>MUZEExchangeStore.write(k,legacy));
+ }}
  catch(e){if(localStorage.getItem(slot)===k){if(previous===null)localStorage.removeItem(slot);else localStorage.setItem(slot,previous)}throw e}
  exD().close();render();if(setupDialog.open&&!setupFrame)paintSetup();syncExchange();
  }catch(e){alert("KEYまたは記録を保存できませんでした")}
 }
-function generateExKey(){const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=crypto.getRandomValues(new Uint8Array(12)),v=Array.from(a,x=>alphabet[x%alphabet.length]).join("");exGeneratedKey="MUZE-"+v.slice(0,4)+"-"+v.slice(4,8)+"-"+v.slice(8);document.querySelector("#ex-key-value").value=exGeneratedKey;alert("新しいKEYを作りました。コピーして安全な場所に保管してから「このKEYで同期」を押してください。")}
-function day(s){const rows=dayRows(s).filter(x=>filter==="past"?x.date<localDay():x.date>=localDay());if(filter==="past")rows.reverse();return title("MUZE DAY","現場の予定","楽しみな一日を、私だけのしおりに。")+'<div class="ex-tools"><button class="linkbtn" data-open="day">予定の編集・同期</button><button class="ex-add" data-open="day" data-create>＋ 予定を追加</button></div>' +tabs([["all","これから"],["past","思い出"]])+(rows.map(d=>'<button class="day-row" data-open="day" data-book="'+esc(d.id)+'">'+rec(d.title||"現場",d.venue||"",md(d.date),d.date>=localDay()?(daysUntil(d.date)===0?"当日":"あと"+daysUntil(d.date)+"日"):"終了")+'</button>').join("")||empty("この端末に該当する予定はありません。管理画面から登録・復元できます。"))}
-function town(s){const tasks=townTasks(s);return title("Little Town","LITTLE TOWN","小さな積み重ねを、街に残そう。")+openBtn("town","街を開く・タスクを管理")+section("TODAY","今日のタスク","",tasks.map(t=>'<div class="record"><div class="task-mark">'+(townDone(s,t)?"✓":"○")+'</div><div class="detail"><strong>'+esc(t.name||"タスク")+'</strong><div class="meta">'+(townDone(s,t)?"DONE":"NOT YET")+'</div></div>'+(townDone(s,t)?"":'<button class="dl-state todo" data-open="town" data-task="'+esc(t.id)+'">できた！</button>')+'</div>' ).join("")||empty("この端末にタスクはありません。"))+'<div class="section"><div class="eyebrow">MY RECORD</div><div class="date">'+arr(s.town.value?.log).length+' <small style="font:12px var(--sans)">records</small></div><p class="note">街やアバターの編集は「街を開く」から。</p></div><details class="deadline-transfer" '+(!tasks.length?'open':'')+'><summary>街の引き継ぎ・バックアップ</summary>'+townTransferUI(s,"town-page-import")+'</details>'}
+function generateExKey(){
+ if(document.querySelector("#ex-key-value").value&&!confirm("別のKEYを新しく作りますか？「このKEYで同期」を押すまで端末の設定は変わりません。"))return;
+ const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",a=crypto.getRandomValues(new Uint8Array(12)),v=Array.from(a,x=>alphabet[x%alphabet.length]).join("");exGeneratedKey="MUZE-"+v.slice(0,4)+"-"+v.slice(4,8)+"-"+v.slice(8);document.querySelector("#ex-key-value").value=exGeneratedKey;document.querySelector("#key-feedback").textContent="新しいKEYはまだ設定されていません。";alert("新しいKEYを作りました。コピーして安全な場所に保管してから「このKEYで同期」を押してください。")}
+function dayRecord(d){
+ const id=esc(d.id),remaining=daysUntil(d.date);
+ const items=arr(d.checklist),trades=arr(d.trades).filter(t=>!t.done&&t.give);
+ const packed=items.filter(c=>c.done).length+trades.filter(t=>t.packed).length;
+ const total=items.length+trades.length;
+ const when=remaining<0?"終了":remaining===0?"当日":"あと"+remaining+"日";
+ const meta=[d.venue,"しおりを見る"].filter(Boolean).join(" ・ ");
+ return '<button class="day-row" data-open="day" data-book="'+id+'">'+rec(d.title||"現場",meta,md(d.date),when)+'</button>'+
+  '<div class="day-links"><button class="linkbtn" data-open="day" data-plan="'+id+'">予定を編集</button>'+
+  (remaining<0?"":'<button class="linkbtn" data-open="day" data-plan="'+id+'" data-packing>持ち物'+(total?"　"+packed+" / "+total:"")+' ›</button>')+'</div>';
+}
+function day(s){
+ const past=filter==="past",rows=dayRows(s).filter(d=>past?d.date<localDay():d.date>=localDay());
+ if(past)rows.reverse();
+ return title("MUZE DAY","現場の予定","楽しみな一日を、私だけのしおりに。")+
+  '<div class="ex-tools"><button class="linkbtn" data-open="day">予定の編集・同期</button><button class="ex-add" data-open="day" data-create>＋ 予定を追加</button></div>'+
+  tabs([["all","これから"],["past","思い出"]])+
+  (rows.map(dayRecord).join("")||empty(past?"まだ終了した予定はありません。":"今後の予定はありません。「予定の編集・同期」から復元できます。"));
+}
+function town(s){const tasks=townTasks(s);return title("Little Town","LITTLE TOWN","小さな積み重ねを、街に残そう。")+(tasks.length?openBtn("town","街を開く・タスクを管理"):'<button class="solid" data-open="town" data-new-task>最初のタスクを作る　→</button><button class="linkbtn" data-open="town">街を開く</button>')+section("TODAY","今日のタスク","",tasks.map(t=>'<div class="record"><div class="task-mark">'+(townDone(s,t)?"✓":"○")+'</div><div class="detail"><strong>'+esc(t.name||"タスク")+'</strong><div class="meta">'+(townDone(s,t)?"DONE":"NOT YET")+'</div></div>'+(townDone(s,t)?"":'<button class="dl-state todo" data-open="town" data-task="'+esc(t.id)+'">できた！</button>')+'</div>' ).join("")||empty("この端末にタスクはありません。"))+'<div class="section"><div class="eyebrow">MY RECORD</div><div class="date">'+arr(s.town.value?.log).length+' <small style="font:12px var(--sans)">records</small></div><p class="note">街やアバターの編集は「街を開く」から。</p></div><details class="deadline-transfer" '+(!tasks.length?'open':'')+'><summary>街の引き継ぎ・バックアップ</summary>'+townTransferUI(s,"town-page-import")+'</details>'}
 function settings(s){return title("Settings","設定","既存データとの接続状況")+'<button class="outline" data-setup-start>チュートリアルを開く・続きから再開</button><button class="outline" data-setup-reset>最初からやり直す</button>'+'<div class="settings-row"><span>MUZE KEY</span><span>'+(s.key?"この端末に設定済み":"未設定")+'</span></div>'+[["締め切り",s.deadline],["交換",s.exchange],["MUZE DAY",s.day],["LITTLE TOWN",s.town]].map(([label,v])=>'<div class="settings-row"><span>'+label+'</span><span class="'+(v.error?"error":"")+'">'+(v.error?"読み取りエラー":v.value===null?"保存データなし":"端末内にデータあり")+'</span></div>').join("")+'<div class="notice"><strong>データ移行について</strong>同じブラウザ・保存領域では既存データを読み取ります。別端末では交換・MUZE DAYはMUZE KEY、LITTLE TOWNは既存のJSON復元機能を利用してください。締め切りは下の書き出し・取り込みでも移せます。取り込み時に既存項目は上書きしません。</div><button class="outline" data-export>締め切りの個人データを書き出す</button><details class="deadline-transfer"><summary>別の端末の締め切り記録を取り込む</summary><p class="note">書き出したJSONファイルがある場合だけ選んでください。同じ保存領域なら不要です。</p><button class="outline" data-import>JSONファイルを選ぶ</button><input id="deadline-import" type="file" accept=".json,application/json" hidden></details><button class="outline" data-ex-key>MUZE KEYを管理する</button>'+townTransferUI(s,'town-settings-import')+'<a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a><p class="note">締め切りの状態と交換ログは従来版と共通です。その他の編集は既存管理画面で行います。締め切りとLITTLE TOWNのバックアップ取り込みは、確認してから保存します。</p>'}
 function avatarInfo(s){
  const v=s.town.value;
@@ -454,7 +610,7 @@ function render(){
 }
 // 履歴には画面と位置のみを保存し、KEYや入力内容は入れない。
 let listY=0,embeddedChanged=false;
-const viewState=()=>({muze:true,active,filter,y:frame?listY:scrollY,frame});
+const viewState=()=>({muze:true,active,filter,calendarDate,y:frame?listY:scrollY,frame});
 function showView(k,tab="all",y=0){
  if(k!==active)document.querySelector("#deadline-undo")?.remove();
  frame=false;active=k;filter=tab;render();window.scrollTo(0,y);
@@ -477,7 +633,7 @@ function canOpenTool(k){
  const link=read("muze_day_link_v1");
  if(v.error||v.value!==null&&(
    k==="town"&&!validTown(v.value)||
-   k==="day"&&(!Array.isArray(v.value.days)||v.value.days.some(d=>!d||typeof d.date!=="string"||["myplans","official","checklist"].some(n=>d[n]&&(!Array.isArray(d[n])||d[n].some(i=>!i||typeof i!=="object")))))||
+   k==="day"&&(!Array.isArray(v.value.days)||v.value.days.some(d=>!d||typeof d.date!=="string"||["myplans","official","checklist","trades","meets"].some(n=>d[n]&&(!Array.isArray(d[n])||d[n].some(i=>!i||typeof i!=="object")))))||
    k==="deadline"&&!validDeadline(v.value))||
    k==="day"&&(link.error||link.value?.key&&!MUZEExchangeStore.valid(link.value.key))){
   alert("保存データの形式を確認できません。上書きを防ぐため、管理画面を開きませんでした。");return false;
@@ -531,10 +687,20 @@ function prepareTool(f,k,opts={}){
    warning.oncancel=e=>e.preventDefault();warning.append(reload);doc.body.append(warning);warning.showModal();
   });
  }
+ if(opts.plan){
+  const entry=[...doc.querySelectorAll('[data-act="open-day"]')].find(b=>b.dataset.id===opts.plan);
+  if(!entry)return;
+  entry.click();
+  if(opts.packing!==undefined){
+   doc.querySelector('[data-act="view"][data-v="event"][aria-selected="false"]')?.click();
+   doc.querySelector(".paper.check")?.scrollIntoView({block:"center"});
+  }
+ }
  if(opts.book){
   const btn=[...doc.querySelectorAll('[data-act="see-day"]')].find(b=>b.dataset.id===opts.book);
   btn?.click();
  }
+ if(opts.newTask!==undefined)doc.querySelector("#taskList [data-add]")?.click();
  if(opts.task){
   const btn=[...doc.querySelectorAll("[data-done]")].find(b=>b.dataset.done===opts.task);
   if(btn&&!btn.disabled){btn.click();doc.querySelector("#taskList")?.scrollIntoView({block:"center"})}
@@ -556,7 +722,7 @@ function openExisting(k,opts={},restore=false){
  frame=true;
  if(!restore)history.pushState(viewState(),"");
  const url=urlFor(k);
- main.innerHTML='<div class="frame-wrap"><div class="framebar"><button data-close>← 一覧へ戻る</button><a href="'+esc(url)+'" target="_blank" rel="noopener">別画面で開く ↗</a></div><iframe title="'+esc(LABELS[k])+'"></iframe></div>';
+ main.innerHTML='<div class="frame-wrap"><div class="framebar"><button data-close>← ' +(active==="home"?"ホーム":"一覧")+'へ戻る</button><a href="'+esc(url)+'" target="_blank" rel="noopener">別画面で開く ↗</a></div><iframe title="'+esc(LABELS[k])+'"></iframe></div>';
  const f=main.querySelector("iframe");
  f.addEventListener("load",()=>prepareTool(f,k,opts),{once:true});
  f.src=url;window.scrollTo(0,0);
@@ -572,6 +738,7 @@ function closeFrame(checked=false){
 function initNavigation(){
  history.scrollRestoration="manual";
  const last=history.state;
+ if(last?.muze&&last.calendarDate)calendarDate=last.calendarDate;
  if(last?.muze)showView(last.active,last.filter,last.y);
  else showView("home");
  history.replaceState(viewState(),"");
@@ -586,6 +753,7 @@ function initNavigation(){
    return;
   }
   if(frame&&!canLeaveFrame()){history.pushState(viewState(),"");return}
+  if(state.calendarDate)calendarDate=state.calendarDate;
   showView(state.active,state.filter,state.y);
   if(state.frame)openExisting(state.active,{},true);
  });
@@ -623,7 +791,7 @@ function validDeadline(v){
 }
 function mergeDeadline(current,incoming){
  if(!validDeadline(current)||!validDeadline(incoming))throw Error("形式が違います。");
- const state=Object.assign(Object.create(null),current.state),custom=current.custom.slice(),ids=new Set(custom.map(x=>x.id));let added=0,skipped=0;
+ const state=Object.assign(Object.create(null),current.state),custom=current.custom.slice(),ids=new Set([...arr(catalog),...custom].map(x=>x.id));let added=0,skipped=0;
  for(const [id,v] of Object.entries(incoming.state)){if(Object.hasOwn(state,id))skipped++;else{state[id]=v;added++}}
  for(const x of incoming.custom){if(ids.has(x.id))skipped++;else{custom.push(x);ids.add(x.id);added++}}
  return{data:{...current,state,custom},added,skipped}
@@ -680,8 +848,16 @@ const steps=[
  ["LITTLE TOWN","いつものキャラと、また。","タスクを記録して街を育てよう。登録済みのキャラはホーム上部に表示されます。","同じ保存領域なら自動で読み込みます。見つからない場合は以前の街から書き出したJSONを直接取り込めます。","確認へ進む"],
  ["READY","これからも、楽しい推し活を。","下のナビゲーションから4つの機能を使えます。","以下は現在の端末で確認できた記録です。クラウドの同期完了を保証するものではありません。設定からいつでも再確認できます。","ホームを開く"]
 ];
-function setupState(){return read(SETUP_KEY).value||{}}
-function rememberSetup(done=false,later=false){try{localStorage.setItem(SETUP_KEY,JSON.stringify({step:setupStep,done,later}))}catch(e){}}
+let setupFallback=null;
+function setupState(){return setupFallback||read(SETUP_KEY).value||{}}
+function rememberSetup(done=false,later=false){
+ const state={step:setupStep,done,later};
+ try{localStorage.setItem(SETUP_KEY,JSON.stringify(state));setupFallback=null}
+ catch(e){
+  if(!setupFallback)alert("このブラウザには進み具合を保存できません。ページを閉じるまでは途中から再開できます。");
+  setupFallback=state;
+ }
+}
 function setupInfo(s){
  const d=s.deadline.value,y=s.day.value,t=s.town.value;
  const desc=(r,ok,label)=>r.error?"読み取りエラー":r.value===null?"この端末に保存データなし":ok?label:"保存形式を確認してください";
@@ -735,19 +911,23 @@ document.querySelector("#home-button").innerHTML=icon("home");
 document.querySelector("#home-button").addEventListener("click",()=>go("home"));
 document.querySelector("#settings").innerHTML=icon("settings");
 document.querySelector("#settings").addEventListener("click",()=>go("settings"));
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-reset-search")){exchangeQuery="";exchangeType=exchangeMethod="all";render()}else if(b.hasAttribute("data-import-local"))importLocalRows();else if(b.hasAttribute("data-ex-key"))openExKey();else if(b.hasAttribute("data-ex-close")){if(discardDraft()){exD().close();exDraft=null}}else if(b.hasAttribute("data-ex-use-key"))useExKey();else if(b.hasAttribute("data-ex-generate"))generateExKey();else if(b.hasAttribute("data-ex-sync")){
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-toggle-key"))toggleKey();
+ else if(b.hasAttribute("data-copy-key"))copyKey();
+ else if(b.hasAttribute("data-reset-search")){exchangeQuery="";exchangeStage=exchangeType=exchangeMethod="all";render()}else if(b.hasAttribute("data-import-local"))importLocalRows();else if(b.hasAttribute("data-ex-key"))openExKey();else if(b.hasAttribute("data-ex-close")){if(discardDraft()){exD().close();exDraft=null}}else if(b.hasAttribute("data-ex-use-key"))useExKey();else if(b.hasAttribute("data-ex-generate"))generateExKey();else if(b.hasAttribute("data-ex-sync")){
  if(document.querySelector("#ex-key-value").value!==keyRead())alert("入力したKEYで同期するには「このKEYで同期」を押してください。");
  else if(!keyRead())alert("以前のKEYを入力するか、新しいKEYを発行してください。");
  else{exD().close();syncExchange()}
  }else if(b.hasAttribute("data-ex-full-edit"))paintExEditor();else if(b.hasAttribute("data-ex-complete-id"))openExchangeRecord(b.dataset.exCompleteId,"complete");else if(b.hasAttribute("data-ex-save-complete")){if(confirm("変更を保存し、完了タブに移しますか？")){saveExDraft(null,false,true)}}else if(b.hasAttribute("data-ex-save"))saveExDraft();else if(b.hasAttribute("data-ex-delete")){if(confirm("この取引記録を削除しますか？"))saveExDraft(null,true)}else if(b.hasAttribute("data-ex-status"))saveExDraft(b.dataset.exStatus);else if(b.dataset.exAddItem){const items=exDraft[b.dataset.exAddItem+"Items"],last=items.at(-1);items.push({type:last?.type||exTypes[0],series:last?.series||exSeries[0]});paintExEditor();exD().querySelector('[data-ex-side="'+b.dataset.exAddItem+'"][data-ex-index="'+(items.length-1)+'"]')?.scrollIntoView({block:"center"})}else if(b.dataset.exRemove){exDraft[b.dataset.exRemove+"Items"].splice(Number(b.dataset.exIndex),1);paintExEditor()}else if(b.hasAttribute("data-ex-new"))openExchangeRecord("","new");else if(b.hasAttribute("data-ex-edit"))openExchangeRecord(b.dataset.exEdit,b.dataset.exMode);else if(b.hasAttribute("data-dl-undo"))undoDeadline();else if(b.dataset.dlId)openDeadlineAction(b.dataset.dlId);else if(b.hasAttribute("data-dl-choice"))saveDeadlineChoice(Number(b.dataset.dlChoice));else if(b.hasAttribute("data-dl-close"))closeDeadline();else if(b.hasAttribute("data-setup-start"))startSetup(false);else if(b.hasAttribute("data-setup-reset"))startSetup(true);else if(b.dataset.townPick)document.getElementById(b.dataset.townPick)?.click();else if(b.hasAttribute("data-town-export"))exportTown();else if(b.hasAttribute("data-town-refresh")){render();if(setupDialog.open&&!setupFrame)paintSetup();}else if(b.dataset.go)go(b.dataset.go);else if(b.hasAttribute("data-custom"))editDeadline(b.dataset.custom);
+ else if(b.dataset.date||b.dataset.month)selectCalendar(b);
+ else if(b.dataset.air)airDetail(b.dataset.air);
  else if(b.dataset.open)openExisting(b.dataset.open,b.dataset);
  else if(b.hasAttribute("data-close"))closeFrame();
 
  else if(b.dataset.filter){filter=b.dataset.filter;render();history.replaceState(viewState(),"")}else if(b.hasAttribute("data-retry"))refresh();else if(b.hasAttribute("data-export"))exportDeadline();else if(b.hasAttribute("data-import"))document.querySelector("#deadline-import")?.click()});
-document.addEventListener("input",e=>{if(e.target.id==="ex-search"){exchangeQuery=e.target.value;repaintExchangeList()}else if(e.target.dataset.exValue&&e.target.tagName!=="SELECT")exFormInput(e.target)});
+document.addEventListener("input",e=>{if(e.target.id==="ex-key-value")document.querySelector("#key-feedback").textContent="";else if(e.target.id==="ex-search"){exchangeQuery=e.target.value;repaintExchangeList()}else if(e.target.dataset.exValue&&e.target.tagName!=="SELECT")exFormInput(e.target)});
 document.addEventListener("change",e=>{if(e.target.hasAttribute("data-event-preset")&&e.target.value){
  exDraft.event=e.target.value;exD().querySelector('[data-ex-value="event"]').value=exDraft.event;
- }else if(e.target.dataset.exValue)exFormInput(e.target,true);else if(e.target.id==="ex-type"){exchangeType=e.target.value;repaintExchangeList()}else if(e.target.id==="ex-method"){exchangeMethod=e.target.value;repaintExchangeList()}else if(e.target.id==="ex-sort"){exchangeSort=e.target.value;repaintExchangeList()}else if(e.target.hasAttribute("data-town-import")){const f=e.target.files?.[0];e.target.value="";importTown(f)}else if(e.target.id==="deadline-import"){const f=e.target.files?.[0];e.target.value="";importDeadline(f)}});
+ }else if(e.target.dataset.exValue)exFormInput(e.target,true);else if(e.target.id==="ex-stage"){exchangeStage=e.target.value;repaintExchangeList();document.querySelector("#ex-stage")?.focus({preventScroll:true})}else if(e.target.id==="ex-type"){exchangeType=e.target.value;repaintExchangeList()}else if(e.target.id==="ex-method"){exchangeMethod=e.target.value;repaintExchangeList()}else if(e.target.id==="ex-sort"){exchangeSort=e.target.value;repaintExchangeList()}else if(e.target.hasAttribute("data-town-import")){const f=e.target.files?.[0];e.target.value="";importTown(f)}else if(e.target.id==="deadline-import"){const f=e.target.files?.[0];e.target.value="";importDeadline(f)}});
 window.addEventListener("storage",e=>{
  if(e.key&&!["muze_tool_box_key_v1",DEADLINE_KEY,TOWN_KEY,SETUP_KEY,"muze_day_v2","muze_day_link_v1","muze_exchange_log_v1","muze_exchange_log_v1:"+keyRead()].includes(e.key))return;
  if(!frame)render();
@@ -755,7 +935,7 @@ window.addEventListener("storage",e=>{
  if(!e.key||e.key==="muze_tool_box_key_v1")syncExchange();
 });
 window.addEventListener("pageshow",()=>{if(!frame)render();if(setupDialog.open&&!setupFrame)paintSetup()});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!frame){refresh();if(active==="exchange"||active==="home")syncExchange()}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!frame){if(["day","town"].includes(active))render();refresh();if(active==="exchange"||active==="home")syncExchange()}});
 // 自分で追加した締め切りは公開カタログと分離したまま編集する。
 function canDiscardDeadline(){
  return !document.querySelector('#deadline-action form[data-changed]')||confirm("保存していない締め切りの変更を破棄しますか？");
@@ -789,6 +969,7 @@ function editDeadline(id){
    const latest=read(DEADLINE_KEY);
    if(latest.error||latest.value!==null&&!validDeadline(latest.value))throw Error("既存の記録を確認できません。");
    const store=latest.value||{state:{},custom:[]},prior=JSON.stringify(store);
+   if(id&&store.custom.filter(r=>r.id===id).length>1)throw Error("同じIDの項目が複数あります。上書きしていません。");
    const i=store.custom.findIndex(r=>r.id===id);
    if(id&&JSON.stringify(original)!==JSON.stringify(store.custom[i]))throw Error("別の画面で項目が変わりました。開き直してください。");
    if(remove)store.custom.splice(i,1);
@@ -848,6 +1029,8 @@ function beginDraft(){
  initialDraft=JSON.stringify(exDraft);addedPhotos=new Set();
 }
 function discardDraft(){
+ if(exGeneratedKey&&document.querySelector("#ex-key-value")?.value===exGeneratedKey&&keyRead()!==exGeneratedKey)
+  return confirm("新しいKEYはまだ端末に設定されていません。設定せずに閉じますか？");
  if(photoBusy){alert("写真の処理が終わるまでお待ちください。");return false}
  return !exDraft||initialDraft===JSON.stringify(exDraft)||confirm("保存していない変更を破棄しますか？");
 }
@@ -858,7 +1041,7 @@ function finishPhotos(next){
 exD().addEventListener("cancel",e=>{if(!discardDraft())e.preventDefault()});
 exD().addEventListener("close",()=>{
  if(exD().open)return;
- finishPhotos(null);exDraft=null;
+ finishPhotos(null);exDraft=null;exOriginal=null;exGeneratedKey="";exD().replaceChildren();
 });
 const urls=new Map();
 function clearPhotos(){
@@ -912,8 +1095,10 @@ function paintPhotos(){
 initNavigation();refresh();
 let lastDay=localDay();
 setInterval(()=>{
+ if(document.hidden||frame||document.querySelector("dialog[open]"))return;
  const changed=lastDay!==localDay();lastDay=localDay();
- if(!document.hidden&&!frame&&!document.querySelector("dialog[open]")&&(["home","deadline"].includes(active)||changed))render()
+ if(changed)refresh();
+ if(changed||["home","deadline"].includes(active))render()
 },30000);
 const onboarding=setupState();if(!onboarding.done&&!onboarding.later)startSetup();if(keyRead())syncExchange();
 </script>
