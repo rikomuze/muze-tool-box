@@ -1008,9 +1008,9 @@
       "station": "radiko 耳の自習室",
       "start": "2026-12-16T17:50:00+09:00",
       "airEnd": "2026-12-16T18:00:00+09:00",
-      "url": "https://bangumi.org/radio_events/r_14304923",
+      "url": "https://radiko.jp/mobile/events/14304923?play=auto",
       "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
-      "source": "番組表.Gガイド（radiko）"
+      "source": "radiko"
     },
     {
       "id": "app-20261217-mimi-jisyushitsu-kairyu",
