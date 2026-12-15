@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1106,6 +1106,15 @@
       "note": "番組放送枠は19:00〜21:00。",
       "source": "MAZZEL公式・FM802「NEO(N)POP」",
       "xUrl": "https://x.com/mazzel_official/status/2132312126584930772"
+    },
+    {
+      "id": "app-20261216-muzeum-kannai",
+      "short": "MUZEUM館内放送（高知）",
+      "title": "MUZEUM館内放送（高知公演日・FC限定）",
+      "media": "stream",
+      "station": "MUZEUM（FC）",
+      "start": "2026-12-16T16:00:00+09:00",
+      "note": "MUZEUM会員限定のラジオ生放送。B with UのMUZEUM内で視聴。開始時刻は前後する場合があります。"
     }
   ]
 }
