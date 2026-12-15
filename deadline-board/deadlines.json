@@ -606,6 +606,62 @@
       "url": "https://eplus.jp/sf/detail/4265910005",
       "note": "MAZZEL出演：4/4(日)。横浜・みなとみらいの周遊型フェス。1日券は大人16,000円、U-25 12,000円、中高生8,000円、小学生3,000円。",
       "source": "CENTRAL27公式・イープラス"
+    },
+    {
+      "id": "uniharu2027-mazzel-pre-request-1",
+      "short": "ユニ春！ライブ プレリク1次（抽選）（MAZZEL）",
+      "title": "ユニ春！ライブ 2027 MAZZEL公演 プレリク1次（抽選）",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "ユニ春",
+      "start": "2027-01-13T18:00:00+09:00",
+      "end": "2027-01-19T23:59:00+09:00",
+      "resultAt": "2027-01-22T15:00:00+09:00",
+      "resultNote": "1/22(金)15:00頃",
+      "url": "https://l-tike.com/order/?gLcode=50965",
+      "note": "2/20(土) ユニバーサル・スタジオ・ジャパン。1デイ・スタジオ・パス付き、11,900円。",
+      "source": "USJ公式・ローチケ"
+    },
+    {
+      "id": "uniharu2027-mazzel-pre-request-2",
+      "short": "ユニ春！ライブ プレリク2次（抽選）（MAZZEL）",
+      "title": "ユニ春！ライブ 2027 MAZZEL公演 プレリク2次（抽選）",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "ユニ春",
+      "start": "2027-01-20T18:00:00+09:00",
+      "end": "2027-01-26T23:59:00+09:00",
+      "resultAt": "2027-01-29T15:00:00+09:00",
+      "resultNote": "1/29(金)15:00頃",
+      "url": "https://cdn.l-tike.com/order/?gBaseVenueCd=50172&gCarrierCd=01&gEntryMthd=03&gLcode=50965&gPfKey=20261124000002346251&gPfName=%E3%83%A6%E3%83%8B%E6%98%A5%EF%BC%81%E3%83%A9%E3%82%A4%E3%83%96%E3%80%80%EF%BC%92%EF%BC%90%EF%BC%92%EF%BC%97%E3%80%80%EF%BC%AD%EF%BC%A1%EF%BC%BA%EF%BC%BA%EF%BC%A5%EF%BC%AC&gScheduleNo=3",
+      "note": "2/20(土) ユニバーサル・スタジオ・ジャパン。1デイ・スタジオ・パス付き、11,900円。",
+      "source": "USJ公式・ローチケ"
+    },
+    {
+      "id": "uniharu2027-mazzel-general",
+      "short": "ユニ春！ライブ 一般発売（先着）（MAZZEL）",
+      "title": "ユニ春！ライブ 2027 MAZZEL公演 一般発売（先着）",
+      "category": "ticket",
+      "flow": "buy",
+      "tag": "ユニ春",
+      "start": "2027-01-30T12:00:00+09:00",
+      "end": "2027-02-09T23:59:00+09:00",
+      "url": "https://l-tike.com/order/?gLcode=50965",
+      "note": "2/20(土) ユニバーサル・スタジオ・ジャパン。1デイ・スタジオ・パス付き、11,900円。予定枚数に達し次第終了。",
+      "source": "USJ公式・ローチケ"
+    },
+    {
+      "id": "central27-nuro-sonet-member-lottery",
+      "short": "CENTRAL27 NURO・So-net会員先行（MAZZEL）",
+      "title": "CENTRAL27 オールアクセスチケット NURO・So-net会員限定先行（抽選）",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "CENTRAL27",
+      "start": "2026-12-15T10:00:00+09:00",
+      "end": "2027-01-11T23:59:00+09:00",
+      "url": "https://prtimes.jp/main/html/rd/p/000001569.000000196.html",
+      "note": "MAZZEL出演：4/4(日)。対象のNURO 光・So-net 光会員向け。回線ごとに専用の申込ページがあり、対象条件は各公式案内をご確認ください。対象チケットには限定ノベルティなどの特典付き。",
+      "source": "ソニーネットワークコミュニケーションズ公式発表"
     }
   ]
 }
