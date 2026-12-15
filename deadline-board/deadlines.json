@@ -606,6 +606,20 @@
       "url": "https://eplus.jp/sf/detail/4265910005",
       "note": "MAZZEL出演：4/4(日)。横浜・みなとみらいの周遊型フェス。1日券は大人16,000円、U-25 12,000円、中高生8,000円、小学生3,000円。\n\n【別の申込方法】NURO 光・So-net 光の対象会員向け特典付き先行（抽選）も同じ受付期間です。オフィシャル先行とは申込先が異なります。対象条件・申込先：https://prtimes.jp/main/html/rd/p/000001569.000000196.html",
       "source": "CENTRAL27公式・イープラス"
+    },
+    {
+      "id": "muzeum-fc-bangumi-kanran-20261220",
+      "short": "MUZEUM会員限定 番組観覧",
+      "title": "MUZEUM会員限定 番組観覧募集（抽選）",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "MUZEUM",
+      "end": "2026-12-20T23:59:00+09:00",
+      "resultAt": "2026-12-23T20:00:00+09:00",
+      "resultNote": "12/23(水)20:00頃、当選者にのみメールで通知。",
+      "url": "https://service.bwithu.app/",
+      "note": "応募はB with UのMUZEUM内の番組観覧告知から。観覧はスタンディング形式で、集合から解散まで約5時間。",
+      "source": "MUZEUM公式会員向け告知"
     }
   ]
 }
