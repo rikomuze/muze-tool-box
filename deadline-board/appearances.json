@@ -1039,12 +1039,12 @@
     {
       "id": "app-20261219-talkabout-kairyu",
       "short": "TALK ABOUT（KAIRYU）",
-      "title": "TBSラジオ「TALK ABOUT」KAIRYU生出演",
+      "title": "TBSラジオ「TALK ABOUT」KAIRYUがMCで生出演",
       "media": "radio",
       "station": "TBSラジオ",
       "start": "2026-12-19T22:00:00+09:00",
       "airEnd": "2026-12-19T23:30:00+09:00",
-      "url": "https://www.tbsradio.jp/talk/",
+      "url": "https://radiko.jp/mobile/events/14347229?play=auto",
       "source": "MAZZEL公式・TBSラジオ",
       "xUrl": "https://x.com/mazzel_official/status/2132312126584930772"
     },
