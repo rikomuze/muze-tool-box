@@ -99,6 +99,78 @@ body:has(.frame-wrap,dialog[open]){overflow:hidden}
 #ex-key-value{letter-spacing:.02em}
 #ex-stage{font:16px var(--sans);color:var(--green);background:transparent;border:none;max-width:66%;min-height:44px}
 .month-grid [aria-pressed=true][aria-current=date]{box-shadow:inset 0 0 0 1px var(--green),inset 0 0 0 3px var(--paper)}
+/* Daily page */
+.home-brand{display:none}
+.shell.is-home .home-brand{display:block;justify-self:center;letter-spacing:.08em;font:normal 19px/1.15 var(--display);color:var(--green);text-align:center}
+.is-home .header{border:0;padding-block:calc(6px + env(safe-area-inset-top)) 6px}
+.is-home .header .friend{display:none}
+.is-home .round{width:44px;height:44px;border:none}
+.is-home .main{padding-inline:clamp(14px,4vw,26px)}
+.daily{--edge:#4e6558;--soft:#faf8f1;--rule:#d6d7c8;--quiet:#5e655b;color:var(--ink);font-size:14px;line-height:1.55}
+.daily button{min-width:0;min-height:44px;user-select:none;-webkit-user-select:none;transition:transform 150ms cubic-bezier(.23,1,.32,1),background-color 140ms ease}
+.daily button:active{transform:scale(.98);opacity:1}
+.daily button:focus-visible{outline-offset:-3px}
+.daily .postcard,.daily .agenda,.daily .tools{background:var(--soft);border:1px solid var(--edge);box-shadow:2px 3px 0 #36594333}
+.postcard{--sky:#dce8df;--far:#b5cec1;--hill:#7ea18f;--field:#d3e0d5;--snow:#fbf9ed;--shade:#bdcfc5;--cloud:#fffdf1;--light:#e4ab4e}
+.postcard.dusk{--sky:#f3dac1;--far:#d5b4a4;--hill:#989381;--field:#dcd8c9;--cloud:#fff2dc;--light:#dd8151}
+.postcard.night{--sky:#263f4b;--far:#48606c;--hill:#597675;--field:#a0b6af;--snow:#dbe6df;--shade:#98ada8;--light:#ffe3a3;--cloud:#47606b}
+.postcard:not(.night) .moon{display:none}
+.sky{position:relative;isolation:isolate;background:var(--sky);color:#23483c;min-height:clamp(104px,30vw,213px);border-bottom:1px solid var(--edge)}
+.night .sky{color:#fff6df}
+.sky .landscape{position:absolute;inset:0;width:100%;height:100%;stroke:none;z-index:-1}
+.sky h1{font:normal clamp(34px,10vw,48px)/1.05 var(--display);letter-spacing:-.025em;margin:0;padding:12px 0 45px 5%;font-variant-numeric:tabular-nums}
+.sky h1 small{font:600 12px var(--sans);letter-spacing:.08em;margin-left:7px}
+.sky .buddy{position:absolute;bottom:2%;right:10%;width:24%;height:76%;padding:0;display:grid;place-items:end center}
+.sky .buddy img{width:100%;height:100%;object-fit:contain;object-position:bottom;min-height:0;max-height:clamp(76px,22vw,151px);filter:drop-shadow(0 2px 0 #19382c21)}
+.buddy:active img{transform:translateY(-3px)}
+.message{padding:12px 5% 15px}
+.message b{display:flex;align-items:center;gap:7px;color:var(--green);font-size:12px;letter-spacing:.05em}
+.message b:before{content:"";width:12px;height:8px;background:var(--green);clip-path:polygon(0 0,100% 0,100% 76%,46% 76%,23% 100%,23% 76%,0 76%)}
+.message p{margin:4px 0 0;font:500 15px/1.75 var(--serif);line-break:strict;overflow-wrap:anywhere}
+.agenda{margin-top:17px}
+.agenda-head,.tools-head,.coming summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.agenda-head{background:var(--green);color:var(--paper);padding:0 14px}
+.daily h2{margin:0;font:500 17px/1.4 var(--serif);letter-spacing:.04em}
+.agenda-head button,.tools-head button{padding:0;font-size:12px;display:flex;align-items:center;gap:6px}
+.agenda-head svg{width:16px;height:16px}
+.agenda-item{display:grid;grid-template-columns:54px minmax(0,1fr) 12px;align-items:center;padding:10px 13px;gap:10px;width:100%;text-align:left;border-top:1px solid var(--rule)}
+.agenda-head+.agenda-item{border-top:0}
+.agenda-item:after,.tools button:after{content:"›";font:20px/1 var(--serif);color:#697869;justify-self:end}
+.agenda-item .clock{font:500 15px/1.4 var(--sans);font-variant-numeric:tabular-nums;color:var(--green);letter-spacing:.015em}
+.agenda-item .clock.word{font-size:12px}
+.agenda-item strong{display:block;font-weight:500;font-size:14px;line-height:1.48;overflow-wrap:anywhere}
+.agenda-item small{display:block;color:var(--quiet);font-size:11.5px;line-height:1.55;margin-top:3px}
+.agenda-item.urgent .clock,.agenda-item.urgent small{color:var(--rust);font-weight:600}
+.agenda-item .clock em{display:block;font:500 11px var(--sans)}
+.coming{border-top:1px solid var(--edge)}
+.coming summary{cursor:pointer;font-size:13px;color:var(--green);min-height:46px;padding:6px 14px;background:#eeefe5}
+.coming summary::-webkit-details-marker{display:none}
+.coming summary span{margin-left:auto;text-align:right;color:var(--quiet);font-size:12px}
+.coming summary:after{content:"";width:7px;height:7px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg) translateY(-2px);margin-right:3px;flex:none}
+.coming[open] summary:after{transform:rotate(225deg)}
+.daily .blank{margin:0;padding:14px;color:var(--quiet);font-size:13px}
+.tools-head{margin-top:16px;color:var(--green)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools button{padding:13px 10px;display:grid;text-align:left;align-items:center;grid-template-columns:26px minmax(0,1fr) 8px;gap:8px}
+.tools button:nth-child(odd){border-right:1px solid var(--rule)}
+.tools button:nth-child(n+3){border-top:1px solid var(--rule)}
+.tools svg{width:24px;height:24px;color:var(--green)}
+.tools button b{font-size:13px;font-weight:600}
+.tools button small{display:block;font-size:11.5px;color:var(--quiet);margin-top:3px}
+.daily .feature{padding:0 12px;gap:8px;margin-top:16px;display:flex}
+.daily .feature button{padding-block:13px}
+.daily .feature button:first-child{flex:1}
+.daily .feature h3{margin:3px 0;font:500 15px/1.55 var(--serif)}
+.daily .feature .big{font-size:29px}
+.daily .feature .meta{font-size:12px}
+.daily .status{padding:0;margin:10px 0 0;text-align:center}
+.daily .footer{padding:10px 0;line-height:1.7;color:var(--quiet)}
+@media(min-width:500px){.sky .landscape{width:100%;height:100%}.sky h1{padding-top:18px}.daily .tools button{padding:16px}.message p{font-size:16px}}
+@media(max-width:365px){.tools button{grid-template-columns:22px minmax(0,1fr);gap:6px;padding:12px 8px}.tools button:after{display:none}.tools svg{width:20px}.agenda-item{padding-inline:10px;gap:6px}.message p{font-size:14px}}
+@media(hover:hover) and (pointer:fine){.agenda-item:hover,.tools button:hover{background:#e9eee5}}
+@media(prefers-reduced-motion:reduce){.daily button{transition:none}.daily button:active,.buddy:active img{transform:none}}
+
+.daily .message p{text-wrap:pretty}.daily .feature h3,.daily .agenda-item small,.daily .message b{overflow-wrap:anywhere}
 </style>
 
 <style id="muze-touch-default">/* Disable accidental double-tap zoom while preserving scrolling and pinch zoom. Explicit gesture rules take precedence. */
@@ -106,7 +178,7 @@ body:has(.frame-wrap,dialog[open]){overflow:hidden}
 </style>
 </head>
 <body><div class="shell">
-<header class="header"><button id="home-button" class="round" aria-label="ホーム"></button><button id="friend" class="friend" data-go="town" aria-label="LITTLE TOWNを開く"></button><button id="settings" class="round" aria-label="設定"></button></header>
+<header class="header"><button id="home-button" class="round" aria-label="ホーム"></button><span class="home-brand">MUZE TOOL BOX</span><button id="friend" class="friend" data-go="town" aria-label="LITTLE TOWNを開く"></button><button id="settings" class="round" aria-label="設定"></button></header>
 <main id="main" class="main"></main>
 <nav id="nav" class="nav" aria-label="メインメニュー"></nav>
 </div>
@@ -272,16 +344,148 @@ function dRec(r){const p=r.phase||deadlinePhase(r),attention=deadlineAttention(r
 
 function loadNote(){return fetchError?'<div class="notice error">一部または全部の共通情報を取得できませんでした。取得済みの情報と端末内の追加項目を表示しています。<button class="linkbtn" data-retry>再取得</button></div>':loading?empty("共通情報を読み込み中…"):""}
 function upcomingAir(){return arr(appearances).filter(a=>Number.isFinite(stamp(a.start))&&((Number.isFinite(stamp(a.airEnd))?stamp(a.airEnd):stamp(a.start))>Date.now())).sort((a,b)=>stamp(a.start)-stamp(b.start))}
-function home(s){
- const d=deadlineRows(s),my=d.filter(r=>r.waiting&&(deadlineAttention(r)||!r.at||(jstDate(stamp(r.at,true))&&jstDate(stamp(r.at,true))<=today()))).sort((a,b)=>Number(!!deadlineAttention(b))-Number(!!deadlineAttention(a))),a=upcomingAir(),next=dayRows(s).find(x=>x.date>=localDay()),trade=arr(s.exchange.value),tasks=townTasks(s);
- const dayDate=new Date(stamp(today())+32400000);const dayName=["SUN","MON","TUE","WED","THU","FRI","SAT"][dayDate.getUTCDay()];
- let h='<div class="hero"><div class="date">'+today().replace(/-/g,".")+' <span class="eyebrow">'+dayName+'</span></div></div>';
- h+=setupHomeLink()+section("01 / DEADLINE","今日の締め切り","deadline",loadNote()+(d.filter(r=>r.phase==="unset"&&r.at&&jstDate(stamp(r.at,true))===today()).map(dRec).join("")||empty(catalog===null?"共通情報の取得後に表示します。":"今日の未定の締め切りはありません。"))+(my.length?'<div class="eyebrow" style="margin-top:14px">確認すること</div>'+my.map(dRec).join(""):""));
- h+=section("02 / ON AIR",a.some(x=>stamp(x.start)<=Date.now())?"放送中・次の出演":"次の出演","air",a.length?a.slice(0,2).map(aRec).join(""):empty("表示できる出演情報はありません。"));
- h+='<div class="feature"><button data-open="day" '+(next?'data-book="'+esc(next.id)+'"':'data-create')+'><div class="eyebrow">03 / NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?[md(next.date),next.venue,"しおりを見る ›"].filter(Boolean).join(" ・ "):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
- h+='<div class="pair"><button data-go="exchange"><div class="eyebrow">04 / EXCHANGE</div><span class="number">'+(s.exchange.value===null?"—":trade.filter(r=>!exchangeDone(r)).length)+'</span><h3>交換対応中</h3></button><button data-go="town"><div class="eyebrow">05 / LITTLE TOWN</div><span class="number">'+(s.town.value===null?"—":tasks.filter(t=>townDone(s,t)).length+" / "+tasks.length)+'</span><h3>今日のタスク</h3></button></div>';
- return h+'<div class="footer">交換と予定は、KEYの設定に応じて暗号化して同期します。<br>非公式ファンメイドツール ・ 開発プレビュー v0.13</div>';
+function townSky(){
+ return `<svg class="landscape" viewBox="0 0 360 116" preserveAspectRatio="xMidYMax slice" aria-hidden="true" shape-rendering="crispEdges">
+ <defs>
+ <g id="fir"><path fill="#664f3e" d="M-2 -11h4V0h-4z"/><path fill="#244c43" d="M-2 -40h4v6h3v6h3v5H6v3h4v5h3v6H7v2H-8v-2h-5v-6h3v-5h4v-3h-2v-5h3v-6h3z"/>
+ <path fill="#54836d" d="M-2 -38h3v12h-5v3h3v5h-4v4h-7v-2h3v-5h4v-5h-2v-2h3v-6h2z"/>
+ <path fill="#faf3dc" d="M-2 -42h4v7h3v4H1v-2h-3v3h-4v-5h4zM-9 -24h4v-3h4v3h-3v3h-6zM4 -18h5v3H4z"/></g>
+ <g id="cottage">
+ <path fill="#534638" d="M0 0v-23h-3v-4h4v-5h5v-5h5v-4h24v4h5v5h4v5h4v4h-3V0z"/>
+ <path fill="#e7c593" d="M2 -23h41v22H2z"/>
+ <path fill="#fff2ce" d="M2 -23h20v21H2zM5 -29h14v7H5zM8 -33h8v6H8zM11 -37h3v5h-3z"/>
+ <path fill="#a6533d" d="M14 -39h20v4h4v5h4v4h3v2H25v-3h-4v-4h-3v-4h-4z"/>
+ <path fill="#d97c59" d="M19 -36h14v2H19zM25 -30h12v2H25z"/>
+ <path fill="#714c3b" d="M29 -46h6v11h-6zM8 -14h8V0H8zM9 -28h6v6H9zM26 -18h13v11H26z"/>
+ <path fill="#ffdb77" d="M10 -27h4v4h-4zM28 -16h3v7h-3zM33 -16h4v7h-4zM10 -12h4v4h-4z"/>
+ <path fill="#fffbeb" d="M-2 -28h4v-5h4v-5h4v-4h19v3H13v3H9v5H5v5h-7zM28 -48h8v3h-8zM23 -26h24v3H23z"/>
+ </g>
+ <path id="star" d="M-1 -5h2v4h3v2H1v4h-2V1h-3v-2h3z"/>
+ <path id="cloud" d="M0 0v-3h5v-3h8v-4h5v-3h10v4h5v4h7v2h6v3z"/>
+ </defs>
+ <g fill="var(--light)"><circle cx="243" cy="31" r="14" shape-rendering="geometricPrecision"/><circle class="moon" cx="249" cy="26" r="13" fill="var(--sky)" shape-rendering="geometricPrecision"/>
+ <use href="#star" x="182" y="33"/><use href="#star" x="322" y="17"/><use href="#star" x="215" y="13"/><use href="#star" x="264" y="54"/></g>
+ <g fill="var(--cloud)"><use href="#cloud" x="141" y="58"/><use href="#cloud" x="202" y="46"/><use href="#cloud" x="273" y="25"/></g>
+ <path fill="var(--far)" d="M0 76h22v-5h24v4h25v5h23v-4h31v-5h30v-5h22v-5h16v5h24v5h19v-6h22v-6h17v-6h11v-5h12v6h24v5h25v-8h13v65H0z"/>
+ <path fill="var(--hill)" d="M0 83h17v-5h20v4h18v4h32v4h22v-4h26v-5h22v-4h25v4h42v-5h28v-4h21v6h30v-4h23v-6h34v48H0z"/>
+ <g transform="translate(130 96) scale(.54)"><use href="#cottage"/></g>
+ <g transform="translate(169 92) scale(.44)"><use href="#cottage"/></g>
+ <path fill="var(--field)" d="M0 91h52v-4h23v4h33v3h61v-4h25v-4h23v4h40v2h26v-3h28v-4h49v31H0z"/>
+ <path fill="var(--snow)" d="M0 99h29v-2h55v4h25v-2h70v2h36v-4h47v-3h56v-4h42v26H0z"/>
+ <path fill="var(--shade)" d="M0 109h99v2H0zM105 102h32v2h-32zM148 107h19v2h-19zM230 106h93v3h-93zM190 95h32v2h-32z"/>
+ <use href="#fir" x="10" y="107"/><use href="#fir" transform="translate(31 106) scale(.7)"/>
+ <use href="#cottage" transform="translate(42 108) scale(1.05)"/>
+ <use href="#fir" transform="translate(99 109) scale(.84)"/><use href="#fir" transform="translate(114 111) scale(.55)"/>
+ <use href="#fir" transform="translate(332 104) scale(.82)"/><use href="#fir" transform="translate(354 108) scale(1.38)"/>
+ <g fill="#987253"><path d="M138 111h98v2h-98zM138 105h98v2h-98zM321 106h39v2h-39z"/>
+ ${[140,155,170,185,200,215,230,324,339,354].map(x=>'<path d="M'+x+' 102h4v14h-4z"/>').join("")}</g>
+ </svg>`;
 }
+let comingOpen=false;
+function dailyData(s){
+ const date=today(),local=localDay(),now=Date.now(),todayItems=[],soon=[];
+ const activeTrades=arr(s.exchange.value).filter(r=>!exchangeDone(r));
+ const days=dayRows(s).filter(d=>d.date>=local);
+ const tasks=townTasks(s),pending=tasks.filter(t=>!townDone(s,t));
+ const add=(item,future=false)=>(future?soon:todayItems).push(item);
+ const dayLabel=dt=>dt===jstDate(stamp(date)+86400000)?"明日":md(dt);
+ const linked=new Set();
+ for(const d of days){
+  const future=d.date>local;
+  const checks=arr(d.checklist),trades=arr(d.trades).filter(t=>!t.done);
+  const remain=checks.filter(c=>!c.done).length+trades.filter(t=>t.give&&!t.packed).length;
+  const times=[...arr(d.official).map(x=>[x.time,x.label]),...arr(d.myplans).map(x=>[x.time,x.kind==="その他"?x.name:x.kind]),...arr(d.meets).filter(m=>!m.done).map(m=>[m.time,"待ち合わせ"]),...trades.map(t=>[t.time,"手渡し"])]
+   .filter(([t,l])=>/^([01]?\d|2[0-3]):[0-5]\d$/.test(t)&&l).map(([t,l])=>[String(t).padStart(5,"0"),l]).sort();
+  const next=times.find(([t])=>stamp(d.date+"T"+t+":00+09:00")>=now);
+  const when=next?next[0]+" "+next[1]:"";
+  const detail=[d.venue,when,remain?"持ち物 あと"+remain+"点":""].filter(Boolean).join(" ・ ");
+  add({kind:"day",at:stamp(d.date),clock:future?dayLabel(d.date):"現場",name:d.title||"MUZE DAY",meta:detail||"しおりを見る",remain,action:d.id?'data-open="day" data-book="'+esc(d.id)+'"':'data-go="day"'},future);
+  if(!future){
+   for(const t of trades)if(t.logId&&t.time&&stamp(d.date+"T"+String(t.time).padStart(5,"0")+":00+09:00")>=now)linked.add(t.logId);
+   for(const [t,l] of times)if(stamp(d.date+"T"+t+":00+09:00")>=now)
+    add({kind:"plan",at:stamp(d.date+"T"+t+":00+09:00"),clock:t,name:l,meta:"MUZE DAY ・ "+(d.title||"予定"),action:'data-open="day" data-plan="'+esc(d.id)+'"'});
+  }
+ }
+ for(const r of deadlineRows(s)){
+  if(!r.waiting&&r.phase!=="unset")continue;
+  const at=stamp(r.at,true),day=jstDate(at),attention=deadlineAttention(r,now);
+  if(!day&&!r.waiting)continue;
+  const future=day>date&&!attention;
+  const when=day&&day!==date?dayLabel(day):"";
+  const tag=r.phase==="waiting"?"当落":r.phase==="won"?"当選":r.phase==="unset"?"未定":"締切";
+  add({kind:"due",at:at||Infinity,urgent:!!attention,clock:when||time(r.at)||"未定",sub:when?time(r.at):"",name:r.short||r.title||"締め切り",meta:attention||tag+" ・ "+(tag==="未定"?"参加を決める":deadlineLabel(r)),action:'data-dl-id="'+esc(r.id)+'"',tag,attention},future);
+ }
+ for(const r of activeTrades){
+  if(exchangeStatus(r)==="発送済"||!r.dueDate||!Number.isFinite(stamp(r.dueDate))||linked.has(r.id))continue;
+  const future=r.dueDate>date,late=r.dueDate<date;
+  const type=r.method==="手渡し"?"手渡し":exchangeKind(r)==="買取"?"到着予定":"発送予定";
+  const label=late?"予定日経過 ・ ":"";
+  add({kind:"trade",at:stamp(r.dueDate),clock:future||late?dayLabel(r.dueDate):"今日",urgent:late,name:(r.name||"相手未設定")+" ・ "+type,meta:label+exchangeStatus(r),action:r.id?'data-ex-edit="'+esc(r.id)+'" data-ex-mode="status"':'data-go="exchange"',type},future);
+ }
+ const air=upcomingAir();
+ for(const a of air){
+  const at=stamp(a.start),live=at<=now,day=jstDate(at),future=day>date;
+  add({kind:"air",at,urgent:live,clock:live?"放送中":future?dayLabel(day):time(a.start),sub:future?time(a.start):"",name:a.short||a.title,meta:[live?"放送中":"出演",a.station].filter(Boolean).join(" ・ "),action:'data-air="'+esc(a.id)+'"',live},future);
+ }
+ for(const t of pending)add({kind:"task",at:Infinity,clock:"日課",name:t.name||"タスク",meta:"LITTLE TOWN",action:'data-go="town"'});
+ todayItems.sort((a,b)=>Number(!!b.urgent)-Number(!!a.urgent)||a.at-b.at);
+ soon.sort((a,b)=>a.at-b.at);
+ return {todayItems,soon,days,activeTrades,tasks,pending,air};
+}
+function dailyNote(s,data){
+ const {todayItems:items,tasks,pending}=data;
+ const short=name=>Array.from(String(name||"")).length<=20?"「"+name+"」":"";
+ const day=items.find(x=>x.kind==="day"),due=items.filter(x=>x.kind==="due"),air=items.filter(x=>x.kind==="air"),trade=items.filter(x=>x.kind==="trade");
+ const notes=[];
+ if(due.length){
+  const first=due[0],name=short(first.name);
+  if(first.clock==="未定"&&!first.attention)notes.push(first.tag==="当落"?"当落待ちの申し込みがあるよ。":"締め切りが未定の予定があるよ。");
+  else if(first.attention==="当落を確認")notes.push((name||"申し込み")+"の当落を確認してね。");
+  else if(first.tag==="当選")notes.push((name||"当選したチケット")+"の手続きを確認してね。");
+  else if(first.attention)notes.push((name||"締め切りを過ぎた予定")+"の記録を確認してね。");
+  else if(first.tag==="当落")notes.push("今日は"+(name?name+"の":"")+"当落発表だよ。");
+  else if(due.length===1&&name)notes.push(name+"は"+(first.clock==="終日"?"今日":first.clock)+"までだよ。");
+  else notes.push("締め切りや当落の確認が"+due.length+"件あるよ。");
+ }
+ if(day)notes.push("今日は"+(short(day.name)||"現場の日")+"！"+(day.remain?" 持ち物はあと"+day.remain+"点だよ。":"楽しんできてね。"));
+ if(trade.length)notes.push(trade[0].urgent?"予定日を過ぎた取引を確認してね。":trade.length===1?"今日は"+trade[0].type+"があるよ。":"今日の取引は"+trade.length+"件だよ。");
+ if(air.length){
+  const first=air[0],name=short(first.name);
+  if(first.live)notes.push((name||"出演番組")+"が放送中だよ。");
+  else if(name&&air.length>1&&!notes.length&&!pending.length)notes.push("今日の出演はあと"+air.length+"件。"+first.clock+"からは"+name+"だよ。");
+  else if(name)notes.push(first.clock+"から"+name+"があるよ。");
+  else notes.push("次の出演は"+first.clock+"からだよ。");
+ }
+ if(pending.length)notes.push(pending.length===1&&short(pending[0].name)?short(pending[0].name)+(notes.length?"も":"を")+"忘れずにね。":"街のタスクはあと"+pending.length+"つだよ。");
+ if(!notes.length&&tasks.length)notes.push("今日の街のタスクは全部できたね。おつかれさま！");
+ if(!notes.length&&data.soon.length){
+  const next=data.soon[0];
+  notes.push("今日は少しのんびりできそう。"+next.clock+"は"+(short(next.name)||"次の予定")+"があるよ。");
+ }
+ if(fetchError||Object.values(s).some(v=>v?.error))return "読み込めなかった情報があるよ。確認できた予定をまとめたよ。";
+ if(catalog===null||appearances===null)return "今日の予定を確認しているよ。";
+ return notes.slice(0,2).join(" ")||"今日は予定が入っていないよ。好きな曲を聴いて、ゆっくり過ごそう。";
+}
+function agendaRow(item){
+ return '<button class="agenda-item'+(item.urgent?' urgent':'')+'" '+item.action+'><span class="clock'+(/[^0-9:/]/.test(item.clock)?' word':'')+'">'+esc(item.clock)+(item.sub?'<em>'+esc(item.sub)+'</em>':"")+'</span><span><strong>'+esc(item.name)+'</strong><small>'+esc(item.meta)+'</small></span></button>';
+}
+function home(s){
+ const data=dailyData(s),info=avatarInfo(s),next=data.days[0],hour=new Date(Date.now()+32400000).getUTCHours();
+ const tone=hour<6||hour>=18?"night":hour>=16?"dusk":"day";
+ const weekday=["SUN","MON","TUE","WED","THU","FRI","SAT"][new Date(today()).getUTCDay()];
+ const list=data.todayItems.map(agendaRow).join("");
+ const soon=data.soon.slice(0,5);
+ const intro='<div class="postcard '+tone+'"><div class="sky">'+townSky()+'<h1>'+md(today()).replace("/",".")+'<small>'+weekday+'</small></h1><button class="buddy" data-go="town" aria-label="'+esc(info.name)+'の街へ"><img alt="" src="'+esc(info.src)+'"></button></div><div class="message"><b>'+esc(info.name)+' より</b><p>'+esc(dailyNote(s,data))+'</p></div></div>';
+ const later=soon.length?'<details class="coming" '+(comingOpen?'open':'')+'><summary>近日の予定<span>'+esc(soon[0].clock)+'から '+soon.length+'件</span></summary>'+soon.map(agendaRow).join("")+'</details>':"";
+ const agenda='<section class="agenda"><div class="agenda-head"><h2>今日の予定</h2><button data-calendar>'+icon("deadline")+'カレンダー</button></div>'+(fetchError?loadNote():"")+(list||'<p class="blank">'+(loading?"予定を確認中…":fetchError?"共通情報を再取得してください。":"今日の予定はここまでです。")+'</p>')+later+'</section>';
+ const total=data.tasks.length,left=data.pending.length;
+ const tools=[["deadline","締め切り","要確認 "+data.todayItems.filter(x=>x.kind==="due").length+"件"],["air","出演情報",data.air.length?stamp(data.air[0].start)<=Date.now()?"放送中":"次は "+md(data.air[0].start)+" "+time(data.air[0].start):"出演一覧"],["exchange","交換ログ","対応中 "+data.activeTrades.length+"件"],["town","LITTLE TOWN",total?(total-left)+" / "+total+" 完了":"街を開く"]];
+ const grid='<div class="tools-head"><h2>ツール</h2><button data-custom>＋ 締め切りを追加</button></div><div class="tools">'+tools.map(([k,name,label])=>'<button data-go="'+k+'">'+(k==="air"?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 7a7 7 0 0 0 0 10M16 7a7 7 0 0 1 0 10M5 4a11 11 0 0 0 0 16M19 4a11 11 0 0 1 0 16"/></svg>':icon(k))+'<span><b>'+name+'</b><small>'+esc(label)+'</small></span></button>').join("")+'</div>';
+ let h='<div class="daily">'+intro+agenda+grid;
+ h+='<div class="feature"><button data-open="day" '+(next?'data-book="'+esc(next.id)+'"':'data-create')+'><div class="eyebrow">NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?[md(next.date),next.venue,"しおりを見る ›"].filter(Boolean).join(" ・ "):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
+ return h+setupHomeLink()+'<div class="footer">交換と予定は、KEYの設定に応じて暗号化して同期します。<br>非公式ファンメイドツール ・ 開発プレビュー v0.14</div></div>';
+}
+main.addEventListener("toggle",e=>{if(e.target.matches(".coming")&&e.target.isConnected)comingOpen=e.target.open},true);
 // 月の一覧は公開情報と端末の記録から組み立てる。日付の境界はボードと同じ日本時間。
 let calendarDate=today();
 function calendarView(rows){
@@ -601,6 +805,7 @@ function paintFriend(s){
  f.setAttribute("aria-label",info.name+"のLITTLE TOWNを開く");
 }
 function render(){
+ document.querySelector(".shell").classList.toggle("is-home",active==="home");
  document.querySelector("#nav").innerHTML=Object.keys(LABELS).map(k=>'<button data-go="'+k+'" '+(active===k?'aria-current="page"':'')+'>'+icon(k)+'<span>'+LABELS[k]+'</span></button>').join("");
  const s=snapshot();paintFriend(s);
  if(frame)return;
@@ -918,6 +1123,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(!keyRead())alert("以前のKEYを入力するか、新しいKEYを発行してください。");
  else{exD().close();syncExchange()}
  }else if(b.hasAttribute("data-ex-full-edit"))paintExEditor();else if(b.hasAttribute("data-ex-complete-id"))openExchangeRecord(b.dataset.exCompleteId,"complete");else if(b.hasAttribute("data-ex-save-complete")){if(confirm("変更を保存し、完了タブに移しますか？")){saveExDraft(null,false,true)}}else if(b.hasAttribute("data-ex-save"))saveExDraft();else if(b.hasAttribute("data-ex-delete")){if(confirm("この取引記録を削除しますか？"))saveExDraft(null,true)}else if(b.hasAttribute("data-ex-status"))saveExDraft(b.dataset.exStatus);else if(b.dataset.exAddItem){const items=exDraft[b.dataset.exAddItem+"Items"],last=items.at(-1);items.push({type:last?.type||exTypes[0],series:last?.series||exSeries[0]});paintExEditor();exD().querySelector('[data-ex-side="'+b.dataset.exAddItem+'"][data-ex-index="'+(items.length-1)+'"]')?.scrollIntoView({block:"center"})}else if(b.dataset.exRemove){exDraft[b.dataset.exRemove+"Items"].splice(Number(b.dataset.exIndex),1);paintExEditor()}else if(b.hasAttribute("data-ex-new"))openExchangeRecord("","new");else if(b.hasAttribute("data-ex-edit"))openExchangeRecord(b.dataset.exEdit,b.dataset.exMode);else if(b.hasAttribute("data-dl-undo"))undoDeadline();else if(b.dataset.dlId)openDeadlineAction(b.dataset.dlId);else if(b.hasAttribute("data-dl-choice"))saveDeadlineChoice(Number(b.dataset.dlChoice));else if(b.hasAttribute("data-dl-close"))closeDeadline();else if(b.hasAttribute("data-setup-start"))startSetup(false);else if(b.hasAttribute("data-setup-reset"))startSetup(true);else if(b.dataset.townPick)document.getElementById(b.dataset.townPick)?.click();else if(b.hasAttribute("data-town-export"))exportTown();else if(b.hasAttribute("data-town-refresh")){render();if(setupDialog.open&&!setupFrame)paintSetup();}else if(b.dataset.go)go(b.dataset.go);else if(b.hasAttribute("data-custom"))editDeadline(b.dataset.custom);
+ else if(b.hasAttribute("data-calendar")){go("deadline");calendarDate=today();filter="calendar";render();history.replaceState(viewState(),"")}
  else if(b.dataset.date||b.dataset.month)selectCalendar(b);
  else if(b.dataset.air)airDetail(b.dataset.air);
  else if(b.dataset.open)openExisting(b.dataset.open,b.dataset);
@@ -988,7 +1194,7 @@ function editDeadline(id){
    const raw=JSON.stringify(store);
    localStorage.setItem(DEADLINE_KEY,raw);
    if(localStorage.getItem(DEADLINE_KEY)!==raw)throw Error("保存を確認できませんでした。");
-   dialog.close();if(!id)filter=stamp(store.custom.at(-1).end,true)<Date.now()?"done":"all";
+   dialog.close();if(!id&&active==="deadline")filter=stamp(store.custom.at(-1).end,true)<Date.now()?"done":"all";
    render();deadlineUndoNotice(prior,raw);
   }catch(e){alert(e.message)}
  }
