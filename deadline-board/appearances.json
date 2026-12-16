@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T07:00:48Z",
+  "updatedAt": "2026-12-16T08:34:15Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1115,6 +1115,18 @@
       "station": "MUZEUM（FC）",
       "start": "2026-12-16T16:00:00+09:00",
       "note": "MUZEUM会員限定のラジオ生放送。B with UのMUZEUM内で視聴。開始時刻は前後する場合があります。"
+    },
+    {
+      "id": "app-20261217-zip-naoya",
+      "short": "ZIP! 買いドキッ!?（NAOYA）",
+      "title": "日本テレビ「ZIP!」買いドキッ!?（NAOYA）",
+      "media": "tv",
+      "station": "日本テレビ",
+      "start": "2026-12-17T05:50:00+09:00",
+      "airEnd": "2026-12-17T09:00:00+09:00",
+      "url": "https://www.ntv.co.jp/zip/",
+      "note": "NAOYAが「買いドキッ!?」にレギュラーリポーターとして出演。時刻は番組全体の放送枠。",
+      "source": "MAZZEL公式LINE・日本テレビ「ZIP!」"
     }
   ]
 }
