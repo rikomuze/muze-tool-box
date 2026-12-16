@@ -86,6 +86,12 @@ window.MUZE_DAY_EVENTS = (function () {
       note: "MAZZEL出演日。", source: "https://www.usj.co.jp/web/ja/jp/events/students/spring-2027/live"
     },
     {
+      id: "tgc2027ss-mazzel", date: "2027-03-06", kind: "OTHER", tag: "その他",
+      name: "マイナビ TGC 2027 S/S", title: "マイナビ 東京ガールズコレクション 2027 SPRING/SUMMER",
+      venue: "国立代々木競技場 第一体育館", official: [],
+      note: "MAZZELスペシャルライブ出演。", source: "https://tgc.girlswalker.com/27ss/artist/"
+    },
+    {
       id: "central27-day2", date: "2027-04-04", kind: "OTHER", tag: "その他",
       name: "CENTRAL27 DAY2", title: "CENTRAL27 Curated by THE FIRST TAKE",
       venue: "横浜・みなとみらい（複数会場）", official: [],
@@ -120,6 +126,7 @@ window.MUZE_EVENT_GROUPS = [
   { label: "ドリームフェスティバル2026", ids: "dreamfes26", match: "ドリーム\\s*フェス|ドリフェス|Dream\\s*Fes" },
   { label: "COUNTDOWN JAPAN 26/27", ids: "cdj2627", match: "COUNTDOWN\\s*JAPAN|CDJ|カウントダウン\\s*ジャパン" },
   { label: "ユニ春！ライブ 2027", ids: "uniharu-2027", match: "ユニ春" },
+  { label: "マイナビ TGC 2027 S/S", ids: "tgc2027ss-", match: "TGC.*2027|東京ガールズコレクション.*2027" },
   { label: "CENTRAL27", ids: "central27-", match: "CENTRAL\\s*27|セントラルフェス" },
   { label: "ぴあふぇす in OKINAWA 2027", ids: "piafes-okinawa-2027", match: "ぴあふぇす.*OKINAWA" }
 ].map(function (g) {
