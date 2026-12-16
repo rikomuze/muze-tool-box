@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:34:15Z",
+  "updatedAt": "2026-12-16T14:04:29Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1020,9 +1020,9 @@
       "station": "radiko 耳の自習室",
       "start": "2026-12-17T21:50:00+09:00",
       "airEnd": "2026-12-17T22:00:00+09:00",
-      "url": "https://bangumi.org/radio_events/r_14304963",
+      "url": "https://radiko.jp/mobile/events/14304963?play=auto",
       "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
-      "source": "番組表.Gガイド（radiko）"
+      "source": "radiko当該回"
     },
     {
       "id": "app-20261219-mimi-jisyushitsu-kairyu",
@@ -1032,9 +1032,9 @@
       "station": "radiko 耳の自習室",
       "start": "2026-12-19T10:50:00+09:00",
       "airEnd": "2026-12-19T11:00:00+09:00",
-      "url": "https://bangumi.org/radio_events/r_14305005",
+      "url": "https://radiko.jp/mobile/events/14305005?play=auto",
       "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
-      "source": "番組表.Gガイド（radiko）"
+      "source": "radiko当該回"
     },
     {
       "id": "app-20261219-talkabout-kairyu",
@@ -1090,9 +1090,9 @@
       "station": "radiko 耳の自習室",
       "start": "2026-12-20T14:50:00+09:00",
       "airEnd": "2026-12-20T15:00:00+09:00",
-      "url": "https://bangumi.org/radio_events/r_14305045",
+      "url": "https://radiko.jp/mobile/events/14305045?play=auto",
       "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
-      "source": "番組表.Gガイド（radiko）"
+      "source": "radiko当該回"
     },
     {
       "id": "app-20261220-fm802-neonpop-mazzel",
@@ -1127,6 +1127,18 @@
       "url": "https://www.ntv.co.jp/zip/",
       "note": "NAOYAが「買いドキッ!?」にレギュラーリポーターとして出演。時刻は番組全体の放送枠。",
       "source": "MAZZEL公式LINE・日本テレビ「ZIP!」"
+    },
+    {
+      "id": "app-20261221-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-21T23:50:00+09:00",
+      "airEnd": "2026-12-22T00:00:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14305095?play=auto",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "radiko当該回"
     }
   ]
 }
