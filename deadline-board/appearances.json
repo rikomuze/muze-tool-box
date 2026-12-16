@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T14:04:29Z",
+  "updatedAt": "2026-12-16T22:03:08Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1125,8 +1125,9 @@
       "start": "2026-12-17T05:50:00+09:00",
       "airEnd": "2026-12-17T09:00:00+09:00",
       "url": "https://www.ntv.co.jp/zip/",
-      "note": "NAOYAが「買いドキッ!?」にレギュラーリポーターとして出演。時刻は番組全体の放送枠。",
-      "source": "MAZZEL公式LINE・日本テレビ「ZIP!」"
+      "note": "NAOYAがレギュラーリポーターとして出演。番組は5:50〜9:00、コーナーは6:20ごろ（一部地域を除く）。",
+      "source": "MAZZEL公式・ZIP!公式",
+      "xUrl": "https://x.com/ZIP_TV/status/2133155797605797999"
     },
     {
       "id": "app-20261221-mimi-jisyushitsu-kairyu",
