@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16T07:00:48Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1109,8 +1109,8 @@
     },
     {
       "id": "app-20261216-muzeum-kannai",
-      "short": "MUZEUM館内放送（高知）",
-      "title": "MUZEUM館内放送（高知公演日・FC限定）",
+      "short": "MUZEUM館内放送（高知／KAIRYU・TAKUTO）",
+      "title": "MUZEUM館内放送（高知公演日・FC限定／KAIRYU・TAKUTO）",
       "media": "stream",
       "station": "MUZEUM（FC）",
       "start": "2026-12-16T16:00:00+09:00",
