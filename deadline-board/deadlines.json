@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T04:04:45Z",
+  "updatedAt": "2026-12-16T21:51:31Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -634,6 +634,17 @@
       "url": "https://tgc.girlswalker.com/27ss/ticket/",
       "note": "MAZZELスペシャルライブ：2027/3/6(土)、国立代々木競技場 第一体育館。申込時にTGC公式LINEの友だち登録が必要です。\n\n【別の申込方法】TGC CARD会員向け先着：11/28(土)10:00〜、売り切れ次第終了。\n【次の受付】公式LINE先行 第2弾（抽選）：1/6(水)10:00〜1/11(月・祝)23:59、当落1/16(土)18:00。一般（先着）：1/23(土)10:00〜、売り切れ次第終了。\n出演情報：https://tgc.girlswalker.com/27ss/artist/",
       "source": "マイナビ TGC 2027 S/S公式"
+    },
+    {
+      "id": "muzeum-radio-20261216-archive",
+      "short": "MUZEUM館内放送 アーカイブ（KAIRYU・TAKUTO）",
+      "title": "12/16 高知 MUZEUM館内放送（KAIRYU・TAKUTO）アーカイブ配信期限",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "MUZEUM",
+      "end": "2026-12-23T23:59:00+09:00",
+      "note": "MUZEUM会員限定。B with UのMUZEUM内で視聴。",
+      "source": "MUZEUM公式アーカイブ案内"
     }
   ]
 }
