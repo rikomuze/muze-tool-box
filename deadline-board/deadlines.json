@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16T04:04:45Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -620,6 +620,20 @@
       "url": "https://service.bwithu.app/",
       "note": "応募はB with UのMUZEUM内の番組観覧告知から。観覧はスタンディング形式で、集合から解散まで約5時間。",
       "source": "MUZEUM公式会員向け告知"
+    },
+    {
+      "id": "tgc2027ss-line-lottery-1",
+      "short": "TGC 2027 S/S LINE先行 第1弾（MAZZEL）",
+      "title": "マイナビ TGC 2027 S/S TGC公式LINE先行 第1弾（抽選）",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "TGC",
+      "start": "2026-12-11T10:00:00+09:00",
+      "end": "2026-12-19T23:59:00+09:00",
+      "resultAt": "2026-12-26T18:00:00+09:00",
+      "url": "https://tgc.girlswalker.com/27ss/ticket/",
+      "note": "MAZZELスペシャルライブ：2027/3/6(土)、国立代々木競技場 第一体育館。申込時にTGC公式LINEの友だち登録が必要です。\n\n【別の申込方法】TGC CARD会員向け先着：11/28(土)10:00〜、売り切れ次第終了。\n【次の受付】公式LINE先行 第2弾（抽選）：1/6(水)10:00〜1/11(月・祝)23:59、当落1/16(土)18:00。一般（先着）：1/23(土)10:00〜、売り切れ次第終了。\n出演情報：https://tgc.girlswalker.com/27ss/artist/",
+      "source": "マイナビ TGC 2027 S/S公式"
     }
   ]
 }
