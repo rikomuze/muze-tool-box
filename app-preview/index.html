@@ -406,7 +406,8 @@ function dailyData(s){
     add({kind:"plan",at:stamp(d.date+"T"+t+":00+09:00"),clock:t,name:l,meta:"MUZE DAY ・ "+(d.title||"予定"),action:'data-open="day" data-plan="'+esc(d.id)+'"'});
   }
  }
- for(const r of deadlineRows(s)){
+ const deadlines=deadlineRows(s);
+ for(const r of deadlines){
   if(!r.waiting&&r.phase!=="unset")continue;
   const at=stamp(r.at,true),day=jstDate(at),attention=deadlineAttention(r,now);
   if(!day&&!r.waiting)continue;
@@ -430,22 +431,33 @@ function dailyData(s){
  for(const t of pending)add({kind:"task",at:Infinity,clock:"日課",name:t.name||"タスク",meta:"LITTLE TOWN",action:'data-go="town"'});
  todayItems.sort((a,b)=>Number(!!b.urgent)-Number(!!a.urgent)||a.at-b.at);
  soon.sort((a,b)=>a.at-b.at);
- return {todayItems,soon,days,activeTrades,tasks,pending,air};
+ return {todayItems,soon,days,activeTrades,tasks,pending,air,nextDeadline:nearestDeadlineNote(deadlines,now)};
+}
+function nearestDeadlineNote(rows,now){
+ // deadlineRows は日時順。当落発表や入金期限のない当選を締め切りとして扱わない。
+ const upcoming=rows.filter(r=>(r.phase==="todo"||r.phase==="unset"||r.phase==="won"&&r.paymentEnd)&&stamp(r.at,true)>=now);
+ if(!upcoming.length)return "";
+ const first=upcoming[0],at=stamp(first.at,true),date=jstDate(at);
+ const same=upcoming.filter(r=>stamp(r.at,true)===at);
+ const row=same.find(r=>r.phase!=="unset")||first;
+ const title=String(row.short||row.title||"").trim()||"名称未設定";
+ const label="「"+title+"」"+(row.phase==="won"?"の入金":"")+(same.length>1?"ほか"+(same.length-1)+"件":"");
+ const day=date===jstDate(now)?"今日":date===jstDate(now+86400000)?"明日":md(row.at);
+ const clock=time(row.at);
+ return label+"の締め切りは"+day+(clock==="終日"?"":" "+clock)+"だよ。";
 }
 function dailyNote(s,data){
  const {todayItems:items,tasks,pending}=data;
  const short=name=>Array.from(String(name||"")).length<=20?"「"+name+"」":"";
  const day=items.find(x=>x.kind==="day"),due=items.filter(x=>x.kind==="due"),air=items.filter(x=>x.kind==="air"),trade=items.filter(x=>x.kind==="trade");
  const notes=[];
- if(due.length){
-  const first=due[0],name=short(first.name);
-  if(first.clock==="未定"&&!first.attention)notes.push(first.tag==="当落"?"当落待ちの申し込みがあるよ。":"締め切りが未定の予定があるよ。");
-  else if(first.attention==="当落を確認")notes.push((name||"申し込み")+"の当落を確認してね。");
-  else if(first.tag==="当選")notes.push((name||"当選したチケット")+"の手続きを確認してね。");
-  else if(first.attention)notes.push((name||"締め切りを過ぎた予定")+"の記録を確認してね。");
-  else if(first.tag==="当落")notes.push("今日は"+(name?name+"の":"")+"当落発表だよ。");
-  else if(due.length===1&&name)notes.push(name+"は"+(first.clock==="終日"?"今日":first.clock)+"までだよ。");
-  else notes.push("締め切りや当落の確認が"+due.length+"件あるよ。");
+ if(data.nextDeadline)notes.push(data.nextDeadline);
+ const reminder=due.find(x=>x.tag==="当選"?!data.nextDeadline:x.attention||x.tag==="当落"&&x.clock!=="未定");
+ if(reminder){
+  const name=short(reminder.name);
+  if(reminder.tag==="当落")notes.push(reminder.attention?(name||"申し込み")+"の当落を確認してね。":"今日は"+(name?name+"の":"")+"当落発表だよ。");
+  else if(reminder.tag==="当選")notes.push((name||"当選したチケット")+"の手続きを確認してね。");
+  else notes.push((name||"締め切りを過ぎた予定")+"の記録を確認してね。");
  }
  if(day)notes.push("今日は"+(short(day.name)||"現場の日")+"！"+(day.remain?" 持ち物はあと"+day.remain+"点だよ。":"楽しんできてね。"));
  if(trade.length)notes.push(trade[0].urgent?"予定日を過ぎた取引を確認してね。":trade.length===1?"今日は"+trade[0].type+"があるよ。":"今日の取引は"+trade.length+"件だよ。");
@@ -483,7 +495,7 @@ function home(s){
  const grid='<div class="tools-head"><h2>ツール</h2><button data-custom>＋ 締め切りを追加</button></div><div class="tools">'+tools.map(([k,name,label])=>'<button data-go="'+k+'">'+(k==="air"?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 7a7 7 0 0 0 0 10M16 7a7 7 0 0 1 0 10M5 4a11 11 0 0 0 0 16M19 4a11 11 0 0 1 0 16"/></svg>':icon(k))+'<span><b>'+name+'</b><small>'+esc(label)+'</small></span></button>').join("")+'</div>';
  let h='<div class="daily">'+intro+agenda+grid;
  h+='<div class="feature"><button data-open="day" '+(next?'data-book="'+esc(next.id)+'"':'data-create')+'><div class="eyebrow">NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?[md(next.date),next.venue,"しおりを見る ›"].filter(Boolean).join(" ・ "):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
- return h+setupHomeLink()+'<div class="footer">交換と予定は、KEYの設定に応じて暗号化して同期します。<br>非公式ファンメイドツール ・ 開発プレビュー v0.14</div></div>';
+ return h+setupHomeLink()+'<div class="footer">交換と予定は、KEYの設定に応じて暗号化して同期します。<br>非公式ファンメイドツール ・ 開発プレビュー v0.14.1</div></div>';
 }
 main.addEventListener("toggle",e=>{if(e.target.matches(".coming")&&e.target.isConnected)comingOpen=e.target.open},true);
 // 月の一覧は公開情報と端末の記録から組み立てる。日付の境界はボードと同じ日本時間。
