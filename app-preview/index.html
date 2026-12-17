@@ -171,6 +171,9 @@ body:has(.frame-wrap,dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.daily button{transition:none}.daily button:active,.buddy:active img{transform:none}}
 
 .daily .message p{text-wrap:pretty}.daily .feature h3,.daily .agenda-item small,.daily .message b{overflow-wrap:anywhere}
+.setup .setup-record{width:100%;align-items:center;min-height:48px;padding:9px 0;font-size:13px;text-align:left;line-height:1.5;gap:10px;flex-shrink:0}
+.setup-record span:first-child{flex:none;color:var(--green)}
+.setup-record span:last-child{overflow-wrap:anywhere}
 </style>
 
 <style id="muze-touch-default">/* Disable accidental double-tap zoom while preserving scrolling and pinch zoom. Explicit gesture rules take precedence. */
@@ -185,6 +188,9 @@ body:has(.frame-wrap,dialog[open]){overflow:hidden}
 <dialog id="setup" class="setup" aria-labelledby="setup-title"></dialog><dialog id="deadline-action" class="deadline-action" aria-labelledby="deadline-action-title"></dialog><dialog id="ex-editor" class="deadline-action" aria-labelledby="ex-editor-title"></dialog><dialog class="deadline-action" id="photo-view" aria-label="取引の写真"></dialog><script src="../muze-day/events.js?v=2026.12.15"></script><script src="../assets/exchange-store.js?v=1"></script>
 <script>
 "use strict";
+const localPreview=!!document.querySelector('meta[name="muze-local-preview"]');
+const storageHelp=localPreview?"試用版の保存先は公開版と別です。MUZE KEYは使えません。":"同じサイト・同じ保存先の記録は自動で表示します。";
+const iosHelp="iPhoneでは、ホーム画面の各WebアプリとSafariで保存先が分かれることがあります。";
 const BASE=new URL("../",location.href);
 const PAGES={home:"",deadline:"deadline-board/",exchange:"exchange-log/",day:"muze-day/",town:"little-town/"};
 const ICONS={home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',deadline:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 2v6m10-6v6M3 10h18m-13 5h3m3 0h3"/>',exchange:'<path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/>',day:'<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2"/>',town:'<path d="M2 20h20M4 20V11l5-5 5 5v9m0-8 4-4 4 4v8M7 20v-5h4v5M18 15v2"/>',settings:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
@@ -337,7 +343,7 @@ function townDone(s,t){return arr(s.town.value?.log).some(x=>x.id===t.id&&x.day=
 function rec(title,meta,when,sub,href,urgent=false){return '<div class="record">'+(when?'<div class="when '+(urgent?'urgent':'')+'">'+esc(when)+'<small>'+esc(sub||"")+'</small></div>':'')+'<div class="detail"><strong>'+esc(title)+'</strong><div class="meta">'+esc(meta||"")+'</div></div>'+(href?'<a class="arrow" href="'+esc(href)+'" aria-label="'+esc(title)+' のリンク" target="_blank" rel="noopener noreferrer">↗</a>':'')+'</div>'}
 const empty=t=>'<div class="empty">'+esc(t)+'</div>';
 const section=(en,title,view,body)=>'<section class="section"><div class="eyebrow">'+en+'</div><div class="section-head"><h2>'+title+'</h2>'+(view?'<button class="linkbtn" data-go="'+view+'">すべて見る</button>':'')+'</div>'+body+'</section>';
-const title=(en,jp,sub)=>'<div class="page-title"><div class="eyebrow">'+jp+'</div><h1>'+en+'</h1><p>'+sub+'</p></div>';
+const title=(en,jp,sub)=>'<div class="page-title"><div class="eyebrow">'+jp+'</div><h1>'+en+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>';
 const openBtn=(k,t)=>'<button class="solid" data-open="'+k+'">'+t+'　→</button>';
 const tabs=opts=>'<div class="tabs" role="group" aria-label="表示切替">'+opts.map(([k,l])=>'<button data-filter="'+k+'" class="'+(filter===k?'active':'')+'" aria-pressed="'+(filter===k)+'">'+l+'</button>').join("")+'</div>';
 function dRec(r){const p=r.phase||deadlinePhase(r),attention=deadlineAttention(r),done=["done","resultdone","closed","skip"].includes(p),isResult=["waiting","resultdone"].includes(p);return '<div class="dl-row'+(done?' is-done':'')+'"><div class="dl-date"><b>'+esc(md(r.at))+'</b><small>'+esc((isResult?"当落 ":"")+(time(r.at)||""))+'</small></div><button type="button" class="dl-name" data-dl-id="'+esc(r.id)+'">'+esc(r.short||r.title||"無題")+(attention?'<small class="dl-attention">'+esc(attention)+'</small>':"")+'</button><button type="button" class="dl-state '+p+'" data-dl-id="'+esc(r.id)+'" aria-label="'+esc((r.short||r.title||"項目")+"："+deadlineLabel(r,p)+"、状態を変更")+'">'+(p==="done"||p==="resultdone"?"✓ ":"")+esc(deadlineLabel(r,p))+' <span aria-hidden="true">›</span></button></div>'}
@@ -459,7 +465,7 @@ function dailyNote(s,data){
   else if(reminder.tag==="当選")notes.push((name||"当選したチケット")+"の手続きを確認してね。");
   else notes.push((name||"締め切りを過ぎた予定")+"の記録を確認してね。");
  }
- if(day)notes.push("今日は"+(short(day.name)||"現場の日")+"！"+(day.remain?" 持ち物はあと"+day.remain+"点だよ。":"楽しんできてね。"));
+ if(day)notes.push("今日は"+(short(day.name)||"現場の日")+"。"+(day.remain?" 持ち物はあと"+day.remain+"点だよ。":""));
  if(trade.length)notes.push(trade[0].urgent?"予定日を過ぎた取引を確認してね。":trade.length===1?"今日は"+trade[0].type+"があるよ。":"今日の取引は"+trade.length+"件だよ。");
  if(air.length){
   const first=air[0],name=short(first.name);
@@ -469,14 +475,14 @@ function dailyNote(s,data){
   else notes.push("次の出演は"+first.clock+"からだよ。");
  }
  if(pending.length)notes.push(pending.length===1&&short(pending[0].name)?short(pending[0].name)+(notes.length?"も":"を")+"忘れずにね。":"街のタスクはあと"+pending.length+"つだよ。");
- if(!notes.length&&tasks.length)notes.push("今日の街のタスクは全部できたね。おつかれさま！");
+ if(!notes.length&&tasks.length)notes.push("今日の街のタスクは全部できたね。");
  if(!notes.length&&data.soon.length){
   const next=data.soon[0];
-  notes.push("今日は少しのんびりできそう。"+next.clock+"は"+(short(next.name)||"次の予定")+"があるよ。");
+  notes.push(""+next.clock+"は"+(short(next.name)||"次の予定")+"があるよ。");
  }
  if(fetchError||Object.values(s).some(v=>v?.error))return "読み込めなかった情報があるよ。確認できた予定をまとめたよ。";
  if(catalog===null||appearances===null)return "今日の予定を確認しているよ。";
- return notes.slice(0,2).join(" ")||"今日は予定が入っていないよ。好きな曲を聴いて、ゆっくり過ごそう。";
+ return notes.slice(0,2).join(" ")||"今日は予定が入っていないよ。";
 }
 function agendaRow(item){
  return '<button class="agenda-item'+(item.urgent?' urgent':'')+'" '+item.action+'><span class="clock'+(/[^0-9:/]/.test(item.clock)?' word':'')+'">'+esc(item.clock)+(item.sub?'<em>'+esc(item.sub)+'</em>':"")+'</span><span><strong>'+esc(item.name)+'</strong><small>'+esc(item.meta)+'</small></span></button>';
@@ -495,7 +501,7 @@ function home(s){
  const grid='<div class="tools-head"><h2>ツール</h2><button data-custom>＋ 締め切りを追加</button></div><div class="tools">'+tools.map(([k,name,label])=>'<button data-go="'+k+'">'+(k==="air"?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 7a7 7 0 0 0 0 10M16 7a7 7 0 0 1 0 10M5 4a11 11 0 0 0 0 16M19 4a11 11 0 0 1 0 16"/></svg>':icon(k))+'<span><b>'+name+'</b><small>'+esc(label)+'</small></span></button>').join("")+'</div>';
  let h='<div class="daily">'+intro+agenda+grid;
  h+='<div class="feature"><button data-open="day" '+(next?'data-book="'+esc(next.id)+'"':'data-create')+'><div class="eyebrow">NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?[md(next.date),next.venue,"しおりを見る ›"].filter(Boolean).join(" ・ "):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
- return h+setupHomeLink()+'<div class="footer">交換と予定は、KEYの設定に応じて暗号化して同期します。<br>非公式ファンメイドツール ・ 開発プレビュー v0.14.1</div></div>';
+ return h+setupHomeLink()+'<div class="footer">'+(localPreview?"試用版・このブラウザにのみ保存・同期なし<br>":"")+'非公式ファンメイドツール ・ 開発プレビュー v0.14.2</div></div>';
 }
 main.addEventListener("toggle",e=>{if(e.target.matches(".coming")&&e.target.isConnected)comingOpen=e.target.open},true);
 // 月の一覧は公開情報と端末の記録から組み立てる。日付の境界はボードと同じ日本時間。
@@ -626,7 +632,7 @@ function exchangeList(s){
 function exSelect(id,label,options,value){return '<label class="ex-filter"><span>'+label+'</span><select id="'+id+'">'+options.map(([k,l])=>'<option value="'+esc(k)+'" '+(k===value?"selected":"")+'>'+esc(l)+'</option>').join("")+'</select></label>'}
 function exchange(s){
  const has=Array.isArray(s.exchange.value),all=arr(s.exchange.value),pending=all.filter(r=>!exchangeDone(r)).length;
- return '<div class="dl-heading"><h1>交換ログ</h1><button class="linkbtn" data-ex-key>同期・設定 ›</button></div><div class="ex-toolbar"><span class="ex-total"><b>'+pending+'</b> 件 対応中</span><button class="ex-add" type="button" data-ex-new>＋ 取引を追加</button></div><div class="ex-tools"><div id="ex-sync-text" class="ex-sync-text" role="status">'+esc(exSyncText||"端末の記録を表示中")+'</div>'+(s.key&&has?'<button class="linkbtn" data-open="exchange">画像共有・詳細</button>':"")+'</div>' +(has?'':'<div class="notice">保存済みの記録がありません。以前のMUZE KEYをお持ちなら「同期・設定」から復元できます。</div>')+tabs([["all","対応中"],["done","完了"]])+'<label class="ex-search"><span class="visually-hidden">取引を検索</span><input id="ex-search" type="search" placeholder="相手・メンバー・グッズ名で検索" value="'+esc(exchangeQuery)+'"></label><div class="ex-filters">'+exSelect("ex-type","取引",[["all","すべて"],["交換","交換"],["買取","買取"],["譲渡","譲渡"]],exchangeType)+exSelect("ex-method","方法",[["all","すべて"],["手渡し","手渡し"],["郵送","郵送"]],exchangeMethod)+exSelect("ex-sort","並び順",[["due","予定日順"],["promise","約束日順"],["created","登録順"]],exchangeSort)+'</div><div id="ex-list">'+exchangeList(s)+'</div>';
+ return '<div class="dl-heading"><h1>交換ログ</h1>'+(localPreview?"":'<button class="linkbtn" data-ex-key>同期・設定 ›</button>')+'</div><div class="ex-toolbar"><span class="ex-total"><b>'+pending+'</b> 件 対応中</span><button class="ex-add" type="button" data-ex-new>＋ 取引を追加</button></div><div class="ex-tools"><div id="ex-sync-text" class="ex-sync-text" role="status">'+esc(exSyncText||(localPreview?"試用版・同期なし":"端末の記録を表示中"))+'</div>'+(s.key&&has?'<button class="linkbtn" data-open="exchange">画像共有・詳細</button>':"")+'</div>' +(has?'':'<div class="notice">'+(localPreview?"試用版では公開版の記録を復元できません。":"このアプリで記録を確認できません。同期済みの記録は「同期・設定」から復元できます。")+'</div>')+tabs([["all","対応中"],["done","完了"]])+'<label class="ex-search"><span class="visually-hidden">取引を検索</span><input id="ex-search" type="search" placeholder="相手・メンバー・グッズ名で検索" value="'+esc(exchangeQuery)+'"></label><div class="ex-filters">'+exSelect("ex-type","取引",[["all","すべて"],["交換","交換"],["買取","買取"],["譲渡","譲渡"]],exchangeType)+exSelect("ex-method","方法",[["all","すべて"],["手渡し","手渡し"],["郵送","郵送"]],exchangeMethod)+exSelect("ex-sort","並び順",[["due","予定日順"],["promise","約束日順"],["created","登録順"]],exchangeSort)+'</div><div id="ex-list">'+exchangeList(s)+'</div>';
 }
 function repaintExchangeList(){const el=document.querySelector("#ex-list");if(el)el.innerHTML=exchangeList(snapshot())}
 
@@ -638,8 +644,9 @@ const exDoneStatus=t=>exStatuses(t).at(-1);
 const exMembers=["KAIRYU","NAOYA","RAN","SEITO","RYUKI","TAKUTO","HAYATO","EIKI","その他"];
 const exTypes=["フォトカード","アナザージャケット","ネームシール","ICカード","フレークシールセット","MZ Mate ランダムぷりぷりチャーム","マーカーチャーム2P","缶バッジ","アクリルスタンド","その他"];
 const exSeries=["So Strawberry","Touch","Play at the MUZEUM vol.2","BMSG FES ’26","その他"];
-function paintExSync(){const e=document.querySelector("#ex-sync-text");if(e)e.textContent=exSyncText||"端末の記録を表示中"}
+function paintExSync(){const e=document.querySelector("#ex-sync-text");if(e)e.textContent=exSyncText||(localPreview?"試用版・同期なし":"端末の記録を表示中")}
 async function syncExchange(){
+ if(localPreview){exSyncText="試用版・同期なし";paintExSync();return}
  if(exBusy){exAgain=true;return}
  const k=keyRead();if(!k){exSyncText="MUZE KEY未設定・端末内のみ";paintExSync();return}
  exBusy=true;exSyncText="同期中…";paintExSync();
@@ -737,6 +744,7 @@ function importLocalRows(){
  }catch(e){alert(e.message)}
 }
 function openExKey(){
+ if(localPreview){alert("試用版ではMUZE KEYを使えません。");return}
  exDraft=null;exGeneratedKey="";const k=keyRead();keyAtOpen=k;exD().innerHTML='<div class="dl-sheet">'+exHead("MUZE KEY")+'<p class="note">記録を暗号化して同期します。KEYを他の人と共有しないでください。</p><label class="ex-field"><span>現在のKEY・以前のKEY</span><input id="ex-key-value" type="password" autocapitalize="characters" autocomplete="off" spellcheck="false" value="'+esc(k)+'" placeholder="MUZE-XXXX-XXXX-XXXX"></label><div class="key-actions"><button class="linkbtn" data-toggle-key aria-pressed="false">KEYを表示</button><button class="linkbtn" data-copy-key>コピー</button></div><p class="note" id="key-feedback" role="status"></p><button type="button" class="outline" data-ex-use-key>このKEYで同期</button><button type="button" class="outline" data-ex-sync>今すぐ同期</button><button type="button" class="linkbtn" data-ex-generate>新しいKEYを発行</button>'+legacyAction(k)+'</div>';if(!exD().open)exD().showModal();exD().scrollTop=0;
 }
 function toggleKey(){
@@ -798,13 +806,18 @@ function dayRecord(d){
 function day(s){
  const past=filter==="past",rows=dayRows(s).filter(d=>past?d.date<localDay():d.date>=localDay());
  if(past)rows.reverse();
- return title("MUZE DAY","現場の予定","楽しみな一日を、私だけのしおりに。")+
-  '<div class="ex-tools"><button class="linkbtn" data-open="day">予定の編集・同期</button><button class="ex-add" data-open="day" data-create>＋ 予定を追加</button></div>'+
+ return title("MUZE DAY","現場の予定","")+
+  '<div class="ex-tools"><button class="linkbtn" data-open="day">'+(localPreview?"予定の編集":"予定の編集・同期")+'</button><button class="ex-add" data-open="day" data-create>＋ 予定を追加</button></div>'+
   tabs([["all","これから"],["past","思い出"]])+
-  (rows.map(dayRecord).join("")||empty(past?"まだ終了した予定はありません。":"今後の予定はありません。「予定の編集・同期」から復元できます。"));
+  (rows.map(dayRecord).join("")||empty(past?"まだ終了した予定はありません。" :localPreview?"試用版では公開版の予定を復元できません。":"今後の予定はありません。同期済みの予定は「予定の編集・同期」から復元できます。"));
 }
-function town(s){const tasks=townTasks(s);return title("Little Town","LITTLE TOWN","小さな積み重ねを、街に残そう。")+(tasks.length?openBtn("town","街を開く・タスクを管理"):'<button class="solid" data-open="town" data-new-task>最初のタスクを作る　→</button><button class="linkbtn" data-open="town">街を開く</button>')+section("TODAY","今日のタスク","",tasks.map(t=>'<div class="record"><div class="task-mark">'+(townDone(s,t)?"✓":"○")+'</div><div class="detail"><strong>'+esc(t.name||"タスク")+'</strong><div class="meta">'+(townDone(s,t)?"DONE":"NOT YET")+'</div></div>'+(townDone(s,t)?"":'<button class="dl-state todo" data-open="town" data-task="'+esc(t.id)+'">できた！</button>')+'</div>' ).join("")||empty("この端末にタスクはありません。"))+'<div class="section"><div class="eyebrow">MY RECORD</div><div class="date">'+arr(s.town.value?.log).length+' <small style="font:12px var(--sans)">records</small></div><p class="note">街やアバターの編集は「街を開く」から。</p></div><details class="deadline-transfer" '+(!tasks.length?'open':'')+'><summary>街の引き継ぎ・バックアップ</summary>'+townTransferUI(s,"town-page-import")+'</details>'}
-function settings(s){return title("Settings","設定","既存データとの接続状況")+'<button class="outline" data-setup-start>チュートリアルを開く・続きから再開</button><button class="outline" data-setup-reset>最初からやり直す</button>'+'<div class="settings-row"><span>MUZE KEY</span><span>'+(s.key?"この端末に設定済み":"未設定")+'</span></div>'+[["締め切り",s.deadline],["交換",s.exchange],["MUZE DAY",s.day],["LITTLE TOWN",s.town]].map(([label,v])=>'<div class="settings-row"><span>'+label+'</span><span class="'+(v.error?"error":"")+'">'+(v.error?"読み取りエラー":v.value===null?"保存データなし":"端末内にデータあり")+'</span></div>').join("")+'<div class="notice"><strong>データ移行について</strong>同じブラウザ・保存領域では既存データを読み取ります。別端末では交換・MUZE DAYはMUZE KEY、LITTLE TOWNは既存のJSON復元機能を利用してください。締め切りは下の書き出し・取り込みでも移せます。取り込み時に既存項目は上書きしません。</div><button class="outline" data-export>締め切りの個人データを書き出す</button><details class="deadline-transfer"><summary>別の端末の締め切り記録を取り込む</summary><p class="note">書き出したJSONファイルがある場合だけ選んでください。同じ保存領域なら不要です。</p><button class="outline" data-import>JSONファイルを選ぶ</button><input id="deadline-import" type="file" accept=".json,application/json" hidden></details><button class="outline" data-ex-key>MUZE KEYを管理する</button>'+townTransferUI(s,'town-settings-import')+'<a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a><p class="note">締め切りの状態と交換ログは従来版と共通です。その他の編集は既存管理画面で行います。締め切りとLITTLE TOWNのバックアップ取り込みは、確認してから保存します。</p>'}
+function town(s){const tasks=townTasks(s);return title("Little Town","LITTLE TOWN","")+(tasks.length?openBtn("town","街を開く・タスクを管理"):'<button class="solid" data-open="town" data-new-task>最初のタスクを作る　→</button><button class="linkbtn" data-open="town">街を開く</button>')+section("TODAY","今日のタスク","",tasks.map(t=>'<div class="record"><div class="task-mark">'+(townDone(s,t)?"✓":"○")+'</div><div class="detail"><strong>'+esc(t.name||"タスク")+'</strong><div class="meta">'+(townDone(s,t)?"DONE":"NOT YET")+'</div></div>'+(townDone(s,t)?"":'<button class="dl-state todo" data-open="town" data-task="'+esc(t.id)+'">できた！</button>')+'</div>' ).join("")||empty("タスクは未登録です。"))+'<div class="section"><div class="eyebrow">MY RECORD</div><div class="date">'+arr(s.town.value?.log).length+' <small style="font:12px var(--sans)">records</small></div><p class="note">街やアバターの編集は「街を開く」から。</p></div><details class="deadline-transfer" '+(!tasks.length?'open':'')+'><summary>街の引き継ぎ・バックアップ</summary>'+townTransferUI(s,"town-page-import")+'</details>'}
+function settings(s){
+ const info=setupInfo(s),dayKey=read("muze_day_link_v1").value?.key;
+ return title("Settings","設定","")+'<div class="notice">'+esc(storageHelp)+' '+esc(iosHelp)+'</div>'+'<button class="outline" data-setup-start>引き継ぎを確認・再開</button><button class="outline" data-setup-reset>最初からやり直す</button>'+Object.entries(info).map(([id,v])=>'<div class="settings-row"><span>'+LABELS[id]+'</span><span>'+esc(v)+'</span></div>').join("")+
+ (localPreview?"":'<div class="settings-row"><span>交換ログのKEY</span><span>'+(s.key?"設定済み":"未設定")+'</span></div><div class="settings-row"><span>MUZE DAYのKEY</span><span>'+(dayKey?(dayKey===s.key?"交換ログと共通":"個別に設定済み"):s.key?"交換ログと共通":"未設定")+'</span></div><p class="note">同期済みの記録は各ツールで使ったKEYで復元できます。</p><button class="outline" data-ex-key>交換ログのKEYを確認</button><button class="outline" data-open="day">予定の編集・同期</button>')+
+ ' <button class="outline" data-export>締め切りの個人データを書き出す</button><details class="deadline-transfer"><summary>締め切りの記録を取り込む</summary><p class="note">締め切りのバックアップ（JSON）を選んでください。重複する項目は上書きしません。</p><button class="outline" data-import>JSONファイルを選ぶ</button><input id="deadline-import" type="file" accept=".json,application/json" hidden></details>'+townTransferUI(s,'town-settings-import')+(localPreview?"":'<a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a>')}
+
 function avatarInfo(s){
  const v=s.town.value;
  const avatar=typeof v?.avatar==="string"&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(v.avatar)?v.avatar:"";
@@ -875,6 +888,10 @@ function prepareTool(f,k,opts={}){
  doc.head.append(css);
  doc.addEventListener("input",()=>{embeddedChanged=true});
  if(k==="day"){
+  if(localPreview)css.textContent+=".cloudbox,.daystat{display:none!important}";
+  if(localPreview)doc.addEventListener("click",e=>{
+   if(e.target.closest('[data-act="key"]')){e.preventDefault();e.stopImmediatePropagation();alert("試用版ではMUZE KEYを使えません。")}
+  },true);
   doc.addEventListener("click",e=>{
    if(!e.target.closest('[data-act="create"]'))return;
    const current=read("muze_day_v2"),rows=current.value?.days;
@@ -1026,7 +1043,8 @@ async function importDeadline(file){
  const before=read(DEADLINE_KEY);if(before.error||before.value!==null&&!validDeadline(before.value))throw Error("既存データを安全に読み取れないため、取り込みを中止しました。");
  const merged=mergeDeadline(before.value||{state:{},custom:[]},backup.data);
  if(!merged.added){alert("追加できる新しい項目はありません。既存項目は変更していません。");return}
- if(!confirm(merged.added+"項目を追加します。既存の"+merged.skipped+"項目（重複）は上書きしません。続けますか？"))return;
+ const incomingStates=Object.keys(merged.data.state).length-Object.keys(before.value?.state||{}).length;
+ if(!confirm("応募状況など "+incomingStates+"件、自分で追加した項目 "+(merged.added-incomingStates)+"件を取り込みます。重複 "+merged.skipped+"件は上書きしません。続けますか？"))return;
  const latest=read(DEADLINE_KEY);if(latest.error||JSON.stringify(latest.value)!==JSON.stringify(before.value))throw Error("別の画面でデータが変更されました。もう一度取り込んでください。");
  const raw=JSON.stringify(merged.data);localStorage.setItem(DEADLINE_KEY,raw);if(localStorage.getItem(DEADLINE_KEY)!==raw)throw Error("保存を確認できませんでした。");alert(merged.added+"項目を取り込みました。");render();if(setupDialog.open&&!setupFrame)paintSetup()
  }catch(e){alert("取り込めませんでした："+(e.message||"エラー"))}
@@ -1039,7 +1057,7 @@ const townObj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
 const safeTree=v=>!v||typeof v!=="object"||Object.keys(v).every(k=>!["__proto__","constructor","prototype"].includes(k)&&safeTree(v[k]));
 function validTown(v){return townObj(v)&&safeTree(v)&&Array.isArray(v.tasks)&&v.tasks.length<=3&&v.tasks.every(t=>townObj(t)&&typeof t.id==="string"&&t.id.length>0&&typeof t.name==="string")&&Array.isArray(v.log)&&v.log.every(x=>townObj(x)&&typeof x.id==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x.day))&&(!Object.hasOwn(v,"avatar")||v.avatar===""||typeof v.avatar==="string"&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(v.avatar))&&(!Object.hasOwn(v,"name")||typeof v.name==="string")&&(!Object.hasOwn(v,"townDecor")||townObj(v.townDecor))&&(!Object.hasOwn(v,"settings")||townObj(v.settings))}
 function emptyTown(v){return validTown(v)&&!v.tasks.length&&!v.log.length&&!v.avatar&&(!v.name||["まる","まるこ"].includes(v.name))&&!Object.keys(v.townDecor||{}).length&&!Object.keys(v.settings||{}).length}
-function townTransferUI(s,id){const has=validTown(s.town.value),label=s.town.error?"保存データの読み取りに失敗しました。":has?(s.town.value.tasks.length+"件のタスク・"+s.town.value.log.length+"件の記録を読み込み済み"):"この端末に街のデータが見つかりません。";return '<div class="notice"><strong>LITTLE TOWNの引き継ぎ</strong>'+esc(label)+'<p class="note">以前の端末・ホーム画面のLITTLE TOWNで「記録を書き出す」を選び、そのJSONファイルを取り込んでください。既存の街は上書きしません。</p><button type="button" class="outline" data-town-pick="'+id+'">バックアップを取り込む</button><input type="file" id="'+id+'" data-town-import accept=".json,application/json" hidden>'+(has?'<button type="button" class="outline" data-town-export>今の街を書き出す</button>':'')+'<button type="button" class="linkbtn" data-town-refresh>この端末のデータを再確認</button></div>'}
+function townTransferUI(s,id){const has=validTown(s.town.value),label=s.town.error?"保存データの読み取りに失敗しました。":has?(s.town.value.tasks.length+"件のタスク・"+s.town.value.log.length+"件の記録を読み込み済み"):"街の記録は未読み込みです。";return '<div class="notice"><strong>LITTLE TOWNの引き継ぎ</strong>'+esc(label)+'<p class="note">元のLITTLE TOWNで「記録を書き出す」を選び、保存したJSONをここで取り込みます。既存の街は上書きしません。</p><button type="button" class="outline" data-town-pick="'+id+'">バックアップを取り込む</button><input type="file" id="'+id+'" data-town-import accept=".json,application/json" hidden>'+(has?'<button type="button" class="outline" data-town-export>今の街を書き出す</button>':'')+'<button type="button" class="linkbtn" data-town-refresh>この端末のデータを再確認</button></div>'}
 function exportTown(){const v=read(TOWN_KEY);if(v.error||!validTown(v.value)){alert("書き出せる街のデータがありません。");return}const blob=new Blob([JSON.stringify({...v.value,version:1,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="little-town-backup-"+today()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 async function importTown(file){
  if(!file)return;
@@ -1053,17 +1071,17 @@ async function importTown(file){
  alert("街を取り込みました。ホームにもキャラが表示されます。");render();if(setupDialog.open&&!setupFrame)paintSetup();
  }catch(e){alert("取り込めませんでした："+(e.message||"エラー"))}
 }
-function setupHomeLink(){return setupState().done?"":'<div class="status"><button class="linkbtn" data-setup-start>チュートリアル・データ引き継ぎを続ける →</button></div>'}
+function setupHomeLink(){return setupState().done?"":'<div class="status"><button class="linkbtn" data-setup-start>データの引き継ぎを続ける →</button></div>'}
 
 const SETUP_KEY="muze-app-onboarding-v1",setupDialog=document.querySelector("#setup");
 let setupStep=0,setupFrame="";
 const steps=[
- ["WELCOME","はじめまして。","今までの推し活を、ひとつの場所に。","同じブラウザに保存されたデータは自動で読み取ります。初めての方も、必要な項目だけ進めてください。","セットアップを始める"],
- ["DEADLINE","締め切りを忘れずに。","応募・当落・入金・見逃し配信を管理できます。","同じブラウザの応募状況・追加項目を自動で読み込みます。別の端末から移す場合のみバックアップが必要です。","交換ログへ進む"],
- ["EXCHANGE","交換の約束をまとめよう。","交換・買取・譲渡の約束と進捗を管理します。","以前のMUZE KEYで復元・同期できます。KEYがない場合は「MUZE KEYを確認・同期」から新しく発行できます。","MUZE DAYへ進む"],
- ["MUZE DAY","次の現場を楽しみに。","ライブの予定・持ち物・待ち合わせを一日のしおりに。","以前のKEYを確認して同期します。交換と別のKEYを使っている場合は、無理に変更しないでください。","LITTLE TOWNへ進む"],
- ["LITTLE TOWN","いつものキャラと、また。","タスクを記録して街を育てよう。登録済みのキャラはホーム上部に表示されます。","同じ保存領域なら自動で読み込みます。見つからない場合は以前の街から書き出したJSONを直接取り込めます。","確認へ進む"],
- ["READY","これからも、楽しい推し活を。","下のナビゲーションから4つの機能を使えます。","以下は現在の端末で確認できた記録です。クラウドの同期完了を保証するものではありません。設定からいつでも再確認できます。","ホームを開く"]
+ ["SETUP","データの引き継ぎ",storageHelp,iosHelp,"締め切りを確認"],
+ ["DEADLINE","締め切り・出演情報","","応募状況と自分で追加した項目を確認します。","交換ログへ進む"],
+ ["EXCHANGE","交換ログ","",localPreview?"試用版では交換ログを復元できません。":"同期済みの記録は、旧交換ログと同じMUZE KEYで読み込めます。","MUZE DAYへ進む"],
+ ["MUZE DAY","現場の予定","",localPreview?"試用版ではクラウドの予定を復元できません。":"同期済みの予定は、旧MUZE DAYで使ったKEYで読み込めます。交換ログとは別のKEYの場合があります。","LITTLE TOWNへ進む"],
+ ["LITTLE TOWN","街とタスク","","","確認へ進む"],
+ ["STATUS","読み込み結果","","項目名から各設定に戻れます。","ホームを開く"]
 ];
 let setupFallback=null;
 function setupState(){return setupFallback||read(SETUP_KEY).value||{}}
@@ -1077,28 +1095,28 @@ function rememberSetup(done=false,later=false){
 }
 function setupInfo(s){
  const d=s.deadline.value,y=s.day.value,t=s.town.value;
- const desc=(r,ok,label)=>r.error?"読み取りエラー":r.value===null?"この端末に保存データなし":ok?label:"保存形式を確認してください";
+ const desc=(r,ok,label)=>r.error?"読み取りエラー":r.value===null?"未読み込み":ok?label:"保存形式を確認してください";
  return {deadline:desc(s.deadline,!!d&&typeof d.state==="object"&&Array.isArray(d.custom),Object.keys(d?.state||{}).length+"件の個人設定・"+arr(d?.custom).length+"件の追加項目"),exchange:desc(s.exchange,Array.isArray(s.exchange.value),arr(s.exchange.value).length+"件の交換ログ"),day:desc(s.day,Array.isArray(y?.days),arr(y?.days).length+"件の予定"),town:desc(s.town,Array.isArray(t?.tasks)&&Array.isArray(t?.log),arr(t?.tasks).length+"件のタスク・"+arr(t?.log).length+"件の記録")};
 }
 const sb=(label,attr,cls="outline")=>'<button type="button" class="'+cls+'" '+attr+'>'+esc(label)+'</button>';
 
 function deadlineSetupUI(s){
  const r=s.deadline,has=validDeadline(r.value);
- return '<p class="setup-caption">'+(has?'✓ このブラウザの記録を自動で読み込みました。ファイルの取り込みは不要です。':r.error?'保存データを読み取れませんでした。既存データは変更しません。':'この端末に個人の記録がありません。初めての方はそのまま進めます。')+'</p><details class="deadline-transfer"><summary>別の端末から記録を移したい方</summary><p class="setup-caption">以前のアプリ版の設定で「締め切りの個人データを書き出す」を選び、保存したJSONファイルがある場合だけ、以下から選択してください。</p>'+sb("JSONファイルを選ぶ","data-setup-import")+'<input type="file" id="setup-import" accept=".json,application/json" hidden></details>'+sb("この端末の記録を再確認","data-deadline-recheck");
+ return (r.error?'<p class="setup-caption">読み取りエラー。既存の記録は変更しません。</p>':has?'':'<p class="setup-caption">旧ボードの記録は保存先が異なると読み込めません。元のボードはそのまま使えます。</p>')+'<details class="deadline-transfer"><summary>締め切りのJSONを取り込む</summary><p class="setup-caption">締め切りの記録を書き出したファイルを選んでください。重複する項目は上書きしません。</p>'+sb("JSONファイルを選ぶ","data-setup-import")+'<input type="file" id="setup-import" accept=".json,application/json" hidden></details>'+sb("記録を再確認","data-deadline-recheck");
 }
 
 function paintSetup(){
  if(!setupDialog.open||setupFrame)return;
  const s=snapshot(),info=setupInfo(s),step=steps[setupStep],k=["","deadline","exchange","day","town",""][setupStep];
  let h='<div class="setup-inner"><div class="setup-top"><span class="eyebrow">GETTING STARTED · '+(setupStep+1)+' / 6</span><button data-setup-later>あとで</button></div><div class="setup-progress">'+steps.map((_,i)=>'<span class="'+(i<=setupStep?"on":"")+'"></span>').join("")+'</div>';
- if([0,4,5].includes(setupStep))h+='<img class="setup-friend" src="'+esc(avatarInfo(s).src)+'" alt="">';
- h+='<div class="eyebrow">'+step[0]+'</div><h2 id="setup-title">'+step[1]+'</h2><p>'+step[2]+'</p><p class="setup-caption">'+step[3]+'</p>';
- if(k)h+='<div class="setup-status"><div class="eyebrow">ON THIS DEVICE</div>'+esc(info[k])+'</div>';
+ if(setupStep===4)h+='<img class="setup-friend" src="'+esc(avatarInfo(s).src)+'" alt="">';
+ h+='<div class="eyebrow">'+step[0]+'</div><h2 id="setup-title">'+step[1]+'</h2>'+(step[2]?'<p>'+esc(step[2])+'</p>':'')+(step[3]?'<p class="setup-caption">'+esc(step[3])+'</p>':'');
+ if(k&&k!=="town")h+='<div class="setup-status"><div class="eyebrow">このアプリの記録</div>'+esc(info[k])+'</div>';
  if(k==="deadline")h+=deadlineSetupUI(s);
- if(k==="exchange")h+='<p class="setup-caption">MUZE KEY：'+(s.key?"設定済み":"未設定")+'</p>'+sb("MUZE KEYを確認・同期","data-ex-key");
- if(k==="day")h+=sb("予定のKEY・同期を確認",'data-setup-tool="day"');
+ if(k==="exchange"&&!localPreview)h+='<p class="setup-caption">MUZE KEY：'+(s.key?"設定済み":"未設定")+'</p>'+sb("MUZE KEYを確認・同期","data-ex-key");
+ if(k==="day"&&!localPreview)h+=sb("予定のKEY・同期を確認",'data-setup-tool="day"');
  if(k==="town")h+=townTransferUI(s,'town-setup-import')+sb("街を開く",'data-setup-tool="town"');
- if(setupStep===5)h+=Object.entries(info).map(([id,v],i)=>'<div class="settings-row"><button class="linkbtn" data-setup-jump="'+(i+1)+'">'+LABELS[id]+' ›</button><span>'+esc(v)+'</span></div>').join("");
+ if(setupStep===0||setupStep===5)h+=Object.entries(info).map(([id,v],i)=>'<button class="settings-row setup-record" data-setup-jump="'+(i+1)+'"><span>'+LABELS[id]+' ›</span><span>'+esc(v)+'</span></button>').join("");
  h+='<div class="setup-jump" aria-label="ステップを選択">'+steps.map((_,i)=>'<button type="button" data-setup-jump="'+i+'" '+(i===setupStep?'aria-current="step"':'')+'>'+["開始","締切","交換","DAY","TOWN","確認"][i]+'</button>').join("")+'</div>';
  h+='<div class="setup-actions">'+sb(step[4],"data-setup-next","solid")+(setupStep?sb("戻る","data-setup-back","setup-back"):"")+'</div></div>';
  setupDialog.innerHTML=h;setupDialog.scrollTop=0;
