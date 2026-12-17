@@ -193,6 +193,7 @@ body:has(.frame-wrap,dialog[open]){overflow:hidden}
 const localPreview=!!document.querySelector('meta[name="muze-local-preview"]');
 const storageHelp=localPreview?"試用版の保存先は公開版と別です。MUZE KEYは使えません。":"同じ保存先の記録は、KEYなしでも表示されます。";
 const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+const recordsLink='<a class="linkbtn" href="./records.html">保存先と記録の件数を確認</a>';
 const iosHelp=(standalone?"ホーム画面から開いています。Safariや別のアイコンの記録は見えない場合があります。":"iPhoneのホーム画面から使っていた場合は、元のアイコンから記録を確認してください。")+"締め切りと街はMUZE KEYの対象外です。";
 const BASE=new URL("../",location.href);
 const PAGES={home:"",deadline:"deadline-board/",exchange:"exchange-log/",day:"muze-day/",town:"little-town/"};
@@ -202,7 +203,32 @@ const LABELS={home:"ホーム",deadline:"締め切り",exchange:"交換",day:"MU
 const main=document.querySelector("#main");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];
-function read(k){try{const v=localStorage.getItem(k);return {value:v===null?null:JSON.parse(v),error:false}}catch(e){return {value:null,error:true}}}
+function read(k){
+ try{
+  const raw=localStorage.getItem(k);
+  let value=raw===null?null:JSON.parse(raw);
+  if(raw!==null&&value===null)return {value:null,error:true};
+  // 旧ボードと同じ省略時の初期値。読み取り時は書き戻さない。
+  if(k==="muze-deadline-board:v1"&&value&&typeof value==="object"&&!Array.isArray(value)&&
+     (Object.hasOwn(value,"state")||Object.hasOwn(value,"custom"))){
+   value={...value,state:value.state??{},custom:value.custom??[]};
+  }
+  return {value,error:false};
+ }catch(e){return {value:null,error:true}}
+}
+function readDayStore(){
+ const current=read("muze_day_v2");
+ if(current.error||current.value!==null)return current;
+ try{
+  const older=Object.keys(localStorage).filter(k=>k.startsWith("muze_day_v1:"));
+  if(!older.length)return current;
+  // 複数のKEYがあるときは推測で選ばない。
+  if(older.length>1)return {...current,multiple:true};
+  const prior=read(older[0]);
+  checkDays(prior.value);
+  return {...prior,legacy:true};
+ }catch{return {value:null,error:true}}
+}
 function normalizeKey(value){
  const k=String(value||"").trim().toUpperCase().replace(/[\s_-]/g,"");
  return /^MUZE[A-Z2-9]{12}$/.test(k)?[k.slice(0,4),k.slice(4,8),k.slice(8,12),k.slice(12)].join("-"):"";
@@ -218,7 +244,7 @@ const daysUntil=s=>Math.round((stamp(s)-stamp(localDay()))/86400000);
 const urlFor=k=>new URL(PAGES[k],BASE).href;
 const safeUrl=s=>{try{const u=new URL(s);return ["https:","http:"].includes(u.protocol)?u.href:""}catch(e){return ""}};
 let active="home",filter="all",frame=false,catalog=null,appearances=null,fetchError=false,loading=false;
-function snapshot(){const deadline=read("muze-deadline-board:v1"),key=keyRead(),exchange=read(key?"muze_exchange_log_v1:"+key:"muze_exchange_log_v1"),day=read("muze_day_v2"),town=read("little-town-rikomuze-v1");if(exchange.value!==null&&!Array.isArray(exchange.value))exchange.error=true;
+function snapshot(){const deadline=read("muze-deadline-board:v1"),key=keyRead(),exchange=read(key?"muze_exchange_log_v1:"+key:"muze_exchange_log_v1"),day=readDayStore(),town=read("little-town-rikomuze-v1");if(exchange.value!==null&&!Array.isArray(exchange.value))exchange.error=true;
  if(day.value!==null&&!Array.isArray(day.value.days))day.error=true;
  if(town.value!==null&&(!Array.isArray(town.value.tasks)||!Array.isArray(town.value.log)))town.error=true;
  if(deadline.value!==null&&!validDeadline(deadline.value))deadline.error=true;
@@ -504,7 +530,7 @@ function home(s){
  const grid='<div class="tools-head"><h2>ツール</h2><button data-custom>＋ 締め切りを追加</button></div><div class="tools">'+tools.map(([k,name,label])=>'<button data-go="'+k+'">'+(k==="air"?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 7a7 7 0 0 0 0 10M16 7a7 7 0 0 1 0 10M5 4a11 11 0 0 0 0 16M19 4a11 11 0 0 1 0 16"/></svg>':icon(k))+'<span><b>'+name+'</b><small>'+esc(label)+'</small></span></button>').join("")+'</div>';
  let h='<div class="daily">'+intro+agenda+grid;
  h+='<div class="feature"><button data-open="day" '+(next?'data-book="'+esc(next.id)+'"':'data-create')+'><div class="eyebrow">NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?[md(next.date),next.venue,"しおりを見る ›"].filter(Boolean).join(" ・ "):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
- return h+setupHomeLink()+'<div class="footer">'+(localPreview?"試用版・このブラウザにのみ保存・同期なし<br>":"")+'非公式ファンメイドツール ・ 開発プレビュー v0.15</div></div>';
+ return h+setupHomeLink()+'<div class="footer">'+(localPreview?"試用版・このブラウザにのみ保存・同期なし<br>":"")+'非公式ファンメイドツール ・ 開発プレビュー v0.15.1</div></div>';
 }
 main.addEventListener("toggle",e=>{if(e.target.matches(".coming")&&e.target.isConnected)comingOpen=e.target.open},true);
 // 月の一覧は公開情報と端末の記録から組み立てる。日付の境界はボードと同じ日本時間。
@@ -914,6 +940,7 @@ function day(s){
  const past=filter==="past",rows=dayRows(s).filter(d=>past?d.date<localDay():d.date>=localDay());
  if(past)rows.reverse();
  return title("MUZE DAY","現場の予定","")+
+  (s.day.multiple?'<p class="notice">旧形式の予定が複数あります。自動選択を保留しました。</p>':s.day.legacy?'<p class="notice">旧形式の予定を表示しています。保存内容は変更していません。</p>':"")+
   '<div class="ex-tools"><button class="linkbtn" data-open="day">'+(localPreview?"予定の編集":"予定の編集・同期")+'</button><button class="ex-add" data-open="day" data-create>＋ 予定を追加</button></div>'+
   tabs([["all","これから"],["past","思い出"]])+
   (rows.map(dayRecord).join("")||empty(past?"まだ終了した予定はありません。" :localPreview?"試用版では公開版の予定を復元できません。":"今後の予定はありません。同期済みの予定は「予定の編集・同期」から復元できます。"));
@@ -921,7 +948,7 @@ function day(s){
 function town(s){const tasks=townTasks(s);return title("Little Town","LITTLE TOWN","")+(tasks.length?openBtn("town","街を開く・タスクを管理"):'<button class="solid" data-open="town" data-new-task>最初のタスクを作る　→</button><button class="linkbtn" data-open="town">街を開く</button>')+section("TODAY","今日のタスク","",tasks.map(t=>'<div class="record"><div class="task-mark">'+(townDone(s,t)?"✓":"○")+'</div><div class="detail"><strong>'+esc(t.name||"タスク")+'</strong><div class="meta">'+(townDone(s,t)?"DONE":"NOT YET")+'</div></div>'+(townDone(s,t)?"":'<button class="dl-state todo" data-open="town" data-task="'+esc(t.id)+'">できた！</button>')+'</div>' ).join("")||empty("タスクは未登録です。"))+'<div class="section"><div class="eyebrow">MY RECORD</div><div class="date">'+arr(s.town.value?.log).length+' <small style="font:12px var(--sans)">records</small></div><p class="note">街やアバターの編集は「街を開く」から。</p></div><details class="deadline-transfer" '+(!tasks.length?'open':'')+'><summary>街の引き継ぎ・バックアップ</summary>'+townTransferUI(s,"town-page-import")+'</details>'}
 function settings(s){
  const info=setupInfo(s),dayKey=read("muze_day_link_v1").value?.key;
- return title("Settings","設定","")+'<div class="notice">'+esc(storageHelp)+' '+esc(iosHelp)+'</div>'+'<button class="outline" data-setup-start>引き継ぎを確認・再開</button><button class="outline" data-setup-reset>最初からやり直す</button>'+Object.entries(info).map(([id,v])=>'<div class="settings-row"><span>'+LABELS[id]+'</span><span>'+esc(v)+'</span></div>').join("")+
+ return title("Settings","設定","")+'<div class="notice">'+esc(storageHelp)+' '+esc(iosHelp)+'<br>'+recordsLink+'</div>'+'<button class="outline" data-setup-start>引き継ぎを確認・再開</button><button class="outline" data-setup-reset>最初からやり直す</button>'+Object.entries(info).map(([id,v])=>'<div class="settings-row"><span>'+LABELS[id]+'</span><span>'+esc(v)+'</span></div>').join("")+
  (localPreview?"":'<div class="settings-row"><span>交換ログのKEY</span><span>'+(s.key?"設定済み":"未設定")+'</span></div><div class="settings-row"><span>MUZE DAYのKEY</span><span>'+(dayKey?(dayKey===s.key?"交換ログと共通":"個別に設定済み"):s.key?"交換ログと共通":"未設定")+'</span></div><p class="note">同期済みの記録は各ツールで使ったKEYで復元できます。交換の写真は保存した端末に残ります。</p>'+cloudSummary()+'<button class="outline" data-ex-key>交換ログのKEYを確認</button><button class="outline" data-open="day">予定の編集・同期</button>')+
  ' <button class="outline" data-export>締め切りの個人データを書き出す</button><details class="deadline-transfer"><summary>締め切りの記録を取り込む</summary><p class="note">旧ボードの一番下にある「記録を書き出す」で保存したJSONを選んでください。重複する項目は上書きしません。</p><button class="outline" data-import>JSONファイルを選ぶ</button><input id="deadline-import" type="file" accept=".json,application/json" hidden></details>'+townTransferUI(s,'town-settings-import')+(localPreview?"":'<a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a>')}
 
@@ -1205,7 +1232,7 @@ function rememberSetup(done=false,later=false){
 function setupInfo(s){
  const d=s.deadline.value,y=s.day.value,t=s.town.value;
  const desc=(r,ok,label)=>r.error?"読み取りエラー":r.value===null?"この保存先に記録なし":ok?label:"保存形式を確認してください";
- return {deadline:desc(s.deadline,!!d&&typeof d.state==="object"&&Array.isArray(d.custom),Object.keys(d?.state||{}).length+"件の個人設定・"+arr(d?.custom).length+"件の追加項目"),exchange:desc(s.exchange,Array.isArray(s.exchange.value),arr(s.exchange.value).length+"件の交換ログ"),day:desc(s.day,Array.isArray(y?.days),arr(y?.days).length+"件の予定"),town:desc(s.town,Array.isArray(t?.tasks)&&Array.isArray(t?.log),arr(t?.tasks).length+"件のタスク・"+arr(t?.log).length+"件の記録")};
+ return {deadline:desc(s.deadline,!!d&&typeof d.state==="object"&&Array.isArray(d.custom),Object.keys(d?.state||{}).length+"件の個人設定・"+arr(d?.custom).length+"件の追加項目"),exchange:desc(s.exchange,Array.isArray(s.exchange.value),arr(s.exchange.value).length+"件の交換ログ"),day:s.day.multiple?"旧形式の保存先が複数あります":desc(s.day,Array.isArray(y?.days),arr(y?.days).length+"件の予定"+(s.day.legacy?"（旧形式）":"")),town:desc(s.town,Array.isArray(t?.tasks)&&Array.isArray(t?.log),arr(t?.tasks).length+"件のタスク・"+arr(t?.log).length+"件の記録"+(arr(t?.log).length>=75?"（MAP 2）":""))};
 }
 const sb=(label,attr,cls="outline")=>'<button type="button" class="'+cls+'" '+attr+'>'+esc(label)+'</button>';
 
@@ -1220,6 +1247,7 @@ function paintSetup(){
  let h='<div class="setup-inner"><div class="setup-top"><span class="eyebrow">GETTING STARTED · '+(setupStep+1)+' / 6</span><button data-setup-later>あとで</button></div><div class="setup-progress">'+steps.map((_,i)=>'<span class="'+(i<=setupStep?"on":"")+'"></span>').join("")+'</div>';
  if(setupStep===4)h+='<img class="setup-friend" src="'+esc(avatarInfo(s).src)+'" alt="">';
  h+='<div class="eyebrow">'+step[0]+'</div><h2 id="setup-title">'+step[1]+'</h2>'+(step[2]?'<p>'+esc(step[2])+'</p>':'')+(step[3]?'<p class="setup-caption">'+esc(step[3])+'</p>':'');
+ if(setupStep===0||setupStep===5)h+=recordsLink;
  if(k&&k!=="town")h+='<div class="setup-status"><div class="eyebrow">このアプリの記録</div>'+esc(info[k])+'</div>';
  if(k==="deadline")h+=deadlineSetupUI(s);
  if(k==="exchange"&&!localPreview)h+='<p class="setup-caption">MUZE KEY：'+(s.key?"設定済み":"未設定")+'</p>'+sb("MUZE KEYを確認・同期","data-ex-key");
@@ -1279,7 +1307,7 @@ document.addEventListener("change",e=>{if(e.target.hasAttribute("data-event-pres
  exDraft.event=e.target.value;exD().querySelector('[data-ex-value="event"]').value=exDraft.event;
  }else if(e.target.dataset.exValue)exFormInput(e.target,true);else if(e.target.id==="ex-stage"){exchangeStage=e.target.value;repaintExchangeList();document.querySelector("#ex-stage")?.focus({preventScroll:true})}else if(e.target.id==="ex-type"){exchangeType=e.target.value;repaintExchangeList()}else if(e.target.id==="ex-method"){exchangeMethod=e.target.value;repaintExchangeList()}else if(e.target.id==="ex-sort"){exchangeSort=e.target.value;repaintExchangeList()}else if(e.target.hasAttribute("data-town-import")){const f=e.target.files?.[0];e.target.value="";importTown(f)}else if(e.target.id==="deadline-import"){const f=e.target.files?.[0];e.target.value="";importDeadline(f)}});
 window.addEventListener("storage",e=>{
- if(e.key&&!["muze_tool_box_key_v1",DEADLINE_KEY,TOWN_KEY,SETUP_KEY,"muze_day_v2","muze_day_link_v1","muze_exchange_log_v1","muze_exchange_log_v1:"+keyRead()].includes(e.key))return;
+ if(e.key&&!e.key.startsWith("muze_day_v1:")&&!["muze_tool_box_key_v1",DEADLINE_KEY,TOWN_KEY,SETUP_KEY,"muze_day_v2","muze_day_link_v1","muze_exchange_log_v1","muze_exchange_log_v1:"+keyRead()].includes(e.key))return;
  if(!frame)render();
  if(setupDialog.open&&!setupFrame&&!exD().open)paintSetup();
  if(!e.key||e.key==="muze_tool_box_key_v1"||e.key==="muze_day_link_v1")checkCloud();

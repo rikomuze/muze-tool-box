@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>保存記録の確認｜MUZE TOOL BOX</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}
+body{max-width:540px;margin:auto;padding:28px 20px 54px;background:#f5f2eb;color:#302e29;font:15px/1.65 -apple-system,sans-serif}
+h1{font:500 24px/1.45 "Yu Mincho",serif;margin:6px 0}
+small,a,dt{color:#294c40;font-weight:600}
+small{letter-spacing:.12em}
+p{font-size:14px}
+dl{border-top:2px solid #294c40}
+div{border-bottom:1px solid #ccc6bc;padding:12px 0}
+dt,dd{margin:0}
+dd{white-space:pre-line;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+button,a{display:block;font:inherit;padding:12px 4px;text-align:center;min-height:48px}
+button{background:#294c40;color:#fff;width:100%;border:none;margin:14px 0 4px}
+details{margin:18px 0}summary{padding:10px 0;color:#294c40}
+input{width:100%;min-height:44px;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+<small>MUZE TOOL BOX</small>
+<h1>この保存先の記録</h1>
+<p id="context"></p>
+<p>この画面では記録の変更やクラウドとの通信は行いません。KEYや予定の内容は表示しません。</p>
+<section aria-live="polite">
+<dl id="report"></dl>
+<p id="help">確認中です。表示が変わらない場合はJavaScriptの設定をご確認ください。</p>
+</section>
+<button id="again">もう一度確認</button>
+<a href="./">同じタブで統合版を開く →</a>
+<details>
+<summary>街のバックアップと比べる</summary>
+<p>元の街で書き出したJSONを選ぶと、達成履歴を比較できます。取り込みや上書きはしません。</p>
+<input id="file" type="file" accept=".json,application/json" aria-label="街のバックアップ">
+<p role="status" id="result"></p>
+</details>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const home=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+el("context").textContent=home?"ホーム画面から起動中":"ブラウザで表示中";
+function row(title,value){
+ const group=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
+ dt.textContent=title;dd.textContent=value;group.append(dt,dd);el("report").append(group);
+}
+function townInfo(v){
+ if(!v||!Array.isArray(v.tasks)||!Array.isArray(v.log))throw Error();
+ const dates=v.log.map(x=>{
+  if(!x||typeof x.id!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x.day))throw Error();
+  return x.day;
+ }).sort();
+ return (dates.length>=75?"MAP 2 解放済み":"MAP 1")+" ・ "+dates.length+"回達成 ・ "+v.tasks.length+"タスク"+(dates.length?"\n最終達成日 "+dates[dates.length-1]:"");
+}
+const town="little-town-rikomuze-v1",base="muze_exchange_log_v1";
+function render(){
+ el("report").textContent="";
+ el("file").value="";el("result").textContent="";
+ let present=0,errors=0,extra=false;
+ try{
+  const keys=Object.keys(localStorage);
+  function report(title,key,format){
+   const raw=localStorage.getItem(key);
+   if(raw===null){row(title,"この保存先にはありません");return}
+   try{
+    const value=JSON.parse(raw),msg=format(value);
+    if(typeof msg!=="string")throw Error();
+    row(title,msg);present++;
+   }catch{row(title,"保存あり ・ 形式を確認できません");errors++}
+  }
+  report("締め切り","muze-deadline-board:v1",d=>{
+   if(!d||typeof d!=="object"||Array.isArray(d)||(!d.state&&!d.custom)||
+     (d.state!=null&&(typeof d.state!=="object"||Array.isArray(d.state)))||
+     (d.custom!=null&&!Array.isArray(d.custom)))throw Error();
+   return "個人設定 "+Object.keys(d.state||{}).length+"件 ・ 自分で追加 "+(d.custom||[]).length+"件";
+  });
+  const rawKey=localStorage.getItem("muze_tool_box_key_v1")||"";
+  const clean=rawKey.toUpperCase().replace(/[\s_-]/g,"");
+  const key=/^MUZE[A-Z2-9]{12}$/.test(clean)?clean.match(/.{4}/g).join("-"):"";
+  const slot=key?base+":"+key:base;
+  report("交換ログ（"+(key?"現在のKEY":"KEYなし")+"）",slot,r=>Array.isArray(r)?"完了分を含めて "+r.length+"件":null);
+  const others=keys.filter(k=>k!==slot&&(k===base||k.startsWith(base+":"))&&!k.startsWith(base+":photo"));
+  if(others.length){extra=true;row("別の交換ログ",others.length+"か所に保存あり。KEYの変更は不要です。")}
+  report("MUZE DAY","muze_day_v2",v=>Array.isArray(v.days)?"予定 "+v.days.length+"件":null);
+  const old=keys.filter(k=>k.startsWith("muze_day_v1:"));
+  if(old.length){extra=true;row("旧形式の予定",old.length+"か所に保存あり")}
+  report("LITTLE TOWN",town,townInfo);
+  el("help").textContent=errors?"読み取れない記録があります。初期化や復元はせず、元の画面を残してください。":
+   !present&&!extra?"ここでは4ツールの記録が見つかりません。元の記録が見えるSafariのタブで、このページを開いてください。":
+   "普段の件数と比べてください。違う場合は元のアイコンやタブを残し、KEYの変更や復元を控えてください。";
+ }catch{el("help").textContent="保存先にアクセスできません。記録の有無は判定できません。"}
+}
+function logKeys(v){return new Set(v.log.map(x=>JSON.stringify([x.id,x.day])))}
+el("file").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const out=el("result");
+ try{
+  if(file.size>3*1024*1024)throw Error();
+  const v=JSON.parse(await file.text());
+  if(el("file").files[0]!==file)return;
+  const summary=townInfo(v);
+  out.textContent="ファイル内　"+summary;
+  try{
+   const raw=localStorage.getItem(town);if(raw===null)return;
+   const local=JSON.parse(raw);townInfo(local);
+   const a=logKeys(local),b=logKeys(v);
+   const diff=(x,y)=>Array.from(x).filter(k=>!y.has(k)).length;
+   out.textContent+="。同じタスクIDと日付で比較すると、ここだけにある達成は"+diff(a,b)+"件、ファイルだけにある達成は"+diff(b,a)+"件です。";
+  }catch{out.textContent+="。この保存先の街とは比較できません。"}
+ }catch{out.textContent="3MB以下のLITTLE TOWNのJSONを選んでください。"}
+};
+el("again").onclick=render;
+window.addEventListener("pageshow",render);
+window.addEventListener("storage",e=>{if(!e.key||e.key===town||e.key.startsWith("muze"))render()});
+render();
+</script>
+</body></html>
