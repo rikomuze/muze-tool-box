@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>締め切りの記録を書き出す｜MUZE TOOL BOX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:calc(24px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));max-width:520px;background:#f5f2eb;color:#302e29;font:15px/1.75 system-ui,sans-serif;line-break:strict}
+a,button{touch-action:manipulation;min-height:48px;display:flex;align-items:center;color:#294c40}
+h1{font:500 clamp(21px,5.6vw,26px)/1.5 serif;margin:22px 0 12px}
+dl{margin:20px 0;border-top:1px solid #b9bdb4}
+dl div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #b9bdb4}
+dd{margin:0}
+button{width:100%;background:#294c40;color:white;border:0;font:inherit;justify-content:center;padding:10px;cursor:pointer}
+button:active{background:#18392d}
+button[hidden],dl[hidden]{display:none}
+p{margin:12px 0}
+ol{padding-left:1.5em}
+li{margin:8px 0}
+#status{font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<a href="../deadline-board/">← 締め切りボードに戻る</a>
+<h1>締め切りの記録を書き出す</h1>
+<p>統合版に移したい場合だけ、記録のコピーを保存してください。元のボードはそのまま使えます。</p>
+<dl hidden>
+<div><dt>応募状況・当落・完了など</dt><dd id="states"></dd></div>
+<div><dt>自分で追加した項目</dt><dd id="custom"></dd></div>
+</dl>
+<button hidden type="button" id="save">コピーを保存（JSON）</button>
+<p id="status" role="status"></p>
+<ol>
+<li>iPhoneでは共有メニューから「“ファイル”に保存」を選びます。</li>
+<li>統合版の設定で「締め切りの記録を取り込む」を開き、保存したファイルを選びます。</li>
+</ol>
+<p>取り込み後、保存先が別のアプリ同士では変更が自動で反映されません。ファイルには個人のメモも含まれます。</p>
+</main>
+<script>
+"use strict";
+const save=document.querySelector("#save"),statusText=document.querySelector("#status"),counts=document.querySelector("dl");
+let previous=null;
+function readBoard(){
+ save.hidden=counts.hidden=true;
+ try{
+  const raw=localStorage.getItem("muze-deadline-board:v1");
+  const data=raw===null?{state:{},custom:[]}:JSON.parse(raw);
+  if(!data||!data.state||typeof data.state!=="object"||Array.isArray(data.state)||!Array.isArray(data.custom))throw Error();
+  const n=Object.keys(data.state).length,m=data.custom.length;
+  if(!n&&!m){
+   statusText.textContent="ここでは記録を確認できません。普段使っているボードから開いてください。";
+   return null;
+  }
+  document.querySelector("#states").textContent=n+"件";
+  document.querySelector("#custom").textContent=m+"件";
+  save.hidden=counts.hidden=false;
+  statusText.textContent="";
+  return {raw,data};
+ }catch{
+  statusText.textContent="記録を読み取れませんでした。保存内容は変更していません。";
+  return null;
+ }
+}
+function refresh(){previous=readBoard()?.raw}
+window.addEventListener("pageshow",refresh);
+save.addEventListener("click",async()=>{
+ const current=readBoard();
+ if(!current)return;
+ if(current.raw!==previous){previous=current.raw;statusText.textContent="記録が更新されました。件数を確認して再度保存してください。";return}
+ const now=new Date(),date=new Date(now.getTime()+32400000).toISOString().slice(0,10);
+ const file=new File([JSON.stringify({format:"muze-deadline-backup",version:1,exportedAt:now.toISOString(),data:current.data})],"muze-deadline-backup-"+date+".json",{type:"application/json"});
+ if(file.size>3*1024*1024){statusText.textContent="3MBを超えるため、統合版では取り込めません。元の記録は変更していません。";return}
+ try{
+  if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}
+ }catch(error){if(error.name==="AbortError")return}
+ const link=document.createElement("a"),url=URL.createObjectURL(file);
+ link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+});
+</script>
+</body>
+</html>
