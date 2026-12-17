@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T22:34:15Z",
+  "updatedAt": "2026-12-17T10:52:44Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1139,6 +1139,17 @@
       "url": "https://radiko.jp/mobile/events/14305095?play=auto",
       "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
       "source": "radiko当該回"
+    },
+    {
+      "id": "app-20261226-talkabout-kairyu",
+      "short": "TALK ABOUT（KAIRYU）",
+      "title": "TBSラジオ「TALK ABOUT」KAIRYU（MC）",
+      "media": "radio",
+      "station": "TBSラジオ",
+      "start": "2026-12-26T22:00:00+09:00",
+      "airEnd": "2026-12-26T23:30:00+09:00",
+      "url": "https://www.tbsradio.jp/talk/",
+      "source": "BMSG公式カレンダー・TBSラジオ"
     }
   ]
 }
