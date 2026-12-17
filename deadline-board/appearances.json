@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T10:52:44Z",
+  "updatedAt": "2026-12-17T14:00:31Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1150,6 +1150,17 @@
       "airEnd": "2026-12-26T23:30:00+09:00",
       "url": "https://www.tbsradio.jp/talk/",
       "source": "BMSG公式カレンダー・TBSラジオ"
+    },
+    {
+      "id": "app-20261222-premier-melodix-year-end",
+      "short": "プレミアMelodiX! 年末総集編（MAZZEL）",
+      "title": "テレ東「プレミアMelodiX!」年末総集編（MAZZEL）",
+      "media": "tv",
+      "station": "テレ東",
+      "start": "2026-12-22T02:50:00+09:00",
+      "url": "https://bangumi.org/tv_events/AmdQQwH70AM?overwrite_area=23",
+      "note": "12/21(月)深夜26:50〜27:20。MAZZEL「BANQUET BANG」と未公開トークを放送。",
+      "source": "テレ東・Gガイド番組表"
     }
   ]
 }
