@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T14:00:31Z",
+  "updatedAt": "2026-12-17T23:03:00Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1161,6 +1161,17 @@
       "url": "https://bangumi.org/tv_events/AmdQQwH70AM?overwrite_area=23",
       "note": "12/21(月)深夜26:50〜27:20。MAZZEL「BANQUET BANG」と未公開トークを放送。",
       "source": "テレ東・Gガイド番組表"
+    },
+    {
+      "id": "app-20261228-ntv-music-award-2026",
+      "short": "今年イチバン聴いた歌（MAZZEL／SP：RAN・SEITO・RYUKI・TAKUTO）",
+      "title": "日テレ系「発表！今年イチバン聴いた歌 ～年間ミュージックアワード2026～」（MAZZEL／SP：RAN・SEITO・RYUKI・TAKUTO）",
+      "media": "tv",
+      "station": "日本テレビ系",
+      "start": "2026-12-28T17:30:00+09:00",
+      "url": "https://www.ntv.co.jp/music-award/",
+      "note": "番組は17:30〜22:54。MAZZEL出演。マイケル・ジャクソンSPステージでは、RAN・SEITO・RYUKI・TAKUTOがTravis Japan、BE:FIRSTの選抜メンバーと共演。",
+      "source": "日本テレビ 番組公式"
     }
   ]
 }
