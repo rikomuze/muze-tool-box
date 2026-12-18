@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:32:23Z",
+  "updatedAt": "2026-12-18T12:50:43Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1183,6 +1183,17 @@
       "url": "https://www.tv-tokyo.co.jp/melodix_premium/sp2027/",
       "note": "MAZZEL出演。番組放送は1/3(日)23:45〜翌1:15。",
       "source": "テレ東・番組公式X"
+    },
+    {
+      "id": "app-20261223-muzeum-kumamoto-youtube-live",
+      "short": "MAZZEL 熊本ファンミ 一部YouTube生配信",
+      "title": "MAZZEL 2nd Fan Meeting -Play at the MUZEUM vol.2- 熊本公演 一部YouTube生配信",
+      "media": "stream",
+      "station": "MAZZEL公式YouTube",
+      "start": "2026-12-23T17:50:00+09:00",
+      "url": "https://www.youtube.com/@MAZZEL_official",
+      "note": "17:50頃から、熊本公演の一部をYouTubeで生配信。",
+      "source": "MAZZEL公式YouTube「まぜべやクリスマスパーティー2026」"
     }
   ]
 }
