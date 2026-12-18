@@ -354,7 +354,11 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
 </style><style>.members{display:block;color:var(--faded);font-size:11px;font-weight:500}.gName{line-height:1.35}.scrollGrid{max-height:58dvh}</style><style>:root{--action:#286258;--soft:#e7f1eb}
 .top .shareb{padding:6px 4px;color:var(--action);font-size:13px}
 #addBtn{min-height:44px;color:var(--action)}
-#soonBody .event em{color:var(--action);padding:6px 9px;background:var(--soft);border-radius:8px;font-weight:650}
+#soonBody .event em,#soonBody .event-check{color:var(--action);padding:6px 9px;background:var(--soft);border-radius:8px;font-weight:650}
+#soonBody .event.has-quick:after{display:none}
+#soonBody .event-name{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;font:inherit;overflow-wrap:anywhere;cursor:pointer}
+#soonBody .event-check{min-height:44px;white-space:nowrap;flex-shrink:0;font-size:12px;border:0;cursor:pointer}
+#soonBody .event-more{flex-shrink:0;padding:0 3px;min-height:44px;min-width:24px;background:none;border:0;color:var(--faded);font-size:20px;cursor:pointer}
 #soonBody .clock:not(.live){color:#924456}.card.urgent .stub b,.sub .cd.u{color:var(--pencil)}
 .tab[aria-selected=true],.tab[aria-selected=true] .n,.tab .n.hot{color:var(--action);background:none}.tab[aria-selected=true]{box-shadow:inset 0 -3px var(--action)}
 .act .pb:not(.ghost),.acts .pb:not(.ghost),.pb.berry{background:var(--action);border-color:var(--action);color:#fff}
@@ -624,13 +628,14 @@ function info(it){
   return{ph:"undecided",sub:"undecided"};
 }
 const FLOW={lottery:{yes:"応募する",no:"しない",did:"応募した",steps:["応募する","応募した","当落確認"]},entry:{yes:"応募する",no:"しない",did:"応募した",fin:"paid",steps:["応募する","応募した"]},buy:{yes:"買う",no:"買わない",did:"買った",fin:"paid",steps:["買う","買った"]},watch:{yes:"見る",no:"見ない",did:"見た",fin:"watched",steps:["見る","見た"]},listen:{yes:"聴く",no:"聴かない",did:"聴いた",fin:"watched",steps:["聴く","聴いた"]},pay:{yes:"払う",no:"払わない",did:"払った",fin:"paid",steps:["払う","払った"]}};
-const FLOWNAME={lottery:"抽選（当落あり）",entry:"全員もらえる",buy:"先着・購入",watch:"視聴",pay:"支払い"};
+const FLOWNAME={lottery:"抽選（当落あり）",entry:"全員もらえる",buy:"先着・購入",watch:"視聴",listen:"聴取",pay:"支払い"};
 const flowOf=it=>FLOW[it.flow]?it.flow:({stream:"watch",payment:"pay",goods:"buy"}[it.category]||"lottery");
 const isLot=it=>flowOf(it)==="lottery";
+const isAudio=it=>flowOf(it)==="listen"||it.media==="radio"||/聴き逃し|聴取|ラジコ|radiko|ラジオ|館内放送|音声配信|らじる|ポッドキャスト|podcast/i.test((it.short||"")+" "+(it.title||""));
 // 種類スタンプ。見る系（見逃し・聴き逃し・アーカイブ）・応募・購入（支払い含む）で色を分ける
 function kindOf(it){
   const f=flowOf(it),t=(it.short||"")+" "+(it.title||"");
-  if(f==="watch")return{c:"watch",l:/アーカイブ/.test(t)?"アーカイブ":/聴き逃し|ラジコ|radiko|ラジオ/i.test(t)?"聴き逃し":/見逃し|TVer|NHK ONE|配信期限/.test(t)?"見逃し":"視聴"};
+  if(f==="watch"||f==="listen")return{c:"watch",l:/アーカイブ/.test(t)?"アーカイブ":isAudio(it)?"聴き逃し":/見逃し|TVer|NHK ONE|配信期限/.test(t)?"見逃し":"視聴"};
   if(f==="buy")return{c:"buy",l:"購入"};
   if(f==="pay")return{c:"buy",l:"支払い"};
   return{c:"apply",l:"応募"};
@@ -639,7 +644,9 @@ function kindOf(it){
 const canCal=(it,i)=>!isNaN(ts(it.end))&&dueMs(it)>Date.now()&&i.ph!=="done"&&i.ph!=="pass";
 // ラジオの聴き逃し（radiko など）は「見る」ではなく「聴く」
 const FLOW_DOWNLOAD={yes:"DLする",no:"しない",did:"DLした",fin:"watched",steps:["DLする","DLした"]};
-const vb=it=>it.id==="touch-dl-campaign-reward-download-20261130"?FLOW_DOWNLOAD:flowOf(it)==="watch"&&kindOf(it).l==="聴き逃し"?FLOW.listen:FLOW[flowOf(it)];
+const vb=it=>it.id==="touch-dl-campaign-reward-download-20261130"?FLOW_DOWNLOAD:flowOf(it)==="watch"&&isAudio(it)?FLOW.listen:FLOW[flowOf(it)];
+const isReplay=it=>[FLOW.watch,FLOW.listen].includes(vb(it));
+const replayDone=it=>({l:vb(it).did,c:"",p:{status:"watched",decision:"yes"},m:"完了にしたよ"});
 function stepBar(it,i,big){
   const S=vb(it).steps.slice();let n=0;
   if(i.sub==="before"||i.sub==="missed")n=1;else if(i.sub==="applied")n=2;else if(["won","lost","fin"].includes(i.sub))n=S.length;
@@ -656,7 +663,7 @@ function look(it,i){ // [card class, stamp class, label]
 function actionsFor(it,i){ // [{label,cls,patch,msg}]
   const v=vb(it),fin=v.fin?{status:v.fin}:{status:"applied"};
   switch(i.sub){
-    case"undecided":return[{l:v.yes,c:"berry",p:{decision:"yes"},m:`「やること」に入れたよ`},{l:v.no,c:"ghost",p:{decision:"no",status:"skip"},m:`「しない」に移したよ`}];
+    case"undecided":return isReplay(it)?[{l:v.yes,c:"ghost",p:{decision:"yes"},m:`「やること」に入れたよ`},replayDone(it)]:[{l:v.yes,c:"berry",p:{decision:"yes"},m:`「やること」に入れたよ`},{l:v.no,c:"ghost",p:{decision:"no",status:"skip"},m:`「しない」に移したよ`}];
     case"before":return[{l:v.did,c:"",p:fin,m:v.fin?"完了にしたよ":"結果待ちにしたよ"}];
     case"missed":return[{l:v.did,c:"",p:fin,m:"記録したよ"},{l:"無理だった",c:"ghost",p:{status:"skip"},m:"終わったに移したよ"}];
     case"applied":return isLot(it)&&(!Number.isFinite(ts(it.resultAt))||Date.now()<ts(it.resultAt))?[]:[{l:"当落確認した",c:"",p:{status:"lost"},m:"当落確認済にしたよ"}];
@@ -946,15 +953,26 @@ function renderSoon(all){
   h.append(el("span",null,tomorrow?"あした":"きょう"),el("small",null,mdBoard(tomorrow?next:now)+"　"+set.length+"件"));group.append(h);
   let last="";
   for(const {a,time,show} of set){
-   const live=show&&isLive(a,now),key=live?"放送中":hm(time)+(show?" 開始":" まで"),btn=el("button","event"+(show?" air":""));
+   const live=show&&isLive(a,now),key=live?"放送中":hm(time)+(show?" 開始":" まで");
+   const quick=!show&&isReplay(a)&&!(ts(a.start)>now);
+   const btn=el(quick?"div":"button","event"+(show?" air":quick?" has-quick":""));
    if(last!==key){group.append(el("div",show?"clock live":"clock",show?key:key+"  ·  "+left(time).t));last=key}
    const name=titleParts(a);
    const streaming=show&&name.firstChild.textContent.endsWith("（生配信）");
    if(streaming)name.firstChild.textContent=name.firstChild.textContent.replace("（生配信）","");
    if(!show)name.firstChild.textContent=name.firstChild.textContent.replace(/\s+(見逃し|アーカイブ)$/,"");
    name.append(el("small",null,show?[a.station||MEDIA[a.media],streaming?"生配信":""].filter(Boolean).join(" · "):kindOf(a).l));
-   btn.append(name,show?badge(a):el("em",null,a._i.sub==="undecided"?vb(a).yes+"？":ts(a.start)>now?"開始前":vb(a).did+"？"));
-   btn.onclick=()=>show?openApp(a):openDetail(a);group.append(btn)
+   if(quick){
+    const open=()=>openDetail(a),title=el("button","event-name");title.type="button";title.append(name);title.onclick=open;title.setAttribute("aria-label",nameOf(a)+" の詳細");
+    const action=replayDone(a),check=el("button","event-check",action.l+"？");check.type="button";check.setAttribute("aria-label",nameOf(a)+" を"+action.l+"と記録");check.onclick=()=>save(a.id,action.p,snap(a),action.m);
+    const more=el("button","event-more","›");more.type="button";more.setAttribute("aria-label",nameOf(a)+" の詳細");more.onclick=open;
+    btn.append(title,check,more)
+   }else{
+    btn.type="button";
+    btn.append(name,show?badge(a):el("em",null,isReplay(a)&&ts(a.start)>now?"開始前":a._i.sub==="undecided"?vb(a).yes+"？":ts(a.start)>now?"開始前":vb(a).did+"？"));
+    btn.onclick=()=>show?openApp(a):openDetail(a)
+   }
+   group.append(btn)
   }body.append(group)
  }
 }
