@@ -1241,6 +1241,17 @@
       "url": "https://www.m-on.jp/program/detail/hits-on-drama-2026/",
       "note": "番組は20:30〜22:00。『再生のウズメ』主題歌、MAZZEL「Touch」のミュージックビデオを放送。",
       "source": "MUSIC ON! TV公式"
+    },
+    {
+      "id": "app-20270101-m-on-hits-on-drama-2026",
+      "short": "エムオン! ドラマ主題歌特集（MAZZEL）",
+      "title": "Hits ON! 最新ドラマ主題歌特集 -2026年総括編-（MAZZEL「Touch」MV）",
+      "media": "tv",
+      "station": "MUSIC ON! TV（エムオン!）",
+      "start": "2027-01-01T22:30:00+09:00",
+      "url": "https://www.m-on.jp/program/detail/hits-on-drama-2026/",
+      "note": "番組は22:30〜24:00。『再生のウズメ』主題歌、MAZZEL「Touch」のミュージックビデオを放送。",
+      "source": "MUSIC ON! TV公式"
     }
   ]
 }
