@@ -1033,13 +1033,20 @@ function drawPage(model,index,total,pic,now){
   rect(20,r.y+r.height-1,440,.8,"#e6ded7")
  }
  if(!page.length)text(240,274,"この期間の予定はありません",16,600,muted,"center");
- if(chart)text(20,532,"帯  対象期間　 ●  締め切り　 ›  翌週以降も継続　 開始日不明は期限のみ",11,600,rose);
+ if(chart)text(20,532,"帯  対象期間　 ●  締め切り　 ›  翌週以降も継続　 開始日不明は登録日から",11,600,rose);
 
  text(20,553,[model.due&&("締め切り更新 "+(dataDate?stampBoard(ts(dataDate)):"不明")),model.air&&("出演更新 "+(airUpdated?stampBoard(ts(airUpdated)):"不明"))].filter(Boolean).join("　"),11,500,muted);
  rect(20,565,440,1,"#e7dfd7");text(20,582,"非公式まとめ  ·  "+stampBoard(now)+" 作成（日本時間）",11,600,muted);text(459,582,index+" / "+total,12,700,rose,"right");return c
 }
+// ガントの線の始まり。受付開始がわからないものは、ボードに登録した日（addedAt）から引く。
+// 自分で追加したものは、idに入っている登録時刻を使う
+function barFrom(a){
+ const from=ts(a.start);if(Number.isFinite(from))return from;
+ const added=ts(a.addedAt);if(Number.isFinite(added))return added;
+ const own=a._custom&&/^my-([0-9a-z]{8})$/.exec(a.id);return own?parseInt(own[1],36):NaN
+}
 function chartPages(list,start,end){
- const rows=list.filter(a=>dueMs(a)>=start&&(!Number.isFinite(ts(a.start))||ts(a.start)<end)&&Number.isFinite(dueMs(a))).sort(by("end")).map(a=>({a,name:nameOf(a).replace(/（MAZZEL）$/,"").replace("LINE先行","\nLINE先行"),from:ts(a.start),until:dueMs(a),sub:(a.start&&ts(a.start)>=start?stampBoard(ts(a.start))+" 〜 ":"")+"〆 "+stampBoard(dueMs(a))}));
+ const rows=list.filter(a=>dueMs(a)>=start&&!(barFrom(a)>=end)&&Number.isFinite(dueMs(a))).sort(by("end")).map(a=>({a,name:nameOf(a).replace(/（MAZZEL）$/,"").replace("LINE先行","\nLINE先行"),from:barFrom(a),until:dueMs(a),sub:(a.start&&ts(a.start)>=start?stampBoard(ts(a.start))+" 〜 ":"")+"〆 "+stampBoard(dueMs(a))}));
  return layout(rows,true).map(page=>({page,start,end,chart:true,title:labels[2],due:true}))
 }
 function renderChart(all){
@@ -1051,10 +1058,10 @@ function renderChart(all){
  }
  if(!loaded){host.append(el("p",null,"読み込み中…"));return}
  if(!gotDue)host.append(el("p",null,"共通の締め切りを取得できませんでした"));
- const list=all.filter(a=>dueMs(a)>=start&&(!Number.isFinite(ts(a.start))||ts(a.start)<end)&&Number.isFinite(dueMs(a))).sort((a,b)=>dueMs(a)-dueMs(b));
+ const list=all.filter(a=>dueMs(a)>=start&&!(barFrom(a)>=end)&&Number.isFinite(dueMs(a))).sort((a,b)=>dueMs(a)-dueMs(b));
  const win=el("div","scrollGrid"),head=el("div","gRow gHead");
  win.style.setProperty("--days",n);
- host.append(el("strong","gDates",mdBoard(start)+" 〜 "+mdBoard(end-DAY)),el("p","gNote","縦線が締め切り。日付を押すとカレンダーを開きます。"),win);
+ host.append(el("strong","gDates",mdBoard(start)+" 〜 "+mdBoard(end-DAY)),el("p","gNote","縦線が締め切り。日付を押すとカレンダーを開きます。開始日がわからないものは、ボードに登録した日から線を引いています。"),win);
  head.append(el("b","gName","予定　"+list.length+"件"));
  const cols=[];
  for(let i=0;i<n;i++){
@@ -1066,7 +1073,7 @@ function renderChart(all){
  }
  win.append(head);
  for(const a of list){
-  const btn=el("button","gRow"),name=el("span","gName",parts(a)[0].replace(/\s+(見逃し|アーカイブ)$/,"")),until=dueMs(a),from=ts(a.start);
+  const btn=el("button","gRow"),name=el("span","gName",parts(a)[0].replace(/\s+(見逃し|アーカイブ)$/,"")),until=dueMs(a),from=barFrom(a);
   if(["watch","listen"].includes(flowOf(a)))btn.classList.add("replay");
   btn.setAttribute("aria-label",nameOf(a)+" 〆 "+stampBoard(until));
   name.append(el("small",null,(a._custom?"自分 · ":"")+(btn.classList.contains("replay")?kindOf(a).l+" ":"〆 ")+jst(until).m+"/"+jst(until).d+" "+hm(until)));
