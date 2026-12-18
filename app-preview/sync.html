@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://muze-toolbox-api.logical-bear-ishi.workers.dev; base-uri 'none'; form-action 'none'">
+<title>記録の同期｜MUZE TOOL BOX</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}
+body{max-width:540px;margin:auto;padding:16px 20px 54px;background:#f5f2eb;color:#302e29;font:15px/1.65 -apple-system,sans-serif;overflow-wrap:anywhere}
+h1{font:500 24px/1.5 "Yu Mincho",serif;margin:14px 0}
+a,dt,label,summary{color:#294c40;font-weight:600}
+p{font-size:14px}
+dl,details{border-top:1px solid #bdb9af;margin:18px 0}
+dt{margin-top:12px}
+dd{margin:0;font-variant-numeric:tabular-nums}
+button,a,summary{display:block;font:inherit;padding:11px 0;min-height:46px;cursor:pointer}
+button{background:none;color:#294c40;border:1px solid #294c40;width:100%;margin:8px 0;padding-inline:6px}
+.primary{background:#294c40;color:white}
+button:disabled{opacity:.55}
+input{background:white;width:100%;min-width:0;font-size:16px;padding:12px 8px;border:1px solid #aaa;border-radius:0}
+#keyrow{display:flex;margin:6px 0 12px}
+#toggle{width:5em;margin:0;flex-shrink:0}
+#message{color:#884128;white-space:pre-line}
+#back{display:inline-block}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<a href="./" id="back">← 統合版に戻る</a>
+<h1 id="title">記録の同期</h1>
+<p id="state"></p>
+<p>同じ記録を使う画面で、同じMUZE KEYを指定してください。交換ログやMUZE DAYのKEYは変更しません。</p>
+<label for="key">MUZE KEY</label>
+<div id="keyrow"><input type="password" id="key" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="MUZE-XXXX-XXXX-XXXX"><button id="toggle">表示</button></div>
+<p id="hint"></p>
+<button id="check" class="primary">クラウドと比較する</button>
+<p id="message" role="status">読み込み中…</p>
+<section id="preview" hidden>
+<dl><dt>この保存先</dt><dd id="local"></dd><dt>クラウド</dt><dd id="remote"></dd></dl>
+<p id="note"></p>
+<p>同期を有効にすると、この保存先にKEYを保存し、記録（街のキャラ画像や締め切りの個人メモを含む）を暗号化して送受信します。画面を開いたときや変更後に自動で確認します。</p>
+<div id="choices"></div>
+</section>
+<button id="stop" hidden>この保存先の自動同期をオフにする</button>
+<details id="history"><summary>同期前の記録を書き出す</summary>
+<p>この保存先に残した初回統合・競合時のコピーと、直近の自動反映前のコピーです。ファイルにKEYは含まれません。個人の記録が含まれるため、他の人に渡さないでください。</p>
+<div id="copies"></div></details>
+</main>
+<script src="./record-sync.js?v=1"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),api=window.MuzeRecords;
+const params=new URLSearchParams(location.search),t=params.get("tool")==="town"?"town":"deadline";
+const nameOfTool=t==="town"?"LITTLE TOWN":"締め切り";
+$("title").textContent=nameOfTool+"の同期";
+if(params.get("from")==="original"){
+ $("back").href=t==="town"?"../little-town/":"../deadline-board/";
+ $("back").textContent="← "+nameOfTool+"に戻る";
+}
+let pending=false;
+function tell(s){$("message").textContent=s}
+function reset(){$("preview").hidden=true;$("choices").replaceChildren();tell("")}
+function init(){
+ reset();
+ const saved=api.link(t),existing=localStorage.getItem("muze_tool_box_key_v1");
+ $("state").textContent=saved?"自動同期はオンです。":"自動同期はオフです。比較だけでは記録は変わりません。";
+ $("stop").hidden=!saved;
+ $("key").type="password";$("toggle").textContent="表示";
+ $("key").value=saved?.key||existing||"";
+ $("hint").textContent=saved?"同期中のKEYを入力済みです。":existing?"この保存先の共通KEYを入力済みです。別の保存先と同じか確認してください。":"普段使う交換ログの「同期・設定」からKEYをコピーして貼り付けてください。";
+}
+async function busy(fn){
+ if(pending)return;
+ pending=true;
+ const inputs=[...document.querySelectorAll("button,input")];
+ inputs.forEach(b=>b.disabled=true);
+ try{await fn()}catch(e){reset();tell(api.error(e)+" 再度比較してください。")}
+ finally{pending=false;inputs.forEach(b=>b.disabled=false)}
+}
+function option(p,choice,text){
+ const b=document.createElement("button");b.textContent=text;
+ b.onclick=()=>busy(async()=>{
+  const conflict=p.action==="conflict";
+  if(!confirm(text+"。"+(conflict?"変更前の記録をこの保存先にコピーします。":"")+"続けますか？"))return;
+  tell("同期しています…");
+  await api.apply(p,choice);
+  init();tell("同期しました。"+summaryAfter(p,choice));
+ });
+ $("choices").append(b);
+}
+function summaryAfter(p,c){
+ const data=c==="local"?api.merge(t,p.local,p.remote):c==="remote"?api.merge(t,p.remote,p.local):c==="receive"?p.remote:p.local;
+ return api.summary(t,data);
+}
+$("key").oninput=reset;
+$("toggle").onclick=()=>{
+ const show=$("key").type==="password";$("key").type=show?"text":"password";$("toggle").textContent=show?"隠す":"表示";
+};
+$("check").onclick=()=>busy(async()=>{
+ reset();tell("比較しています…");
+ const prior=api.link(t);
+ if(prior&&prior.key!==api.normalize($("key").value))throw Error("別のKEYを使う場合は、先に自動同期をオフにしてください。");
+ const p=await api.inspect(t,$("key").value);
+ $("preview").hidden=false;tell("");
+ $("local").textContent=api.summary(t,p.local);$("remote").textContent=api.summary(t,p.remote);
+ const note=$("note");
+ if(p.action==="empty"||p.action==="conflict"&&(!p.local||!p.remote)){
+  $("preview").hidden=true;tell("同期できる記録が見つかりません。元のアイコンとKEYを確認してください。");return;
+ }
+ if(p.action==="conflict"){
+  note.textContent=t==="town"?"タスク・キャラ・飾りをどちらから使うか選びます。達成履歴は両方を残し、同じタスクIDと日付は1回として数えます。別々に作った同名タスクは別の記録です。":"両方の記録をまとめます。同じ項目の設定や内容が異なる場合は選んだ側を使います。片方で削除した項目も戻ることがあります。";
+  for(const [c,label] of [["local","この保存先"],["remote","クラウド"]])option(p,c,label+"を優先して統合 ・ "+summaryAfter(p,c));
+ }else{
+  note.textContent=p.action==="same"?"同じ記録です。":p.action==="send"?"この保存先からクラウドへ送ります。":"クラウドからこの保存先に反映します。";
+  option(p,p.action,({send:"送信して同期",receive:"受信して同期",same:"このKEYで同期"})[p.action]);
+ }
+});
+$("stop").onclick=()=>{
+ if(confirm("この保存先の"+nameOfTool+"の同期を止めますか？ 端末とクラウドの記録は残ります。")){
+  api.stop(t);init();tell("同期をオフにしました。");
+ }
+};
+$("history").ontoggle=async()=>{
+ if(!$("history").open)return;
+ const out=$("copies");out.textContent="確認中…";
+ try{
+  const list=await api.copies(t);out.textContent=list.length?"":"まだコピーはありません。";
+  for(const item of list){
+   const button=document.createElement("button");
+   button.textContent=new Date(item.now).toLocaleString("ja-JP")+" "+(item.source==="local"?"端末":"クラウド")+" ・ "+api.summary(t,item.data);
+   button.onclick=()=>{
+    const exportedAt=new Date(item.now).toISOString();
+    const data=t==="town"?{...item.data,version:1,exportedAt}:{format:"muze-deadline-backup",version:1,exportedAt,data:item.data};
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+    a.download=t+"-"+item.source+"-"+item.now+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+   };
+   out.append(button);
+  }
+ }catch{out.textContent="コピーを確認できません。"}
+};
+window.addEventListener("pageshow",e=>{if(e.persisted&&!pending)init()});
+try{init()}catch{tell("同期の設定を確認できません。元の記録は変更していません。");$("check").disabled=true}
+</script></body></html>

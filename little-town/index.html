@@ -134,8 +134,9 @@
           <div class="history-bottom"><strong>UNLOCKS</strong><div class="milestones" id="milestones"></div></div>
         </div>
       </div>
-      <div class="backup-row"><button type="button" class="secondary" id="backupButton">記録を書き出す</button><label class="secondary upload" for="restoreFile">記録を読み込む<input id="restoreFile" type="file" accept="application/json,.json" hidden></label><span>データはこのブラウザに保存されます。端末間の同期はありません。</span></div>
+      <div class="backup-row"><button type="button" class="secondary" id="backupButton">記録を書き出す</button><label class="secondary upload" for="restoreFile">記録を読み込む<input id="restoreFile" type="file" accept="application/json,.json" hidden></label><span>データはこのブラウザに保存されます。同期は任意です。</span></div>
     </section>
+    <a data-record-link href="../app-preview/sync.html?tool=town&amp;from=original" style="display:block;min-height:44px;padding:12px 0;color:inherit;touch-action:manipulation">LITTLE TOWNの同期を設定 › <small data-sync-note="town"></small></a>
     <details class="howto"><summary>HOW TO USE <span>＋</span></summary><ol><li>「＋ タスクを追加する」から毎日のタスクを最大3つ設定します。</li><li>できた日は「できた！」を押します。各タスクは1日に1回記録できます。</li><li>達成が増えると街に木や建物が増えます。お休みしても街は減りません。</li><li>「HISTORY」で過去の達成日と継続記録を確認できます。別の端末で使う場合は記録を書き出し／読み込みしてください。</li><li>キャラクターは自分の画像に差し替えできます。</li></ol></details><footer><span>Design assets: <a href="https://kenney.nl/assets/sketch-town" target="_blank" rel="noopener noreferrer">Kenney Sketch Town (CC0)</a></span><a href="https://rikomuze.github.io/muze-tool-box/">MUZE TOOL BOX ↗</a></footer>
   </div>
 
@@ -152,7 +153,7 @@
       <div class="kicker">CHARACTER EDIT</div>
       <h2 id="avatarEditorTitle">キャラ画像を整える</h2>
       <div class="edit-preview"><canvas id="avatarEditCanvas" width="340" height="340" role="img" aria-label="キャラクターの切り抜きプレビュー"></canvas></div>
-      <p class="edit-help">背景が白や単色の画像におすすめ。複雑な背景は残ることがあります。画像は外部に送信されません。</p>
+      <p class="edit-help">背景が白や単色の画像におすすめ。複雑な背景は残ることがあります。同期を有効にするとキャラ画像も暗号化して送信されます。</p>
       <div class="edit-controls">
         <button type="button" class="secondary" id="removeBgButton">背景を消す</button>
         <label class="edit-threshold" for="bgStrength">切り抜きの強さ <output id="bgStrengthValue">45</output>
@@ -197,8 +198,9 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="winter.js?v=20261116-season1"></script>
-  <script src="app.js?v=20261121-time1" defer></script>
+  <script src="app.js?v=20261218-sync" defer></script>
   <script src="postcard.js?v=20261121-moon1" defer></script>
   <script src="notice.js?v=20261116-notice1" defer></script>
+  <script src="../app-preview/record-sync.js?v=1" data-watch="town" defer></script>
 </body>
 </html>

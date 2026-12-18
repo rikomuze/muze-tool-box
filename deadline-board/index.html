@@ -364,9 +364,10 @@ details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--faded)
 
 <footer class="foot">
   <a class="home" href="https://rikomuze.github.io/muze-tool-box/">← ホームに戻る</a>
-  <p>応募するかどうか・応募済みなどの記録は、この端末のブラウザにだけ保存されます。</p>
+  <p>応募するかどうか・応募済みなどの記録は、同期を有効にするまで、この端末のブラウザにだけ保存されます。</p>
   <p>MAZZELの締め切りを整理する非公式ファンメイドツールです。BMSG・MAZZEL公式とは関係ありません。日時は公式の告知をもとにしていますが、変わることがあるので応募前に必ず公式ページを確認してね。</p>
   <p id="dataDate"></p>
+  <a class="home" data-record-link href="../app-preview/sync.html?tool=deadline&amp;from=original" style="display:block;min-height:44px;touch-action:manipulation">締め切りの同期を設定 › <small data-sync-note="deadline"></small></a>
   <a class="home" href="../app-preview/board-export.html" style="min-height:44px;touch-action:manipulation">記録を書き出す</a>
 </footer>
 
@@ -465,7 +466,7 @@ const WD=["日","月","火","水","木","金","土"],DAY=864e5;
 const KEY="muze-deadline-board:v1";
 let catalog=[],appearances=[],store={state:{},custom:[]},items=[],loaded=false,dataDate="";
 function loadStore(){try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(!v||typeof v!=="object"||Array.isArray(v)||v.state!=null&&(typeof v.state!=="object"||Array.isArray(v.state))||v.custom!=null&&!Array.isArray(v.custom))return false;store={state:v.state||{},custom:v.custom||[]};return true}catch(e){return false}}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));return true}catch(e){return false}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));window.dispatchEvent(new CustomEvent("muze-record-saved",{detail:"deadline"}));return true}catch(e){return false}}
 function rebuild(){items=catalog.map(c=>({...c,...(store.state[c.id]||{})})).concat(store.custom.map(c=>({...c,_custom:true})))}
 let view="cal",tab="go",filter="all",calY=0,calM=0,selDay="",userTab=false;
 let mode="paste",editing=null,candidates=[];
@@ -1235,5 +1236,6 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncPerson
 })();
 </script>
 
+<script src="../app-preview/record-sync.js?v=1" data-watch="deadline" defer></script>
 </body>
 </html>
