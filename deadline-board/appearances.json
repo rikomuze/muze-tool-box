@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:50:43Z",
+  "updatedAt": "2026-12-18T22:06:16Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1194,6 +1194,53 @@
       "url": "https://www.youtube.com/@MAZZEL_official",
       "note": "17:50頃から、熊本公演の一部をYouTubeで生配信。",
       "source": "MAZZEL公式YouTube「まぜべやクリスマスパーティー2026」"
+    },
+    {
+      "id": "app-20261223-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-23T12:50:00+09:00",
+      "airEnd": "2026-12-23T13:00:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14305137?play=auto",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "radiko当該回"
+    },
+    {
+      "id": "app-20261224-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-24T16:50:00+09:00",
+      "airEnd": "2026-12-24T17:00:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14305177?play=auto",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "radiko当該回"
+    },
+    {
+      "id": "app-20261225-mimi-jisyushitsu-kairyu",
+      "short": "耳の自習室 チャージタイム（KAIRYU）",
+      "title": "radiko 耳の自習室「チャージタイム」KAIRYU（リピート配信）",
+      "media": "radio",
+      "station": "radiko 耳の自習室",
+      "start": "2026-12-25T20:50:00+09:00",
+      "airEnd": "2026-12-25T21:00:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14305217?play=auto",
+      "note": "KAIRYUの応援メッセージと応援ソングを紹介。",
+      "source": "radiko当該回"
+    },
+    {
+      "id": "app-20261226-m-on-hits-on-drama-2026",
+      "short": "エムオン! ドラマ主題歌特集（MAZZEL）",
+      "title": "Hits ON! 最新ドラマ主題歌特集 -2026年総括編-（MAZZEL「Touch」MV）",
+      "media": "tv",
+      "station": "MUSIC ON! TV（エムオン!）",
+      "start": "2026-12-26T20:30:00+09:00",
+      "url": "https://www.m-on.jp/program/detail/hits-on-drama-2026/",
+      "note": "番組は20:30〜22:00。『再生のウズメ』主題歌、MAZZEL「Touch」のミュージックビデオを放送。",
+      "source": "MUSIC ON! TV公式"
     }
   ]
 }
