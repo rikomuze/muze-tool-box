@@ -380,7 +380,18 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
 #portrait .portrait-settings p{margin:0 0 10px;line-height:1.5}
 #portrait .portrait-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #portrait #upload{flex:1 1 180px;min-width:0;max-width:100%;margin:0;font-size:14px}
-#portrait #removePic{flex:0 0 auto;white-space:nowrap;font-size:13px}
+#portrait #removePic,#portrait #editPic{flex:0 0 auto;white-space:nowrap;font-size:13px}
+#portraitDlg .sheet{gap:10px}
+#portraitDlg .edit-preview{display:flex;align-items:center;justify-content:center;min-height:140px;max-height:34dvh;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:repeating-conic-gradient(#e9e4de 0% 25%,#fff 0% 50%) 0 0/18px 18px}
+#portraitDlg canvas{display:block;width:auto;height:auto;max-width:100%;max-height:32dvh;object-fit:contain}
+#portraitDlg .edit-controls{display:flex;flex-wrap:wrap;gap:8px}
+#portraitDlg .edit-controls button{flex:1 1 auto;min-height:44px;padding:0 12px;background:var(--paper);border:1px solid var(--line2);border-radius:9px;color:var(--pencil);font-weight:650;font-size:13px;cursor:pointer}
+#portraitDlg .edit-controls #picRemoveBg{background:var(--soft);color:var(--action);border-color:transparent}
+#portraitDlg .edit-strength{flex:1 0 100%;gap:2px;padding:2px 0;color:var(--pencil);font-size:13px}
+#portraitDlg .edit-strength input{width:100%;margin:0;min-height:44px;accent-color:var(--action);touch-action:pan-y}
+#portraitDlg .edit-strength output{font-variant-numeric:tabular-nums}
+#portraitDlg .edit-help,#portraitDlg .edit-msg{margin:0;font-size:12px;line-height:1.5;color:var(--faded)}
+#portraitDlg button:disabled{opacity:.45}
 #picMsg:not(:empty){margin-top:8px;color:var(--faded);font-size:12px}
 #shareDlg .share-text{display:flex;flex-direction:column;gap:6px}
 #shareDlg #shareX2{min-height:44px;font-weight:600}
@@ -408,7 +419,8 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
         <p>このブラウザに保存し、今日のひとことと共有画像に表示します。</p>
         <div class="portrait-controls">
           <input type="file" accept="image/png,image/jpeg,image/webp" id="upload" aria-label="キャラ画像を選ぶ">
-          <button type="button" id="removePic">画像を外す</button>
+          <button type="button" id="editPic" hidden>透過・編集</button>
+          <button type="button" id="removePic" hidden>画像を外す</button>
         </div>
         <div id="picMsg" role="status"></div>
       </div>
@@ -469,6 +481,24 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
   <div class="grab"></div>
   <button type="button" class="x" id="detailX" aria-label="閉じる">✕</button>
   <div class="sheet" id="detailBody"></div>
+</dialog>
+
+<dialog id="portraitDlg" aria-labelledby="portraitH">
+  <div class="grab"></div>
+  <button type="button" class="x" id="portraitX" aria-label="閉じる">✕</button>
+  <div class="sheet">
+    <h3 id="portraitH">キャラ画像を整える</h3>
+    <div class="edit-preview"><canvas id="picPreview" width="1" height="1" role="img" aria-label="キャラ画像の透過プレビュー"></canvas></div>
+    <p class="edit-help">白や単色の背景におすすめ。複雑な背景は残ることがあります。</p>
+    <div class="edit-controls">
+      <button type="button" id="picRemoveBg">背景を消す</button>
+      <label class="edit-strength" for="picStrength"><span>切り抜きの強さ <output id="picStrengthValue" for="picStrength">45</output></span><input type="range" id="picStrength" min="15" max="105" step="5" value="45"></label>
+      <button type="button" id="picTrim">余白を整える</button>
+      <button type="button" id="picUndo">元画像に戻す</button>
+    </div>
+    <p id="picEditMsg" class="edit-msg" role="status" hidden></p>
+    <div class="acts"><button type="button" class="pb ghost" id="picCancel">キャンセル</button><button type="button" class="pb" id="picSave">この画像で保存</button></div>
+  </div>
 </dialog>
 
 <dialog id="shareDlg" aria-labelledby="shareH">
@@ -1203,19 +1233,79 @@ async function shareNative(){
  try{await navigator.share({files})}catch(e){if(e.name!=="AbortError")$("shareMsg").textContent="共有できませんでした。画像を個別に保存してください"}
 }
 function saveShare(){for(const link of $("previews").querySelectorAll("a"))link.click();if(files.length>1)$("shareMsg").textContent="一括保存できない場合は各画像の下から保存してください"}
-let picChange=0;
-async function loadPic(src,save){
+let picChange=0,picOriginal=null,picCurrent=null,picRemoved=false,picTrimmed=false,picSaving=false;
+function picCanvasCopy(source){
+ const c=el("canvas"),w=source.naturalWidth||source.width,h=source.naturalHeight||source.height,scale=Math.min(1,512/Math.max(w,h));
+ c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));c.getContext("2d").drawImage(source,0,0,c.width,c.height);return c
+}
+// LITTLE TOWNと同じ、外周とつながった背景色だけを消す処理。内部の同色は残す。
+function removeFlatBackground(source,threshold){
+ const c=picCanvasCopy(source),cx=c.getContext('2d',{willReadFrequently:true});
+ const image=cx.getImageData(0,0,c.width,c.height),data=image.data,w=c.width,h=c.height;
+ const cornerPoints=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]];
+ const corners=cornerPoints.map(([x,y])=>{const i=(y*w+x)*4;return [data[i],data[i+1],data[i+2],data[i+3]]}).filter(p=>p[3]>80);
+ if(!corners.length)return c;
+ // もっとも頻出する隅の色を背景とみなす。
+ let best=corners[0],bestVotes=-1;for(const a of corners){const votes=corners.filter(b=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2<4200).length;if(votes>bestVotes){best=a;bestVotes=votes}}
+ const validCorners=corners.filter(a=>(a[0]-best[0])**2+(a[1]-best[1])**2+(a[2]-best[2])**2<4200);
+ const bg=[0,0,0];validCorners.forEach(v=>{bg[0]+=v[0];bg[1]+=v[1];bg[2]+=v[2]});for(let n=0;n<3;n++)bg[n]/=validCorners.length;
+ const thr2=threshold*threshold*3,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0;
+ function similar(p){const i=p*4;if(data[i+3]<16)return true;const dr=data[i]-bg[0],dg=data[i+1]-bg[1],db=data[i+2]-bg[2];return dr*dr+dg*dg+db*db<=thr2}
+ function seed(p){if(!seen[p]&&similar(p)){seen[p]=1;queue[tail++]=p}}
+ for(let x=0;x<w;x++){seed(x);seed((h-1)*w+x)}
+ for(let y=0;y<h;y++){seed(y*w);seed(y*w+w-1)}
+ while(head<tail){const p=queue[head++],x=p%w,y=(p-x)/w,i=p*4;data[i+3]=0;
+  if(x>0)seed(p-1);if(x<w-1)seed(p+1);if(y>0)seed(p-w);if(y<h-1)seed(p+w)}
+ cx.putImageData(image,0,0);return c
+}
+function trimTransparent(source){
+ const cx=source.getContext('2d',{willReadFrequently:true}),w=source.width,h=source.height,pixels=cx.getImageData(0,0,w,h).data;let minX=w,minY=h,maxX=-1,maxY=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(pixels[(y*w+x)*4+3]>14){minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}}
+ if(maxX<minX)return picCanvasCopy(source);
+ const margin=Math.max(4,Math.round(Math.max(maxX-minX+1,maxY-minY+1)*.05));
+ const x=Math.max(0,minX-margin),y=Math.max(0,minY-margin),right=Math.min(w,maxX+margin+1),bottom=Math.min(h,maxY+margin+1);
+ const out=document.createElement('canvas');out.width=right-x;out.height=bottom-y;
+ out.getContext('2d').drawImage(source,x,y,out.width,out.height,0,0,out.width,out.height);return out
+}
+
+function showPicPreview(){
+ const c=$("picPreview");c.width=picCurrent.width;c.height=picCurrent.height;c.getContext("2d").drawImage(picCurrent,0,0)
+}
+function editPicMessage(text){const node=$("picEditMsg");node.textContent=text;node.hidden=!text}
+function refreshPicEdit(){
+ if(!picOriginal)return;
+ picCurrent=picRemoved?removeFlatBackground(picOriginal,Number($("picStrength").value)):picCanvasCopy(picOriginal);
+ if(picTrimmed)picCurrent=trimTransparent(picCurrent);
+ showPicPreview();editPicMessage("")
+}
+function openPicEditor(source){
+ picOriginal=picCanvasCopy(source);picCurrent=picCanvasCopy(picOriginal);picRemoved=picTrimmed=picSaving=false;
+ $("picStrength").value=$("picStrengthValue").value="45";$("picSave").disabled=false;editPicMessage("");showPicPreview();
+ if(!$("portraitDlg").open)$("portraitDlg").showModal();lockPage();$("portraitDlg").querySelector(".sheet").scrollTop=0
+}
+function updatePicButtons(){$("editPic").hidden=$("removePic").hidden=!portrait}
+function setPortrait(img,message){img.alt="";portrait=img;updatePicButtons();$("picMsg").textContent=message;render();if($("shareDlg").open)paintShare()}
+async function loadPic(src){
  const seq=++picChange;
+ try{const img=new Image();img.src=src;await img.decode();if(seq===picChange)setPortrait(img,"画像を設定しました")}
+ catch(e){if(seq===picChange)$("picMsg").textContent="画像を読み込めませんでした"}
+}
+async function selectPic(file){
+ const seq=++picChange,url=URL.createObjectURL(file);
+ try{const img=new Image();img.src=url;await img.decode();if(seq===picChange)openPicEditor(img)}
+ catch(e){if(seq===picChange)$("picMsg").textContent="画像を読み込めません。小さなPNGかJPEGをお試しください"}
+ finally{URL.revokeObjectURL(url)}
+}
+async function savePicEdit(){
+ if(!picCurrent||picSaving)return;
+ const seq=++picChange;picSaving=true;$("picSave").disabled=true;
  try{
-  let img=new Image();img.src=src;await img.decode();
-  if(save){
-   const c=el("canvas"),scale=Math.min(1,512/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-   img=new Image();img.src=c.toDataURL();await img.decode()
-  }
-  if(seq!==picChange)return;
-  if(save)localStorage.setItem(picKey,img.src);
-  img.alt="";portrait=img;$("picMsg").textContent="画像を設定しました";render();if($("shareDlg").open)paintShare()
- }catch(e){$("picMsg").textContent="画像を読み込めません。小さなPNGかJPEGをお試しください"}
+  // PNGで保存して透過を維持する。保存に成功するまでは元の設定に触れない。
+  const src=picCurrent.toDataURL("image/png"),img=new Image();img.src=src;await img.decode();
+  if(seq!==picChange||!$("portraitDlg").open)return;
+  localStorage.setItem(picKey,src);setPortrait(img,"画像を設定しました");$("portraitDlg").close()
+ }catch(e){if(seq===picChange)editPicMessage("画像を保存できませんでした。元の設定は変更していません。")}
+ finally{if(seq===picChange){picSaving=false;$("picSave").disabled=false}}
 }
 function initBoard(){
  $("vChart").onclick=()=>{offsetDays=view==="cal"?Math.round((ts(selDay)-dayStart(Date.now()))/DAY):0;view="chart";remember();render();scrollTo(0,0)};
@@ -1225,10 +1315,19 @@ function initBoard(){
  $("upload").onchange=async e=>{
   const file=e.target.files[0];if(!file)return;e.target.value="";
   if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>16000000){$("picMsg").textContent="16MB以下のPNG・JPEG・WebPを選んでください";return}
-  const url=URL.createObjectURL(file);try{await loadPic(url,true)}finally{URL.revokeObjectURL(url)}
+  await selectPic(file)
  };
- $("removePic").onclick=()=>{picChange++;portrait=null;try{localStorage.removeItem(picKey)}catch{}$("picMsg").textContent="画像を外しました";render();if($("shareDlg").open)paintShare()};
- try{const src=localStorage.getItem(picKey);if(src?.startsWith("data:image/png;base64,"))loadPic(src,false)}catch{}
+ $("editPic").onclick=()=>{if(portrait){picChange++;openPicEditor(portrait)}};
+ $("removePic").onclick=()=>{picChange++;try{localStorage.removeItem(picKey)}catch(e){$("picMsg").textContent="画像を外せませんでした";return}portrait=null;updatePicButtons();$("picMsg").textContent="画像を外しました";render();if($("shareDlg").open)paintShare()};
+ $("picRemoveBg").onclick=()=>{picRemoved=true;refreshPicEdit()};
+ $("picStrength").oninput=e=>{$("picStrengthValue").value=e.target.value;if(picRemoved)refreshPicEdit()};
+ $("picTrim").onclick=()=>{picTrimmed=true;refreshPicEdit()};
+ $("picUndo").onclick=()=>{picRemoved=picTrimmed=false;refreshPicEdit()};
+ $("picSave").onclick=savePicEdit;
+ $("picCancel").onclick=$("portraitX").onclick=()=>$("portraitDlg").close();
+ $("portraitDlg").addEventListener("click",e=>{if(e.target===$("portraitDlg"))$("portraitDlg").close()});
+ $("portraitDlg").addEventListener("close",()=>{picChange++;picOriginal=picCurrent=null;picSaving=false;$("picSave").disabled=false});
+ try{const src=localStorage.getItem(picKey);if(src?.startsWith("data:image/png;base64,"))loadPic(src)}catch{}
 }
 
 function openApp(a){openId="app:"+a.id;fillApp(a);if(!$("detail").open)$("detail").showModal();lockPage()}
@@ -1339,7 +1438,7 @@ function lockPage(){
   document.body.style.width="100%";
 }
 function unlockPage(){
-  if($("detail").open||$("dlg").open)return;
+  if($("detail").open||$("dlg").open||$("shareDlg").open||$("portraitDlg").open)return;
   if(!("lock" in document.body.dataset))return;
   const y=+document.body.dataset.lock||0;
   document.documentElement.classList.remove("modal-open");
@@ -1443,6 +1542,7 @@ function bindSheetSwipe(dialog){
   bindSheetSwipe($("detail"));
   bindSheetSwipe($("dlg"));
   bindSheetSwipe($("shareDlg"));
+  bindSheetSwipe($("portraitDlg"));
   render();setInterval(render,60e3);
 })();
 (async()=>{
