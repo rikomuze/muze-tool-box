@@ -45,7 +45,16 @@ a,.view-main summary{color:var(--muted)}
  .apply-cell .status-box{gap:4px;flex-wrap:wrap;min-width:0}
  .tags{font-size:12px}
 }
-</style></head>
+</style><style>
+/* A restrained dusty-rose accent, without changing layout or behavior. */
+:root{--accent-rose:#80485c;--accent-wash:#f3e4e9;--accent-line:#e0c7d0}
+.brand:before{background:#d6aebc}
+.tab[aria-pressed=true]{background:var(--accent-wash);color:var(--accent-rose)}
+.status.open{color:var(--accent-rose)}
+.planbar{border-color:var(--accent-line)}
+.wish[aria-pressed=true]{color:var(--accent-rose)}
+</style>
+</head>
 <body>
 <main>
 
