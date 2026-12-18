@@ -93,27 +93,27 @@ function statusText(e){const s=enrollment(e);const label=s.kind==="soon"?fmt(s.w
 function artistText(e){const names=e.artists.replace(/（[^）]*）$/,"").split("、");return '<div class="cell-artists">'+names.map(n=>'<span class="artist">'+escapeText(n)+'</span>').join("")+'</div>'+sub(compact[e.id].artistNote)}
 const comparisons={
  compare:[
-  ["出演日",dateText],["チケット代",priceText],["場所",e=>primary(e.place)+sub(e.venue)],
-  ["持ち時間（参考）",timeText],["イベントの特徴",e=>txt(compact[e.id].type)],
+  ["出演日",dateText],["料金",priceText],["場所",e=>primary(e.place)+sub(e.venue)],
+  ["持ち時間（参考）",timeText],["特徴",e=>txt(compact[e.id].type)],
   ["屋内・野外",e=>txt(compact[e.id].env)],["観覧方式",e=>txt(compact[e.id].seat)],
   ["前方エリア",e=>txt(compact[e.id].front)],["申込受付",statusText]
  ],
  view:[
   ["屋内・野外",e=>txt(e.environment)],["観覧方式",e=>txt(e.seat)],["前方エリア",e=>txt(e.front)],
   ["持ち時間（参考）",timeText],["イベント全体",e=>txt(e.hours)],["施設規模",e=>txt(compact[e.id].size)],
-  ["会場",e=>txt(e.venue)],["イベントの特徴",e=>txt(e.feature)]
+  ["会場",e=>txt(e.venue)],["特徴",e=>txt(e.feature)]
  ],
  artists:[["共演者",artistText]],
  detail:[
-  ["料金",e=>txt(e.priceNote)],["年齢別・割引",e=>txt(e.discount)],
-  ["再入場",e=>txt(e.reentry)],["公式リセール",e=>txt(e.resale)],
+  ["料金",e=>txt(e.priceNote)],["年齢・割引",e=>txt(e.discount)],
+  ["再入場",e=>txt(e.reentry)],["リセール",e=>txt(e.resale)],
   ["撮影",e=>txt(e.recording)],["ペンライト",e=>txt(e.lights)],["配信",e=>txt(e.stream)],["申込受付",statusText],
   ["受付方法",e=>txt(enrollment(e).w?.short||"未発表")]
  ]
 };
 function matrix(list){
  const note=mode==="compare"?"※ 持ち時間は公式発表ではなく参考目安。料金は手数料別。":mode==="view"?"※ 持ち時間は参考目安。施設規模は販売席数とは異なります。":mode==="artists"?"※ D.U.N.K.は開催期間全体の出演者です。":"";
- return '<p class="table-hint" id="tableHint" hidden>左右にスワイプして比較</p><div class="table-scroll" tabindex="0" role="region" aria-label="公演比較表（横スクロール可能）" style="--event-count:'+list.length+'"><table class="comparison"><caption class="sr-only">公演の比較</caption><colgroup><col class="label-col">'+list.map(()=>'<col>').join("")+'</colgroup><thead><tr><th scope="col" class="row-label">公演</th>'+list.map(e=>'<th scope="col"><span class="col-title">'+escapeText(e.name)+'</span><button type="button" class="wish" data-wish="'+e.id+'" aria-pressed="false" aria-label="'+escapeText(e.name)+'：行きたい"><span class="wish-icon" aria-hidden="true">♡</span><span>行きたい</span></button></th>').join("")+'</tr></thead><tbody>'+comparisons[mode].map(([label,fn])=>'<tr><th scope="row" class="row-label">'+escapeText(label)+'</th>'+list.map(e=>'<td>'+fn(e)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(note?'<p class="reference-note">'+note+'</p>':"");
+ return '<p class="table-hint" id="tableHint" hidden>左右にスワイプして比較</p><div class="table-scroll" tabindex="0" role="region" aria-label="公演比較表（横スクロール可能）" style="--event-count:'+list.length+'"><table class="comparison"><caption class="sr-only">公演の比較</caption><colgroup><col class="label-col">'+list.map(()=>'<col>').join("")+'</colgroup><thead><tr><th scope="col" class="row-label">公演</th>'+list.map(e=>'<th scope="col"><span class="col-title">'+escapeText(e.name)+'</span><button type="button" class="wish" data-wish="'+e.id+'" aria-pressed="false" aria-label="'+escapeText(e.name)+'：行きたい"><span class="wish-icon" aria-hidden="true">♡</span><span>行きたい</span></button></th>').join("")+'</tr></thead><tbody>'+comparisons[mode].map(([label,fn])=>'<tr><th scope="row" class="row-label">'+(label==="持ち時間（参考）"?"持ち時間"+sub("（参考）"):escapeText(label))+'</th>'+list.map(e=>'<td>'+fn(e)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+(note?'<p class="reference-note">'+note+'</p>':"");
 }
 function updateTableHint(){const scroller=$("results").querySelector(".table-scroll"),hint=$("tableHint");if(scroller&&hint)hint.hidden=scroller.scrollWidth<=scroller.clientWidth+1}
 function render(){const old=$("results").querySelector(".table-scroll"),scroll=old?.scrollLeft||0;const list=rows(),total=available().length;$("count").textContent=list.length+"公演を比較中";$("filterCount").textContent=list.length+"/"+total+"公演";$("all").disabled=available().every(e=>selected.has(e.id));$("none").disabled=!available().some(e=>selected.has(e.id));$("results").innerHTML=!list.length?'<div class="paper empty">'+(available().length?"比較する公演を選択してください。":"受付情報のある公演はありません。受付終了も表示できます。")+'</div>':matrix(list);const scroller=$("results").querySelector(".table-scroll");if(scroller)scroller.scrollLeft=scroll;updateTableHint()}
