@@ -337,7 +337,21 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
 #timeline details{margin-bottom:20px}
 .event .ttl{letter-spacing:0}
 #soonBody .clock.live{color:#307564}
-</style></head>
+</style><style>#brief span{display:block;line-height:1.65}#brief b{line-height:1.55}
+.event:before{display:none}.event{padding-inline:0}
+.arow,.shows .arow{grid-template-columns:58px minmax(0,1fr) auto 8px;padding:12px 0;gap:6px;border-top:1px solid var(--line)}
+.shows-box{box-shadow:none}.arow>*{grid-row:1!important;grid-column:auto!important}
+.channel{font-size:11px;display:inline-flex;align-items:center;gap:3px;font-weight:700;color:#326c62;white-space:nowrap}
+.channel[data-kind="地上波"]{color:#a73857}.channel[data-kind="ラジオ"]{color:#735199}.channel[data-kind="CS"]{color:#275e99}.channel[data-kind="BS"]{color:#845020}
+.cal{box-shadow:none}.cal-head{border:0}.cal-head .today-b{border:none;color:var(--berryInk);font-size:14px}
+.cal .day{min-height:42px}.day.hasDue:after{content:"";width:14px;height:2px;background:var(--berryInk)}.cal .day.sel .dn{background:var(--berryInk);box-shadow:none}
+#timeline{min-width:0;max-width:100%}.gDates{display:block;margin:18px 0 5px}.gNote{font-size:12px;color:var(--faded);margin:0 0 12px}
+.scrollGrid{overflow:auto;max-height:68vh;--title:clamp(114px,36vw,176px);overscroll-behavior-x:contain}
+.gRow{display:grid;grid-template-columns:var(--title) repeat(var(--days),minmax(24px,1fr));min-width:calc(var(--title) + var(--days)*24px);width:100%;text-align:left;border:0;background:var(--desk);padding:0;font:inherit;color:var(--pencil);border-bottom:1px solid #e8ded7;--fill:#f3c4cf;--cap:#b73960}
+.gRow.replay{--fill:#bde1d6;--cap:#307564}.gRow .sat{background:#ecf3fa}.gRow .sun,.gRow .now{background:#fff0ed}.gHead{position:sticky;top:0;z-index:3;font-weight:bold;font-size:13px}.gHead>span:not(.gName){text-align:center;padding-block:5px}.gHead small{display:block}.gHead .now{color:var(--berryInk)}
+.gName{position:sticky;left:0;z-index:1;background:var(--desk);padding:10px 7px 10px 0;overflow-wrap:anywhere;font-weight:650;font-size:13px;line-height:1.45}.gName small{display:block;color:var(--cap);font-size:11px;margin-top:4px}
+.gCell{position:relative;box-shadow:inset 1px 0 #e9dfd7}.bar:before,.ends:after{content:"";position:absolute;top:50%;transform:translateY(-50%)}.bar:before{background:var(--fill);height:11px;inset-inline:0}.bar.ends:before{right:50%}.ends:after{left:calc(50% - 2px);width:4px;height:19px;border-radius:3px;background:var(--cap)}
+</style><style>.members{display:block;color:var(--faded);font-size:11px;font-weight:500}.gName{line-height:1.35}.scrollGrid{max-height:58dvh}</style></head>
 <body>
 <div class="wrap">
   <header class="top">
@@ -364,12 +378,7 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
           <button class="today-b" id="todayBtn" type="button">今日</button>
           <button class="nav" id="nextM" type="button" aria-label="次の月">›</button>
         </div>
-        <div class="legend">
-          <span><i class="dot d-go"></i>やること</span>
-          <span><i class="dot d-undecided"></i>未定</span>
-          <span><i class="dot d-wait d-result"></i>当落</span>
-        </div>
-        <div class="grid" id="calGrid"></div>
+                <div class="grid" id="calGrid"></div>
       </div>
       <div class="daylist" id="dayList"></div>
     </div>
@@ -772,7 +781,7 @@ function renderCal(all){
     if(j.m!==calM)b.classList.add("out");if(j.wi===0)b.classList.add("sun");if(j.wi===6)b.classList.add("sat");
     if(k===todayK)b.classList.add("today");if(k===selDay)b.classList.add("sel");
     b.setAttribute("aria-label",`${j.m}月${j.d}日 ${evs.length?evs.length+"件":"なし"}`);
-    b.append(el("span","dn",String(j.d)));const d=el("span","dots");evs.slice(0,4).forEach(e=>d.append(el("i","dot "+e.cls)));b.append(d);
+    b.append(el("span","dn",String(j.d)));if(evs.length)b.classList.add("hasDue");
     b.onclick=()=>{selDay=k;render()};g.append(b);
   }
   const dl=$("dayList");dl.textContent="";const sj=jst(ts(selDay));
@@ -806,7 +815,7 @@ function renderNext(all){
     if(out)b.append(document.createTextNode("当落出たよ "),el("b",null,nameOf(res)),document.createTextNode(" 確認した？"));
     else b.append(document.createTextNode("次の当落 "),el("b",null,md(res.resultAt)),document.createTextNode(` ${nameOf(res)}`));
     b.onclick=()=>openDetail(res);nu.append(b)}
-  nu.hidden=!nu.childNodes.length||view==="cal";
+  nu.hidden=!nu.childNodes.length||view!=="list";
 }
 
 /* 出演：appearances.json。start=開始、airEnd=放送の終わり（ないものは放送中の表示をしない） */
@@ -825,21 +834,56 @@ function soonApps(now){
   return appearances.filter(a=>!isLive(a,now)&&ts(a.start)>now&&ts(a.start)<lim).sort(by("start"));
 }
 function dayHead(ms,now){const j=jst(ms);return`${dayWord(ms,now)} ${j.m}/${j.d}(${j.w})`}
+function channel(a){
+ const st=a.station||"";
+ if(a.media==="radio")return "ラジオ";
+ if(a.media==="stream")return "配信";
+ if(/WOWOW|^BS|ＢＳ/i.test(st))return "BS";
+ if(/CS|ＣＳ|MTV|フジテレビ(ONE|TWO|NEXT)|TBSチャンネル|テレ朝チャンネル|ミュージック・ジャパンTV|MUSIC ON|スペースシャワー/i.test(st))return "CS";
+ return a.media==="tv"&&/総合|Eテレ|日本テレビ|日テレ|テレ東|テレビ東京|朝日|フジテレビ|TBS|東海テレビ|ローカル|読売テレビ|毎日放送|関西テレビ/.test(st)?"地上波":MEDIA[a.media]||"出演"
+}
+function badge(a){
+ const k=channel(a),b=el("span","channel",k);b.dataset.kind=k;
+ const path={"ラジオ":"M4 8l15-6M3 8h18v12H3zM6 11h6M6 15h3M19 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0","配信":"M3 4h18v16H3zM10 8l6 4-6 4z","地上波":"M2 6h20v13H2zM8 2l4 4 4-4M8 22h8"}[k]||"M4 5a10 10 0 0 0 15 15L4 5zM11 13l5-5M16 3q5 0 5 5M10 18l-3 4h9";
+ b.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'+b.innerHTML;
+ return b
+}
+function shortLabel(a){
+ const n=parts(a)[0];
+ if(a._custom)return n;
+ if(/まぜべや.*クリスマスパーティー/.test(n))return "まぜべやクリパ";
+ if(/^DUO MISSION/.test(n))return "デュオミッション";
+ if(/^有野屋書店/.test(n))return "有野屋書店";
+ if(/^MUZEUM館内放送/.test(n))return "館内放送";
+ return n.replace(/\s*(見逃し|アーカイブ|聴き逃し|（生配信）)$/,"")
+}
+function digest(air,due){
+ const names=arr=>[...new Set(arr.map(shortLabel))].join("、");
+ const watch=due.filter(a=>["listen","watch"].includes(flowOf(a))),other=due.filter(a=>!watch.includes(a));
+ const texts=[];
+ if(air.length)texts.push("今日は"+names(air)+"！");
+ if(watch.length){
+  const kinds=watch.map(a=>vb(a)===FLOW.listen?"聴き逃し":"見逃し");
+  texts.push(names(watch)+"の"+[...new Set(kinds)].join("・")+(air.length?"も":"は")+"今日までだよ。")
+ }
+ if(other.length)texts.push(names(other)+(texts.length?"も":"は")+"今日が締め切りだよ。");
+ return texts
+}
 function renderShows(){
   const sec=$("shows"),box=$("showsBox"),now=Date.now();
   if(!loaded){sec.hidden=true;return}
   const lim=dayStart(now)+DAY,list=appearances.filter(a=>ts(a.start)>=lim).sort(by("start"));
-  sec.hidden=!list.length;box.textContent="";$("showsN").textContent=list.length?String(list.length):"";
+  sec.hidden=view!=="list"||!list.length;box.textContent="";$("showsN").textContent=list.length?String(list.length):"";
   list.forEach(a=>{
     const ms=ts(a.start),b=el("button","arow");b.type="button";b.setAttribute("aria-label",`出演 ${a.short||a.title} の詳細`);
     const tm=el("span","tm");const j=jst(ms),dayLabel=dayWord(ms,now);tm.append(el("small",null,dayLabel==="あした"?`あした ${j.m}/${j.d}`:dayLabel),el("b",null,hm(ms)));
-    const tx=el("span","tx");tx.append(el("b",null,a.short||a.title),el("span",null,[MEDIA[a.media],a.station].filter(Boolean).join(" · ")));
-    b.append(tm,tx,el("span","cd",left(ms).t),el("span","chev","›"));b.onclick=()=>openApp(a);box.append(b);
+    const tx=el("span","tx");tx.append(el("b",null,a.short||a.title),el("span",null,a.station||""));
+    b.append(tm,tx,badge(a),el("span","chev","›"));b.onclick=()=>openApp(a);box.append(b);
   });
 }
 
-let gotDue=false,gotAir=false,airUpdated="",portrait=null,expanded=false,offsetDays=0,spanDays=7;
-const picKey="muze-board:portrait",labels=["今日のまとめ","これからの出演","チケット・観覧の受付期間","見逃し配信・アーカイブ期限"];
+let gotDue=false,gotAir=false,airUpdated="",portrait=null,offsetDays=0,spanDays=7;
+const picKey="muze-board:portrait",labels=["今日のまとめ","これからの出演","全締め切りのガント","見逃し配信・アーカイブ期限"];
 const mdBoard=m=>{const j=jst(m);return j.m+"/"+j.d+"（"+j.w+"）"};
 const stampBoard=m=>mdBoard(m)+" "+hm(m);
 const parts=a=>{
@@ -855,26 +899,29 @@ function renderSoon(all){
  b.replaceChildren();body.replaceChildren();if(!loaded)return;
  const due=soonDues(all,now),today=due.filter(a=>dueMs(a)<next),air=appearances.filter(a=>isLive(a,now)||ts(a.start)>=now&&ts(a.start)<next);
  const soonest=all.filter(a=>["before","undecided"].includes(a._i.sub)&&dueMs(a)>=now).sort(by("end"))[0];
- const undecided=today.filter(a=>a._i.sub==="undecided").length;
+ air.sort(by("start"));
  const msg=el("div"),j=jst(now);
  if(portrait)b.append(portrait);
- msg.append(el("small",null,j.m+"月"+j.d+"日（"+j.w+"）"),
- el("b",null,!gotDue||!gotAir?"一部の予定を取得できませんでした":today.length?"今日までの締め切りは"+today.length+"件":air.length?"今日の出演はあと"+air.length+"件":soonest?"次の締め切りは "+stampBoard(dueMs(soonest)):"直近の予定はありません"));
- const hint=!today.length&&air.length&&soonest?"次の締め切りは "+stampBoard(dueMs(soonest))+" です。":undecided?"うち"+undecided+"件は未定です。":today.length?"最初の締め切りは "+hm(dueMs(today[0]))+" です。":soonest?nameOf(soonest):"";
- if(hint&&gotDue&&gotAir)msg.append(el("span",null,hint));b.append(msg);
+ msg.append(el("small",null,j.m+"月"+j.d+"日（"+j.w+"）"));
+ const lines=digest(air,today);
+ if(!gotDue||!gotAir)lines.push("一部の予定を取得できませんでした");
+ if(!lines.length)lines.push(soonest?"次の締め切りは "+stampBoard(dueMs(soonest))+"、"+nameOf(soonest)+" だよ。":"直近の予定はありません");
+ lines.forEach((line,i)=>msg.append(el(i?"span":"b",null,line)));b.append(msg);
  const rows=[...air.map(a=>({a,time:ts(a.start),show:true})),...due.map(a=>({a,time:dueMs(a)}))].sort((a,b)=>a.time-b.time);
  for(const tomorrow of [false,true]){
   const set=rows.filter(r=>(r.time>=next)===tomorrow);if(!set.length)continue;
-  const group=el(tomorrow?"details":"section");
-  if(tomorrow){group.open=expanded;group.ontoggle=()=>{if(group.isConnected)expanded=group.open};group.append(el("summary",null,"あした  "+mdBoard(next)+"　締め切り "+set.length+"件"))}
-  else{const h=el("h2");h.append(el("span",null,"きょう"),el("small",null,mdBoard(now)+"　"+set.length+"件"));group.append(h)}
+  const group=el("section"),h=el("h2");
+  h.append(el("span",null,tomorrow?"あした":"きょう"),el("small",null,mdBoard(tomorrow?next:now)+"　"+set.length+"件"));group.append(h);
   let last="";
   for(const {a,time,show} of set){
    const live=show&&isLive(a,now),key=live?"放送中":hm(time)+(show?" 開始":" まで"),btn=el("button","event"+(show?" air":""));
-   if(last!==key){group.append(el("div",show?"clock live":"clock",key+"  ·  "+(live?left(ts(a.airEnd)).long+"で終了":left(time).t)));last=key}
-   const name=titleParts(a);if(!show)name.firstChild.textContent=name.firstChild.textContent.replace(/\s+(見逃し|アーカイブ)$/,"");
-   name.append(el("small",null,show?a.station||MEDIA[a.media]:kindOf(a).l));
-   btn.append(name,el("em",null,show?"出演":a._i.sub==="undecided"?"未定":vb(a).yes));
+   if(last!==key){group.append(el("div",show?"clock live":"clock",show?key:key+"  ·  "+left(time).t));last=key}
+   const name=titleParts(a);
+   const streaming=show&&name.firstChild.textContent.endsWith("（生配信）");
+   if(streaming)name.firstChild.textContent=name.firstChild.textContent.replace("（生配信）","");
+   if(!show)name.firstChild.textContent=name.firstChild.textContent.replace(/\s+(見逃し|アーカイブ)$/,"");
+   name.append(el("small",null,show?[a.station||MEDIA[a.media],streaming?"生配信":""].filter(Boolean).join(" · "):kindOf(a).l));
+   btn.append(name,show?badge(a):el("em",null,a._i.sub==="undecided"?"未定":vb(a).yes));
    btn.onclick=()=>show?openApp(a):openDetail(a);group.append(btn)
   }body.append(group)
  }
@@ -954,7 +1001,7 @@ function drawPage(model,index,total,pic,now){
   rect(20,r.y+r.height-1,440,.8,"#e6ded7")
  }
  if(!page.length)text(240,274,"この期間の予定はありません",16,600,muted,"center");
- if(chart)text(20,532,"帯  受付期間     ●  締め切り     ›  翌週以降も受付     点のみは開始日未確認",11,600,rose);
+ if(chart)text(20,532,"帯  対象期間　 ●  締め切り　 ›  翌週以降も継続　 開始日不明は期限のみ",11,600,rose);
 
  text(20,553,[model.due&&("締め切り更新 "+(dataDate?stampBoard(ts(dataDate)):"不明")),model.air&&("出演更新 "+(airUpdated?stampBoard(ts(airUpdated)):"不明"))].filter(Boolean).join("　"),11,500,muted);
  rect(20,565,440,1,"#e7dfd7");text(20,582,"非公式まとめ  ·  "+stampBoard(now)+" 作成（日本時間）",11,600,muted);text(459,582,index+" / "+total,12,700,rose,"right");return c
@@ -963,26 +1010,44 @@ function chartPages(list,start,end){
  const rows=list.filter(a=>dueMs(a)>=start&&(!Number.isFinite(ts(a.start))||ts(a.start)<end)&&Number.isFinite(dueMs(a))).sort(by("end")).map(a=>({a,name:nameOf(a).replace(/（MAZZEL）$/,"").replace("LINE先行","\nLINE先行"),from:ts(a.start),until:dueMs(a),sub:(a.start&&ts(a.start)>=start?stampBoard(ts(a.start))+" 〜 ":"")+"〆 "+stampBoard(dueMs(a))}));
  return layout(rows,true).map(page=>({page,start,end,chart:true,title:labels[2],due:true}))
 }
-const ticket=a=>["ticket","event"].includes(a.category)||/番組観覧/.test(nameOf(a));
 function renderChart(all){
  const host=$("timeline"),start=dayStart(Date.now())+offsetDays*DAY,range=el("div"),nav=el("div","ranges");
- host.querySelectorAll("canvas").forEach(c=>c.width=0);
- host.replaceChildren(el("h2",null,"ガント  ·  共通のチケット・観覧"),range,nav);ranges(range);
- for(const [label,n] of [["‹ 前の週",-7],["今日",0],["次の週 ›",7]]){
-  const btn=el("button",null,label);btn.onclick=()=>{offsetDays=n?offsetDays+n:0;render()};nav.append(btn)
+ const prev=host.querySelector(".scrollGrid"),n=days(start),end=start+n*DAY,key=start+"/"+n,scroll=prev?.dataset.key===key?prev.scrollLeft:0;
+ host.replaceChildren(el("h2",null,"締め切りガント"),range,nav);ranges(range);
+ for(const [label,k] of [["‹ 前の週",-7],["今日",0],["次の週 ›",7]]){
+  const btn=el("button",null,label);btn.onclick=()=>{offsetDays=k?offsetDays+k:0;render()};nav.append(btn)
  }
- if(!gotDue){host.append(el("p",null,loaded?"締め切りデータを取得できませんでした":"読み込み中…"));return}
- const list=catalog.filter(a=>ticket(a)&&!a.parentId),end=start+days(start)*DAY;
- for(let day=start;day<end;day+=7*DAY){
-  const pages=chartPages(list,day,Math.min(day+7*DAY,end));
-  pages.forEach((m,i)=>{
-   const c=drawPage(m,i+1,pages.length,null,Date.now());c.setAttribute("aria-label",mdBoard(day)+"からの受付期間");
-   c.onclick=e=>{const y=e.offsetY/c.clientHeight*600;const row=m.page.find(r=>r.y<=y&&r.y+r.height>y);if(row)openDetail(items.find(a=>a.id===row.a.id)||row.a)};
-   host.append(c);
-   if(m.page.length){const details=el("details");details.append(el("summary",null,"予定の詳細  "+m.page.length+"件"));for(const r of m.page){const btn=el("button","event",r.name+"　"+r.sub);btn.onclick=()=>openDetail(items.find(a=>a.id===r.a.id)||r.a);details.append(btn)}host.append(details)}
-  })
+ if(!loaded){host.append(el("p",null,"読み込み中…"));return}
+ if(!gotDue)host.append(el("p",null,"共通の締め切りを取得できませんでした"));
+ const list=all.filter(a=>dueMs(a)>=start&&(!Number.isFinite(ts(a.start))||ts(a.start)<end)&&Number.isFinite(dueMs(a))).sort((a,b)=>dueMs(a)-dueMs(b));
+ const win=el("div","scrollGrid"),head=el("div","gRow gHead");
+ win.dataset.key=key;win.style.setProperty("--days",n);
+ host.append(el("strong","gDates",mdBoard(start)+" 〜 "+mdBoard(end-DAY)),el("p","gNote","帯は対象期間、縦線は締め切り。開始日が不明な予定は期限のみ表示します。"),win);
+ head.append(el("b","gName","予定　"+list.length+"件"));
+ const cols=[];
+ for(let i=0;i<n;i++){
+  const m=start+i*DAY,j=jst(m),cls=m===dayStart(Date.now())?"now":j.wi===0?"sun":j.wi===6?"sat":"";
+  cols.push(cls);const c=el("span",cls,j.d);c.append(el("small",null,j.w));head.append(c)
  }
+ win.append(head);
+ for(const a of list){
+  const btn=el("button","gRow"),name=el("span","gName",parts(a)[0]),until=dueMs(a),from=ts(a.start);
+  if(["watch","listen"].includes(flowOf(a)))btn.classList.add("replay");
+  if(parts(a)[1])name.append(el("span","members",parts(a)[1]));
+  name.append(el("small",null,(a._custom?"自分の予定 · ":"")+"〆 "+stampBoard(until)));
+  btn.append(name);btn.onclick=()=>openDetail(a);
+  for(let i=0;i<n;i++){
+   const m=start+i*DAY,cell=el("span","gCell "+cols[i]);cell.setAttribute("aria-hidden","true");
+   if(from<m+DAY&&until>=m)cell.classList.add("bar");
+   if(dayStart(until)===m)cell.classList.add("ends");
+   btn.append(cell)
+  }
+  win.append(btn)
+ }
+ if(!list.length)host.append(el("p","empty","この期間の予定はありません"));
+ win.scrollLeft=scroll
 }
+
 let files=[],urls=[],generation=0;
 function models(now){
  const start=dayStart(now),end=start+days(start)*DAY,out=[];
@@ -992,7 +1057,7 @@ function models(now){
   if(!air&&!due)throw Error("今日の出演か締め切りを選んでください");
   if(air&&!gotAir||due&&!gotDue)throw Error("共通の予定を取得できません。再読み込みしてください");
   if(k===2){
-   for(let day=start;day<end;day+=7*DAY)out.push(...chartPages(publicItems.filter(ticket),day,Math.min(day+7*DAY,end)));
+   for(let day=start;day<end;day+=7*DAY)out.push(...chartPages(publicItems,day,Math.min(day+7*DAY,end)));
    continue
   }
   const rows=[],limit=k?end:start+(due?2:1)*DAY;
@@ -1000,7 +1065,7 @@ function models(now){
    const time=show?ts(a.start):dueMs(a);
    if(!(time>=now&&time<(show&&!k?start+DAY:limit))&&!(show&&isLive(a,now)))return;
    const [name,members]=parts(a);
-   rows.push({show,name:show?name.replace("（生配信）",""):name.replace(/\s+(見逃し|アーカイブ)$/,""),date:mdBoard(time),time:hm(time),sort:time,sub:[members,show?[a.station||MEDIA[a.media]||"出演",name.includes("（生配信）")?"生配信":""].filter(Boolean).join(" · "):kindOf(a).l,show&&isLive(a,now)?"放送中":""].filter(Boolean).join("  ·  ")})
+   rows.push({show,name:show?name.replace("（生配信）",""):name.replace(/\s+(見逃し|アーカイブ)$/,""),date:mdBoard(time),time:hm(time),sort:time,sub:[members,show?[channel(a),a.station,name.includes("（生配信）")?"生配信":""].filter(Boolean).join(" · "):kindOf(a).l,show&&isLive(a,now)?"放送中":""].filter(Boolean).join("  ·  ")})
   }
   if(air)appearances.forEach(a=>add(a,true));
   if(due)publicItems.filter(a=>!k||["watch","listen"].includes(flowOf(a))).forEach(a=>add(a,false));
@@ -1076,12 +1141,12 @@ function openApp(a){openId="app:"+a.id;fillApp(a);if(!$("detail").open)$("detail
 function fillApp(a){
   const B=$("detailBody"),now=Date.now(),s0=ts(a.start),s1=ts(a.airEnd);B.textContent="";
   const live=isLive(a,now),mr=el("div","meta-row");
-  mr.append(el("span","stamp go",live?"放送中":"出演"),el("span","tagt",[MEDIA[a.media],a.station].filter(Boolean).join(" · ")));B.append(mr);
+  mr.append(el("span","stamp go",live?"放送中":"出演"),el("span","tagt",[channel(a),a.station].filter(Boolean).join(" · ")));B.append(mr);
   B.append(el("h3",null,a.title||a.short));
   const tl=el("ol","tl"),li=el("li");li.classList.add(live||s0>now?"now":"done");
   li.append(el("span","k",a.media==="stream"&&isNaN(s1)?"配信":"放送"));
   const v=el("span","v",fmt(a.start)+(isNaN(s1)?"":`〜${hm(s1)}`));
-  if(s0>now)v.append(el("span","rn",left(s0).long));else if(live)v.append(el("span","rn",left(s1).long+"で終了"));
+  if(live)v.append(el("span","rn","放送中"));
   li.append(v);tl.append(li);B.append(tl);
   if(a.note)B.append(el("p","desc",a.note));
   if(a.url){const l=el("a","linkb","番組・配信のページをひらく ↗");l.href=a.url;l.target="_blank";l.rel="noopener";B.append(l)}
@@ -1104,7 +1169,7 @@ function render(){
   $("vList").setAttribute("aria-pressed",String(view==="list"));$("vCal").setAttribute("aria-pressed",String(view==="cal"));
   $("listView").hidden=view!=="list";$("calView").hidden=view!=="cal";
   $("timeline").hidden=view!=="chart";$("vChart").setAttribute("aria-pressed",view==="chart");
-  $("soon").hidden=view==="chart"||!loaded;
+  $("soon").hidden=view!=="list"||!loaded;
   if(view==="chart")renderChart(all);else if(view==="list"){renderTabs(all);renderList(all)}else renderCal(all);
   if($("detail").open&&openId){
     if(openId.startsWith("app:")){const a=appearances.find(x=>"app:"+x.id===openId);if(a)fillApp(a);else $("detail").close()}
@@ -1112,7 +1177,7 @@ function render(){
   }
   
 }
-function remember(){try{localStorage.setItem("muze-deadline-board:ui",JSON.stringify({view,tab,filter}))}catch(e){}}
+function remember(){try{localStorage.setItem("muze-deadline-board:ui",JSON.stringify({tab,filter}))}catch(e){}}
 
 /* detail sheet */
 let openId=null;
@@ -1261,7 +1326,7 @@ function bindSheetSwipe(dialog){
 
 /* boot */
 (function(){
-  try{const s=JSON.parse(localStorage.getItem("muze-deadline-board:ui")||"{}");if(s.view)view=s.view;if(s.filter)filter=s.filter /* タブは覚えず、毎回「やること」から始める */}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem("muze-deadline-board:ui")||"{}");if(s.filter)filter=s.filter /* タブは覚えず、毎回「やること」から始める */}catch(e){}
   if(location.hash==="#calendar")view="cal";
   const j=jst(Date.now());calY=j.y;calM=j.m;selDay=dayKey(Date.now());
   fill("fCat",CATS);fill("fStatus",STATUS);fill("fFlow",FLOWNAME);
