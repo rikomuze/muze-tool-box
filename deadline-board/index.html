@@ -645,8 +645,12 @@ const canCal=(it,i)=>!isNaN(ts(it.end))&&dueMs(it)>Date.now()&&i.ph!=="done"&&i.
 // ラジオの聴き逃し（radiko など）は「見る」ではなく「聴く」
 const FLOW_DOWNLOAD={yes:"DLする",no:"しない",did:"DLした",fin:"watched",steps:["DLする","DLした"]};
 const vb=it=>it.id==="touch-dl-campaign-reward-download-20261130"?FLOW_DOWNLOAD:flowOf(it)==="watch"&&isAudio(it)?FLOW.listen:FLOW[flowOf(it)];
-const isReplay=it=>[FLOW.watch,FLOW.listen].includes(vb(it));
-const replayDone=it=>({l:vb(it).did,c:"",p:{status:"watched",decision:"yes"},m:"完了にしたよ"});
+// 直近の締め切り一覧は決定ではなく実行済みの記録だけを行う。
+function deadlineDone(it){
+  const v=vb(it);
+  return {l:v.did,c:"",p:{status:v.fin||"applied",decision:"yes"},m:v.fin?"完了にしたよ":"結果待ちにしたよ"};
+}
+const deadlineActions=(it,i)=>["undecided","before"].includes(i.sub)?(ts(it.start)>Date.now()?[]:[deadlineDone(it)]):actionsFor(it,i);
 function stepBar(it,i,big){
   const S=vb(it).steps.slice();let n=0;
   if(i.sub==="before"||i.sub==="missed")n=1;else if(i.sub==="applied")n=2;else if(["won","lost","fin"].includes(i.sub))n=S.length;
@@ -663,7 +667,7 @@ function look(it,i){ // [card class, stamp class, label]
 function actionsFor(it,i){ // [{label,cls,patch,msg}]
   const v=vb(it),fin=v.fin?{status:v.fin}:{status:"applied"};
   switch(i.sub){
-    case"undecided":return isReplay(it)?[{l:v.yes,c:"ghost",p:{decision:"yes"},m:`「やること」に入れたよ`},replayDone(it)]:[{l:v.yes,c:"berry",p:{decision:"yes"},m:`「やること」に入れたよ`},{l:v.no,c:"ghost",p:{decision:"no",status:"skip"},m:`「しない」に移したよ`}];
+    case"undecided":return[{l:v.yes,c:"berry",p:{decision:"yes"},m:`「やること」に入れたよ`},{l:v.no,c:"ghost",p:{decision:"no",status:"skip"},m:`「しない」に移したよ`}];
     case"before":return[{l:v.did,c:"",p:fin,m:v.fin?"完了にしたよ":"結果待ちにしたよ"}];
     case"missed":return[{l:v.did,c:"",p:fin,m:"記録したよ"},{l:"無理だった",c:"ghost",p:{status:"skip"},m:"終わったに移したよ"}];
     case"applied":return isLot(it)&&(!Number.isFinite(ts(it.resultAt))||Date.now()<ts(it.resultAt))?[]:[{l:"当落確認した",c:"",p:{status:"lost"},m:"当落確認済にしたよ"}];
@@ -954,7 +958,7 @@ function renderSoon(all){
   let last="";
   for(const {a,time,show} of set){
    const live=show&&isLive(a,now),key=live?"放送中":hm(time)+(show?" 開始":" まで");
-   const quick=!show&&isReplay(a)&&!(ts(a.start)>now);
+   const quick=!show&&!(ts(a.start)>now);
    const btn=el(quick?"div":"button","event"+(show?" air":quick?" has-quick":""));
    if(last!==key){group.append(el("div",show?"clock live":"clock",show?key:key+"  ·  "+left(time).t));last=key}
    const name=titleParts(a);
@@ -963,14 +967,14 @@ function renderSoon(all){
    if(!show)name.firstChild.textContent=name.firstChild.textContent.replace(/\s+(見逃し|アーカイブ)$/,"");
    name.append(el("small",null,show?[a.station||MEDIA[a.media],streaming?"生配信":""].filter(Boolean).join(" · "):kindOf(a).l));
    if(quick){
-    const open=()=>openDetail(a),title=el("button","event-name");title.type="button";title.append(name);title.onclick=open;title.setAttribute("aria-label",nameOf(a)+" の詳細");
-    const action=replayDone(a),check=el("button","event-check",action.l+"？");check.type="button";check.setAttribute("aria-label",nameOf(a)+" を"+action.l+"と記録");check.onclick=()=>save(a.id,action.p,snap(a),action.m);
+    const open=()=>openDetail(a,true),title=el("button","event-name");title.type="button";title.append(name);title.onclick=open;title.setAttribute("aria-label",nameOf(a)+" の詳細");
+    const action=deadlineDone(a),check=el("button","event-check",action.l);check.type="button";check.setAttribute("aria-label",nameOf(a)+" を"+action.l+"と記録");check.onclick=()=>save(a.id,action.p,snap(a),action.m);
     const more=el("button","event-more","›");more.type="button";more.setAttribute("aria-label",nameOf(a)+" の詳細");more.onclick=open;
     btn.append(title,check,more)
    }else{
     btn.type="button";
-    btn.append(name,show?badge(a):el("em",null,isReplay(a)&&ts(a.start)>now?"開始前":a._i.sub==="undecided"?vb(a).yes+"？":ts(a.start)>now?"開始前":vb(a).did+"？"));
-    btn.onclick=()=>show?openApp(a):openDetail(a)
+    btn.append(name,show?badge(a):el("em",null,"開始前"));
+    btn.onclick=()=>show?openApp(a):openDetail(a,true)
    }
    group.append(btn)
   }body.append(group)
@@ -1245,8 +1249,8 @@ function render(){
 function remember(){try{localStorage.setItem("muze-deadline-board:ui",JSON.stringify({tab,filter}))}catch(e){}}
 
 /* detail sheet */
-let openId=null;
-function openDetail(it){openId=it.id;fillDetail(it);$("detail").scrollTop=0;if(!$("detail").open)$("detail").showModal();lockPage()}
+let openId=null,openFromDeadline=false;
+function openDetail(it,fromDeadline=false){openId=it.id;openFromDeadline=fromDeadline;fillDetail(it);$("detail").scrollTop=0;if(!$("detail").open)$("detail").showModal();lockPage()}
 function fillDetail(it){
   const i=info(it),[,sc,lab]=look(it,i),B=$("detailBody"),now=Date.now();B.textContent="";
   const mr=el("div","meta-row");mr.append(el("span","stamp "+sc,lab));if(it.tag)mr.append(el("span","tagt",it.tag));mr.append(el("span","tagt",flowOf(it)==="entry"?"全員もらえる（抽選なし）":flowOf(it)==="buy"&&it.category==="ticket"?"先着（抽選なし）":CATS[it.category]||""));if(it._custom)mr.append(el("span","tagt","・自分で追加"));B.append(mr);
@@ -1260,7 +1264,7 @@ function fillDetail(it){
   B.append(tl);
 
   if(it.url){const a=el("a","linkb","公式ページをひらく ↗");a.href=it.url;a.target="_blank";a.rel="noopener";B.append(a)}
-  const acts=actionsFor(it,i);
+  const acts=openFromDeadline?deadlineActions(it,i):actionsFor(it,i);
   if(acts.length){const r=el("div","acts");acts.forEach(a=>r.append(pbtn(a,it)));B.append(r)}
   if(it.note)B.append(el("p","desc",it.note));
   if(canCal(it,i))B.append(calBox(it));
@@ -1406,7 +1410,7 @@ function bindSheetSwipe(dialog){
   $("detailX").onclick=()=>$("detail").close();
   $("detail").addEventListener("click",e=>{if(e.target===$("detail"))$("detail").close()});
   $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
-  $("detail").addEventListener("close",()=>{openId=null});
+  $("detail").addEventListener("close",()=>{openId=null;openFromDeadline=false});
   $("shareBtn").onclick=openShare;$("shareX").onclick=()=>$("shareDlg").close();
   $("shareDlg").addEventListener("click",e=>{if(e.target===$("shareDlg"))$("shareDlg").close()});
   initBoard();
