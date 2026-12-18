@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T03:16:16Z",
+  "updatedAt": "2026-12-18T04:29:36Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -671,6 +671,19 @@
       "url": "https://service.bwithu.app/",
       "note": "応募はB with UのMUZEUM内の番組観覧告知から。",
       "source": "MUZEUM公式会員向け告知"
+    },
+    {
+      "id": "japanjam2027-first-lottery",
+      "short": "JAPAN JAM 2027 第1次抽選先行（MAZZEL）",
+      "title": "JAPAN JAM 2027 チケット第1次抽選先行（MAZZEL）",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "JAPAN JAM",
+      "start": "2026-12-18T15:00:00+09:00",
+      "end": "2026-12-21T16:00:00+09:00",
+      "url": "https://fesapp.jp/",
+      "note": "MAZZEL出演：2027/5/1(土)、千葉市蘇我スポーツ公園。公式アプリ「Jフェス」の「チケット購入」から申し込み。\n出演情報：https://mazzel.tokyo/live/5818/",
+      "source": "Jフェス事務局・MAZZEL公式"
     }
   ]
 }
