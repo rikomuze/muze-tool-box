@@ -373,7 +373,15 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
 #timeline .gHead button{border:0;background:transparent;font:700 14px var(--f-num);padding:4px 0;min-height:46px}
 #timeline .gHead button.now{background:#f8e1e5}#timeline .gHead button.sat{color:#275e99}#timeline .gHead button.sun{color:#983956}
 .gCell.continues:after{content:"›";position:absolute;right:1px;top:50%;font-weight:bold;transform:translateY(-50%);color:var(--cap)}
-#shareDlg .share-acts{order:0}#shareSettings{order:3}#portrait{order:4}
+#shareDlg .share-acts{order:0}#shareSettings{order:3}
+#portrait{margin-top:2px}
+#portrait summary{width:max-content;margin-left:auto;padding:10px 0 10px 12px;min-height:44px;box-sizing:border-box;border:0;color:var(--action);font-size:12px;font-weight:650;line-height:24px;touch-action:manipulation}
+#portrait .portrait-settings{padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--pencil);font-size:13px}
+#portrait .portrait-settings p{margin:0 0 10px;line-height:1.5}
+#portrait .portrait-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#portrait #upload{flex:1 1 180px;min-width:0;max-width:100%;margin:0;font-size:14px}
+#portrait #removePic{flex:0 0 auto;white-space:nowrap;font-size:13px}
+#picMsg:not(:empty){margin-top:8px;color:var(--faded);font-size:12px}
 #shareDlg .share-text{display:flex;flex-direction:column;gap:6px}
 #shareDlg #shareX2{min-height:44px;font-weight:600}
 #shareDlg #shareSave{background:#e7f1eb;color:var(--action);border:none;border-radius:10px;font-weight:700}
@@ -392,7 +400,21 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
           <button class="shareb" id="shareBtn" type="button" aria-label="Xにシェア"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>シェア</button>
   </header>
 
-  <section id="soon" hidden><div id="brief"></div><div id="soonBody"></div></section>
+  <section id="soon" hidden>
+    <div id="brief"></div>
+    <details id="portrait">
+      <summary>キャラ設定</summary>
+      <div class="portrait-settings">
+        <p>このブラウザに保存し、今日のひとことと共有画像に表示します。</p>
+        <div class="portrait-controls">
+          <input type="file" accept="image/png,image/jpeg,image/webp" id="upload" aria-label="キャラ画像を選ぶ">
+          <button type="button" id="removePic">画像を外す</button>
+        </div>
+        <div id="picMsg" role="status"></div>
+      </div>
+    </details>
+    <div id="soonBody"></div>
+  </section>
   <div class="nudge" id="nudge" hidden></div>
 
   <section id="timeline" hidden></section><div id="listView"><h2 class="mine">自分の予定</h2>
@@ -460,9 +482,7 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
     <div class="opts"><label><input type="checkbox" id="shareApp" checked> 今日の出演</label><label><input type="checkbox" id="shareDue" checked> 明日までの締め切り</label></div>
     <div id="period"></div>
     <small>共通の予定だけを掲載します。個人の記録や追加した予定は含みません。</small>
-    </details><details id="portrait"><summary>キャラクター設定（任意）</summary>
-    <p>このブラウザだけに保存し、ボードと共有画像に表示します。</p>
-    <input type="file" accept="image/png,image/jpeg,image/webp" id="upload"><button id="removePic">画像を外す</button><div id="picMsg" role="status"></div></details>
+    </details>
     <div id="shareMsg" role="status"></div><div id="previews"></div>
     <div class="share-acts">
       <button type="button" class="pb dark wide" id="shareNative" hidden>共有メニューからXを選ぶ</button>
@@ -1169,7 +1189,7 @@ async function paintShare(){
 }
 function openShare(){
  $("manualX").open=false;
- spanDays=7;ranges($("period"));$("shareSettings").open=false;$("portrait").open=false;
+ spanDays=7;ranges($("period"));$("shareSettings").open=false;
  $("pick").querySelectorAll("input").forEach((b,k)=>b.checked=k===0||k===3);
  $("shareApp").checked=$("shareDue").checked=true;
  $("shareDlg").showModal();lockPage();$("shareDlg").querySelector(".sheet").scrollTop=0;paintShare()}
@@ -1202,7 +1222,7 @@ function initBoard(){
   if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>16000000){$("picMsg").textContent="16MB以下のPNG・JPEG・WebPを選んでください";return}
   const url=URL.createObjectURL(file);try{await loadPic(url,true)}finally{URL.revokeObjectURL(url)}
  };
- $("removePic").onclick=()=>{picChange++;portrait=null;try{localStorage.removeItem(picKey)}catch{}$("picMsg").textContent="画像を外しました";render();paintShare()};
+ $("removePic").onclick=()=>{picChange++;portrait=null;try{localStorage.removeItem(picKey)}catch{}$("picMsg").textContent="画像を外しました";render();if($("shareDlg").open)paintShare()};
  try{const src=localStorage.getItem(picKey);if(src?.startsWith("data:image/png;base64,"))loadPic(src,false)}catch{}
 }
 
