@@ -2,7 +2,7 @@
    kind: "LIVE"（ファンミ・単独）| "OTHER"（フェスなど、その他のイベント）
    official: 公式の時間（開場・開演）。今後は自動取得にしたい。
    終わった公演は自動でかくれる。時間や会場は必ず公式サイトでも確認すること。
-   最終更新: 2026-12-15 */
+   最終更新: 2026-12-18 */
 window.MUZE_DAY_EVENTS = (function () {
   var FM = "MAZZEL 2nd Fan Meeting -Play at the MUZEUM Vol.2-";
   function fm(id, date, city, venue, open, start, part) {
@@ -103,6 +103,12 @@ window.MUZE_DAY_EVENTS = (function () {
       venue: "AEC オープンエアーシアターぎのわん",
       official: [{ label: "開場", time: "13:00" }, { label: "開演", time: "14:00" }],
       note: "MAZZEL出演日。", source: "https://corporate.pia.jp/sp/news/detail_piafes_20261210.html"
+    },
+    {
+      id: "japanjam27-day1", date: "2027-05-01", kind: "OTHER", tag: "その他",
+      name: "JAPAN JAM 2027 DAY1", title: "JAPAN JAM 2027 DAY1",
+      venue: "千葉市蘇我スポーツ公園", official: [{ label: "開場（予定）", time: "09:00" }, { label: "開演（予定）", time: "11:30" }],
+      note: "MAZZEL出演日。", source: "https://mazzel.tokyo/live/5818/"
     }
   ];
 })();
@@ -128,7 +134,8 @@ window.MUZE_EVENT_GROUPS = [
   { label: "ユニ春！ライブ 2027", ids: "uniharu-2027", match: "ユニ春" },
   { label: "マイナビ TGC 2027 S/S", ids: "tgc2027ss-", match: "TGC.*2027|東京ガールズコレクション.*2027" },
   { label: "CENTRAL27", ids: "central27-", match: "CENTRAL\\s*27|セントラルフェス" },
-  { label: "ぴあふぇす in OKINAWA 2027", ids: "piafes-okinawa-2027", match: "ぴあふぇす.*OKINAWA" }
+  { label: "ぴあふぇす in OKINAWA 2027", ids: "piafes-okinawa-2027", match: "ぴあふぇす.*OKINAWA" },
+  { label: "JAPAN JAM 2027", ids: "japanjam27-", match: "JAPAN\\s*JAM|ジャパン\\s*ジャム" }
 ].map(function (g) {
   var dates = (window.MUZE_DAY_EVENTS || []).filter(function (e) { return e.id.indexOf(g.ids) === 0; }).map(function (e) { return e.date; }).sort();
   g.lastDate = dates[dates.length - 1] || "";
