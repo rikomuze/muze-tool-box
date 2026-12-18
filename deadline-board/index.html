@@ -312,24 +312,43 @@ details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--faded)
 <style id="muze-touch-default">/* Disable accidental double-tap zoom while preserving scrolling and pinch zoom. Explicit gesture rules take precedence. */
 :where(html,body,button,a,input,select,textarea,label,dialog,[role="button"],[onclick]){touch-action:manipulation}
 </style>
-</head>
+<style>:root{--desk:#fffcf6;--paper:#fffcf6;--pencil:#392f30;--faded:#766a66;--berryInk:#b73960;--f-body:-apple-system,"Hiragino Sans",sans-serif;--f-hand:var(--f-body);--f-num:var(--f-body)}
+body{background:var(--desk)}button,input,select,summary,a{touch-action:manipulation}
+.top{align-items:center;gap:3px}.top>div{flex:1}.label,.addbtn,.shareb,.tabs,.card,.card:nth-child(n){transform:none;box-shadow:none;background:none;border:none}.label{padding:0;color:var(--berryInk);letter-spacing:2px;font-size:10px}.label:before,.tape{display:none}.top h1{font:750 clamp(16px,5vw,22px)/1.4 var(--f-body);margin:4px 0;transform:none}.addbtn{background:var(--berryInk);color:white;width:42px;height:42px}.shareb{padding:10px}.shareb svg{width:22px;height:22px}
+#brief{position:relative;padding:19px 16px;background-color:#fff0ed;background-image:linear-gradient(#f9e4e1 1px,transparent 1px),linear-gradient(90deg,#f9e4e1 1px,transparent 1px);background-size:14px 14px;border-radius:14px;display:flex;gap:12px;align-items:center}
+#brief:before{content:"";position:absolute;left:28px;top:-6px;width:64px;height:15px;background:#f6cf80;transform:rotate(-6deg)}
+#brief img{width:24%;max-height:90px;object-fit:contain}#brief b{display:block;font-size:17px;margin:4px 0}#brief small,.clock{color:var(--berryInk);font-weight:700}
+#soonBody h2,.mine,#timeline h2{font:750 18px var(--f-body);margin:21px 0 12px}#soonBody h2 span{background:linear-gradient(transparent 62%,#f6d2d5 62%)}#soonBody h2 small{margin-left:12px;color:var(--faded);font-size:12px}
+.clock{padding:12px 0 5px;border-top:1px solid #e7dfd7;font-size:14px}
+.event{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:12px 4px;background:none;border:none;color:inherit;font:inherit;min-height:48px;overflow-wrap:anywhere}
+.event+.event{border-top:1px solid #e7dfd7}.event:after{content:"›";font-size:20px;color:var(--faded)}.event>b{flex:1}.event small,.ttl small{display:block;font-size:12px;color:var(--faded);font-weight:500;margin-top:3px}.event em{font:600 12px var(--f-body);color:var(--berryInk);max-width:28%}.event:before{content:"";border:2px solid #bf4265;border-radius:50%;width:5px;height:5px;margin-right:4px}.air:before{border-color:#307564}.air em{color:#307564}
+summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7dfd7}
+.seg{grid-template-columns:repeat(3,1fr)}.seg,.seg button,.pb{border-radius:10px}.dock{background:#fffaf3f5;border-top:1px solid #eee3d9}
+.mine{margin:0 0 9px}.tab[aria-selected=true],.tab[aria-selected=true] .n{background:none;color:var(--berryInk)}.tab[aria-selected=true]{box-shadow:inset 0 -3px var(--berryInk)}.card:nth-child(n){border-top:1px solid #e7dfd7}.stub{border:none}
+#pick label,.opts label,#portrait button,.ranges button,#previews a{display:flex;align-items:center;min-height:44px;gap:6px}#pick input,.opts input{accent-color:#b73960;width:18px;height:18px}.opts,.ranges{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}.ranges button,#portrait button{background:none;border:1px solid #d8cfc8;border-radius:9px;padding:0 10px;justify-content:center;flex:1;color:inherit;font-weight:600}.ranges button[aria-pressed=true]{background:var(--pencil);color:white}
+#upload{max-width:100%;margin:10px 0;font-size:16px}#previews img{display:block;width:100%}#previews a{color:var(--berryInk)}#shareMsg{font-size:13px}#timeline canvas{width:100%;display:block;touch-action:manipulation}#timeline h2{margin-top:0}
+@media(prefers-reduced-motion:no-preference){button:active{transform:scale(.97)}.toast span{animation:appear .2s ease-out}@keyframes appear{from{opacity:0;transform:translateY(5px)}}}
+#pick label,.opts label{flex-direction:row;justify-content:flex-start;color:var(--pencil);font-size:14px}.opts label{font-size:12px}.opts{padding-left:10px;border-left:3px solid #f6d2d5}
+#brief>div{min-width:0;overflow-wrap:anywhere}#brief img{flex-shrink:0}
+#shareDlg .share-acts{order:1}#previews{order:2}#period,.ranges{margin-bottom:6px}#shareSave{min-height:44px}
+#shareDlg .sheet{gap:10px}
+#timeline .ranges{margin-bottom:10px}
+#timeline canvas{margin-top:10px}
+#timeline details{margin-bottom:20px}
+.event .ttl{letter-spacing:0}
+#soonBody .clock.live{color:#307564}
+</style></head>
 <body>
 <div class="wrap">
   <header class="top">
     <div><span class="label">MUZE TOOL BOX</span><h1>締め切り・出演ボード</h1></div>
-    <button class="addbtn" id="addBtn" type="button" aria-label="自分で締め切りを追加">＋</button>
+          <button class="shareb" id="shareBtn" type="button" aria-label="シェア画像・キャラクター設定"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="addbtn" id="addBtn" type="button" aria-label="自分で締め切りを追加">＋</button>
   </header>
 
-  <section class="soon" id="soon" aria-labelledby="soonH" hidden>
-    <div class="soon-h">
-      <h2 id="soonH">今日はこれチェック！<span class="when" id="soonWhen">今日の出演＆明日までの締め切り</span></h2>
-      <button class="shareb" id="shareBtn" type="button" aria-label="今日の出演と明日までの締め切りをシェア"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>シェア</button>
-    </div>
-    <div id="soonBody"></div>
-  </section>
+  <section id="soon" hidden><div id="brief"></div><div id="soonBody"></div></section>
   <div class="nudge" id="nudge" hidden></div>
 
-  <div id="listView">
+  <section id="timeline" hidden></section><div id="listView"><h2 class="mine">自分の予定</h2>
     <div style="display:flex;flex-direction:column;gap:12px">
       <div class="tabs" role="tablist" aria-label="自分の予定" id="tabs"></div>
       <div id="list" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -375,7 +394,7 @@ details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--faded)
   <div class="dock-in">
     <div class="seg">
       <button type="button" id="vCal" aria-pressed="true">カレンダー</button>
-      <button type="button" id="vList" aria-pressed="false">リスト</button>
+      <button type="button" id="vList" aria-pressed="false">一覧</button><button id="vChart">ガント</button>
     </div>
   </div>
 </nav>
@@ -390,14 +409,15 @@ details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--faded)
   <div class="grab"></div>
   <button type="button" class="x" id="shareX" aria-label="閉じる">✕</button>
   <div class="sheet">
-    <h3 id="shareH">今日のチェックをシェア</h3>
-    <div class="share-pick">
-      <button type="button" id="shareApp" aria-pressed="true"></button>
-      <button type="button" id="shareDue" aria-pressed="true"></button>
-      <span class="src">「しない」にしたものは入らないよ</span>
-    </div>
-    <img class="share-img" id="shareImg" alt="シェアする画像（今日の出演と明日までの締め切り）">
-    <p class="share-msg" id="shareMsg"></p>
+    <h3 id="shareH">シェアする画像を選択</h3>
+    <div id="pick"></div>
+    <div class="opts"><label><input type="checkbox" id="shareApp" checked> 今日の出演</label><label><input type="checkbox" id="shareDue" checked> 明日までの締め切り</label></div>
+    <div id="period"></div>
+    <small>共通の予定だけを掲載します。個人の記録や追加した予定は含みません。</small>
+    <details id="portrait"><summary>キャラクター設定（任意）</summary>
+    <p>このブラウザだけに保存し、ボードと共有画像に表示します。</p>
+    <input type="file" accept="image/png,image/jpeg,image/webp" id="upload"><button id="removePic">画像を外す</button><div id="picMsg" role="status"></div></details>
+    <div id="shareMsg" role="status"></div><div id="previews"></div>
     <div class="share-acts">
       <button type="button" class="pb dark wide" id="shareNative" hidden>画像つきでシェア</button>
       <button type="button" class="linkb wide" id="shareSave">画像を保存</button>
@@ -468,7 +488,7 @@ let catalog=[],appearances=[],store={state:{},custom:[]},items=[],loaded=false,d
 function loadStore(){try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(!v||typeof v!=="object"||Array.isArray(v)||v.state!=null&&(typeof v.state!=="object"||Array.isArray(v.state))||v.custom!=null&&!Array.isArray(v.custom))return false;store={state:v.state||{},custom:v.custom||[]};return true}catch(e){return false}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));window.dispatchEvent(new CustomEvent("muze-record-saved",{detail:"deadline"}));return true}catch(e){return false}}
 function rebuild(){items=catalog.map(c=>({...c,...(store.state[c.id]||{})})).concat(store.custom.map(c=>({...c,_custom:true})))}
-let view="cal",tab="go",filter="all",calY=0,calM=0,selDay="",userTab=false;
+let view="list",tab="go",filter="all",calY=0,calM=0,selDay="",userTab=false;
 let mode="paste",editing=null,candidates=[];
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -595,7 +615,7 @@ function look(it,i){ // [card class, stamp class, label]
 function actionsFor(it,i){ // [{label,cls,patch,msg}]
   const v=vb(it),fin=v.fin?{status:v.fin}:{status:"applied"};
   switch(i.sub){
-    case"undecided":return[{l:v.yes,c:"berry",p:{decision:"yes"},m:`「応募する」に入れたよ`},{l:v.no,c:"ghost",p:{decision:"no",status:"skip"},m:`「しない」に移したよ`}];
+    case"undecided":return[{l:v.yes,c:"berry",p:{decision:"yes"},m:`「やること」に入れたよ`},{l:v.no,c:"ghost",p:{decision:"no",status:"skip"},m:`「しない」に移したよ`}];
     case"before":return[{l:v.did,c:"",p:fin,m:v.fin?"完了にしたよ":"結果待ちにしたよ"}];
     case"missed":return[{l:v.did,c:"",p:fin,m:"記録したよ"},{l:"無理だった",c:"ghost",p:{status:"skip"},m:"終わったに移したよ"}];
     case"applied":return isLot(it)&&(!Number.isFinite(ts(it.resultAt))||Date.now()<ts(it.resultAt))?[]:[{l:"当落確認した",c:"",p:{status:"lost"},m:"当落確認済にしたよ"}];
@@ -641,15 +661,22 @@ function save(id,patch,undo,msg){
   if(linked?.parentId && patch.status==="paid"){
     store.state[linked.parentId]={...(store.state[linked.parentId]||{}),status:"paid"};
   }
+  const before=new Map([...document.querySelectorAll("#list .card")].map(n=>[n.dataset.record,n.getBoundingClientRect().top]));
   const ok=persist();rebuild();render();
+  if(ok&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    for(const n of document.querySelectorAll("#list .card")){
+      const dy=before.get(n.dataset.record)-n.getBoundingClientRect().top;
+      if(dy&&Math.abs(dy)<innerHeight)n.animate?.([{transform:"translateY("+dy+"px)"},{transform:"none"}],{duration:190,easing:"ease-out"});
+    }
+  }
   if(!ok){toast("この端末に保存できなかった（プライベートモードかも）");return}
-  if(msg){const after=items.find(x=>x.id===id);toast(msg,undo&&after?()=>save(id,undo,snap(after)):null)}
+  if(msg){const after=items.find(x=>x.id===id);toast("✓ "+msg,undo&&after?()=>save(id,undo,snap(after)):null)}
 }
 const snap=it=>({status:it.status||"todo",decision:it.decision||""});
 function toast(text,undo){
   document.querySelectorAll(".toast").forEach(t=>t.remove());clearTimeout(tTimer);
   const t=el("div","toast");t.setAttribute("role","status");t.append(el("span",null,text));
-  if(undo){const b=el("button",null,"もどす");b.type="button";b.onclick=()=>{t.remove();undo()};t.append(b)}
+  if(undo){const b=el("button",null,"元に戻す");b.type="button";b.onclick=()=>{t.remove();undo()};t.append(b)}
   document.body.append(t);tTimer=setTimeout(()=>t.remove(),4500);
 }
 function pbtn(a,it){const b=el("button","pb "+a.c,a.l);b.type="button";b.onclick=e=>{e.stopPropagation();save(it.id,a.p,snap(it),a.m)};return b}
@@ -658,7 +685,7 @@ function pbtn(a,it){const b=el("button","pb "+a.c,a.l);b.type="button";b.onclick
 function card(it,kind){
   const i=info(it),[cc]=look(it,i),now=Date.now();
   const endMs=ts(it.end),resMs=ts(it.resultAt),startMs=ts(it.start);
-  const c=el("article","card "+cc);
+  const c=el("article","card "+cc);c.dataset.record=it.id;
   if(/st-go|st-wait|st-won|st-miss/.test(cc))c.append(el("span","tape"));
   const active=i.sub==="before"||i.sub==="undecided";
   const L=left(endMs);if(active&&L.u)c.classList.add("urgent");
@@ -670,7 +697,7 @@ function card(it,kind){
   else st.append(el("b",null,"?"));
   // middle
   const m=el("button","mid");m.type="button";m.setAttribute("aria-label",`${nameOf(it)} の詳細`);
-  m.append(el("span","ttl",nameOf(it)));
+  m.append(titleParts(it));
   const sub=el("span","sub");
   if(active){
     if(!isNaN(startMs)&&startMs>now)sub.append(el("span","cd",`${md(it.start)}から`));
@@ -798,47 +825,6 @@ function soonApps(now){
   return appearances.filter(a=>!isLive(a,now)&&ts(a.start)>now&&ts(a.start)<lim).sort(by("start"));
 }
 function dayHead(ms,now){const j=jst(ms);return`${dayWord(ms,now)} ${j.m}/${j.d}(${j.w})`}
-function renderSoon(all){
-  const box=$("soon"),body=$("soonBody"),now=Date.now();
-  if(!loaded){box.hidden=true;return}
-  box.hidden=false;body.textContent="";
-  const live=appearances.filter(a=>isLive(a,now)).sort(by("start"));
-  const rows=[];
-  soonApps(now).forEach(a=>rows.push({ms:ts(a.start),app:a}));
-  soonDues(all,now).forEach(it=>rows.push({ms:dueMs(it),it}));
-  rows.sort((x,y)=>x.ms-y.ms);
-  // きょう と あした の2つに分け、あいだに机の色の隙間を入れる
-  const t0=dayStart(now),groups=[{ms:now,live,rows:rows.filter(r=>r.ms<t0+DAY)},{ms:t0+DAY+12*3600e3,live:[],rows:rows.filter(r=>r.ms>=t0+DAY)}].filter(g=>g.live.length||g.rows.length);
-  groups.forEach((g,gi)=>{
-    if(gi)body.append(el("div","sgap"));
-    body.append(el("div","sday",dayHead(g.ms,now)));
-    g.live.forEach(a=>{
-      const s0=ts(a.start),s1=ts(a.airEnd),b=el("button","onair");b.type="button";b.setAttribute("aria-label",`放送中 ${a.short||a.title} の詳細`);
-      const r1=el("span","r1");r1.append(el("span","live","ON AIR"),el("span","st",a.station||MEDIA[a.media]||""),el("span","cd",left(s1).long+"で終了"));
-      const bar=el("span","bar"),fill=el("i");fill.style.width=Math.min(100,Math.max(0,Math.round((now-s0)/(s1-s0)*100)))+"%";bar.append(fill);
-      const ends=el("span","ends");ends.append(el("span",null,hm(s0)),el("span",null,hm(s1)));
-      b.append(r1,el("span","t",a.short||a.title),bar,ends);b.onclick=()=>openApp(a);body.append(b);
-    });
-    g.rows.forEach((r,ri)=>{
-      const b=el("button","srow"+(ri===0&&!g.live.length?" first":""));b.type="button";
-      const tm=el("span","tm");tm.append(el("b",null,hm(r.ms)));
-      const tx=el("span","tx"),L=left(r.ms),cd=el("span","cd",L.t);
-      if(r.app){
-        const a=r.app;b.setAttribute("aria-label",`出演 ${a.short||a.title} の詳細`);
-        tx.append(el("b",null,a.short||a.title),el("span",null,[MEDIA[a.media],a.station].filter(Boolean).join(" · ")));
-        b.append(tm,el("span","kl app","出演"),tx,cd,el("span","chev","›"));b.onclick=()=>openApp(a);
-      }else{
-        const it=r.it,kd=kindOf(it);b.setAttribute("aria-label",`締め切り ${nameOf(it)} の詳細`);
-        tx.append(el("b",null,nameOf(it)),el("span",null,kd.l+(it._i.sub==="undecided"?" · 未定":"")));
-        if(L.u)cd.classList.add("u");
-        b.append(tm,el("span","kl due","〆"),tx,cd,el("span","chev","›"));b.onclick=()=>openDetail(it);
-      }
-      body.append(b);
-    });
-  });
-  if(!groups.length)body.append(el("div","soon-empty","今日の出演も、明日までの締め切りもないよ"));
-  $("shareBtn").hidden=!groups.length;
-}
 function renderShows(){
   const sec=$("shows"),box=$("showsBox"),now=Date.now();
   if(!loaded){sec.hidden=true;return}
@@ -852,121 +838,240 @@ function renderShows(){
   });
 }
 
-/* シェア：「今日はこれチェック！」の枠をそのまま画像にして、短い文と一緒に送る */
-let shareApp=true,shareDue=true,shareBlob=null,shareUrl="",shareGen=0;
-const SHARE_URL="https://rikomuze.github.io/muze-tool-box/deadline-board/";
-// シェアの文。公式のハッシュタグは付けない
-function shareMsg(m){
-  const nApp=m.live.length+m.rows.filter(r=>r.app).length,nDue=m.rows.filter(r=>!r.app).length,parts=[];
-  if(nApp)parts.push(`今日の出演 ${nApp}件`);if(nDue)parts.push(`明日までの締め切り ${nDue}件`);
-  const L=["MUZE、今日はこれチェック！",parts.length?parts.join("・")+"、まとめたよ":"今日の出演も、明日までの締め切りもひと休み"];
-  if(m.live[0])L.push(`いま放送中：${m.live[0].title}`);
-  const due=m.rows.find(r=>!r.app);if(due)L.push(`いちばん近い〆は${dayWord(due.ms,m.now)==="きょう"?"今日":"明日"} ${hm(due.ms)}「${due.title}」`);
-  if(nDue)L.push("見逃し・応募忘れ、みんなで防ごう！");
-  L.push(SHARE_URL);
-  return L.join("\n");
+let gotDue=false,gotAir=false,airUpdated="",portrait=null,expanded=false,offsetDays=0,spanDays=7;
+const picKey="muze-board:portrait",labels=["今日のまとめ","これからの出演","チケット・観覧の受付期間","見逃し配信・アーカイブ期限"];
+const mdBoard=m=>{const j=jst(m);return j.m+"/"+j.d+"（"+j.w+"）"};
+const stampBoard=m=>mdBoard(m)+" "+hm(m);
+const parts=a=>{
+ const name=nameOf(a),match=name.match(/（([A-Z・、 &]+)）$/);
+ return [match?name.slice(0,match.index):name,match?.[1]||""];
+};
+function titleParts(a){
+ const [name,members]=parts(a),b=el("b","ttl",name);
+ if(members)b.append(el("small",null,members));return b
 }
-let shareMsgNow="";
-function shareModel(){
-  const now=Date.now(),all=items.map(it=>({...it,_i:info(it)})),rows=[];
-  const live=shareApp?appearances.filter(a=>isLive(a,now)).sort(by("start")).map(a=>({title:a.short||a.title,station:a.station||MEDIA[a.media]||"",s0:ts(a.start),s1:ts(a.airEnd)})):[];
-  if(shareApp)soonApps(now).forEach(a=>rows.push({ms:ts(a.start),app:true,title:a.short||a.title,sub:[MEDIA[a.media],a.station].filter(Boolean).join(" · ")}));
-  if(shareDue)soonDues(all,now).forEach(it=>{const ms=dueMs(it);rows.push({ms,app:false,title:nameOf(it),sub:kindOf(it).l,urgent:ms-now<=DAY})});
-  rows.sort((x,y)=>x.ms-y.ms);
-  return{now,live,rows,na:appearances.filter(a=>isLive(a,now)).length+soonApps(now).length,nd:soonDues(all,now).length};
+function renderSoon(all){
+ const now=Date.now(),start=dayStart(now),next=start+DAY,b=$("brief"),body=$("soonBody");
+ b.replaceChildren();body.replaceChildren();if(!loaded)return;
+ const due=soonDues(all,now),today=due.filter(a=>dueMs(a)<next),air=appearances.filter(a=>isLive(a,now)||ts(a.start)>=now&&ts(a.start)<next);
+ const soonest=all.filter(a=>["before","undecided"].includes(a._i.sub)&&dueMs(a)>=now).sort(by("end"))[0];
+ const undecided=today.filter(a=>a._i.sub==="undecided").length;
+ const msg=el("div"),j=jst(now);
+ if(portrait)b.append(portrait);
+ msg.append(el("small",null,j.m+"月"+j.d+"日（"+j.w+"）"),
+ el("b",null,!gotDue||!gotAir?"一部の予定を取得できませんでした":today.length?"今日までの締め切りは"+today.length+"件":air.length?"今日の出演はあと"+air.length+"件":soonest?"次の締め切りは "+stampBoard(dueMs(soonest)):"直近の予定はありません"));
+ const hint=!today.length&&air.length&&soonest?"次の締め切りは "+stampBoard(dueMs(soonest))+" です。":undecided?"うち"+undecided+"件は未定です。":today.length?"最初の締め切りは "+hm(dueMs(today[0]))+" です。":soonest?nameOf(soonest):"";
+ if(hint&&gotDue&&gotAir)msg.append(el("span",null,hint));b.append(msg);
+ const rows=[...air.map(a=>({a,time:ts(a.start),show:true})),...due.map(a=>({a,time:dueMs(a)}))].sort((a,b)=>a.time-b.time);
+ for(const tomorrow of [false,true]){
+  const set=rows.filter(r=>(r.time>=next)===tomorrow);if(!set.length)continue;
+  const group=el(tomorrow?"details":"section");
+  if(tomorrow){group.open=expanded;group.ontoggle=()=>{if(group.isConnected)expanded=group.open};group.append(el("summary",null,"あした  "+mdBoard(next)+"　締め切り "+set.length+"件"))}
+  else{const h=el("h2");h.append(el("span",null,"きょう"),el("small",null,mdBoard(now)+"　"+set.length+"件"));group.append(h)}
+  let last="";
+  for(const {a,time,show} of set){
+   const live=show&&isLive(a,now),key=live?"放送中":hm(time)+(show?" 開始":" まで"),btn=el("button","event"+(show?" air":""));
+   if(last!==key){group.append(el("div",show?"clock live":"clock",key+"  ·  "+(live?left(ts(a.airEnd)).long+"で終了":left(time).t)));last=key}
+   const name=titleParts(a);if(!show)name.firstChild.textContent=name.firstChild.textContent.replace(/\s+(見逃し|アーカイブ)$/,"");
+   name.append(el("small",null,show?a.station||MEDIA[a.media]:kindOf(a).l));
+   btn.append(name,el("em",null,show?"出演":a._i.sub==="undecided"?"未定":vb(a).yes));
+   btn.onclick=()=>show?openApp(a):openDetail(a);group.append(btn)
+  }body.append(group)
+ }
 }
-const C={desk:"#f1ebe1",paper:"#ffffff",pencil:"#40382f",faded:"#6f6456",line:"rgba(64,56,47,.22)",red:"#c0472f",lav:"#efe5ff",lavInk:"#5b4a8a",berry:"#f7dde3",berryInk:"#a8445f",mint:"rgba(164,197,175,.9)"};
-const F={hand:'"Klee One","Zen Kaku Gothic New",sans-serif',body:'"Zen Kaku Gothic New","Hiragino Sans",sans-serif',num:'Montserrat,"Zen Kaku Gothic New",sans-serif'};
-function rr(x,c,y,w,h,r){x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);x.arcTo(c+w,y+h,c,y+h,r);x.arcTo(c,y+h,c,y,r);x.arcTo(c,y,c+w,y,r);x.closePath()}
-function fit(x,t,max){if(x.measureText(t).width<=max)return t;let s=t;while(s.length>1&&x.measureText(s+"…").width>max)s=s.slice(0,-1);return s+"…"}
-async function drawShare(m){
-  const words=[..."MUZE今日はこれチェック！の出演＆明日までの締め切りもないよ〆ONAIR放送中で終了時点出演ボード"].join("")+m.rows.map(r=>r.title+r.sub).join("")+m.live.map(l=>l.title+l.station).join("");
-  try{await Promise.race([Promise.all([document.fonts.load(`600 15px "Klee One"`,words),document.fonts.load(`700 14px "Zen Kaku Gothic New"`,words),document.fonts.load(`400 12px "Zen Kaku Gothic New"`,words),document.fonts.load(`700 15px Montserrat`,"0123456789:/()ONAIR")]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
-  const W=390,S=3,X=16,CW=W-32,ROW=54,LIVE=98;
-  const t0=dayStart(m.now),G=[{ms:m.now,live:m.live,rows:m.rows.filter(r=>r.ms<t0+DAY)},{ms:t0+DAY+12*3600e3,live:[],rows:m.rows.filter(r=>r.ms>=t0+DAY)}].filter(g=>g.live.length||g.rows.length);
-  const GAP=12,HEAD=30;
-  const cardH=62+(G.length?G.length*HEAD+(G.length-1)*GAP:44)+m.live.length*LIVE+m.rows.length*ROW+6;
-  const H=24+cardH+56;
-  const cv=document.createElement("canvas");cv.width=W*S;cv.height=H*S;
-  const x=cv.getContext("2d");x.scale(S,S);x.textBaseline="alphabetic";
-  // 机とドット
-  x.fillStyle=C.desk;x.fillRect(0,0,W,H);x.fillStyle="rgba(64,56,47,.07)";
-  for(let i=0;i<W;i+=22)for(let j=0;j<H;j+=22){x.beginPath();x.arc(i+1,j+1,1,0,7);x.fill()}
-  // 紙
-  let y=24;
-  x.save();x.shadowColor="rgba(64,56,47,.16)";x.shadowBlur=24;x.shadowOffsetY=10;x.fillStyle=C.paper;x.fillRect(X,y,CW,cardH);x.restore();
-  x.save();x.translate(X+CW-78,y-8);x.rotate(6*Math.PI/180);x.fillStyle=C.mint;x.fillRect(0,0,56,16);x.restore();
-  // 見出し
-  const n=jst(m.now);
-  x.fillStyle=C.pencil;x.font=`600 16px ${F.hand}`;x.fillText("MUZE 今日はこれチェック！",X+16,y+30);
-  x.fillStyle=C.faded;x.font=`600 12px ${F.num}`;x.fillText(fit(x,`今日の出演＆明日までの締め切り ・ ${n.m}/${n.d}(${n.w}) ${hm(m.now)} 時点`,CW-32),X+16,y+50);
-  y+=62;
-  G.forEach((g,gi)=>{
-    if(gi){x.save();x.setLineDash([]);x.fillStyle=C.desk;x.fillRect(X,y,CW,GAP);x.restore();y+=GAP}
-    x.fillStyle=C.faded;x.font=`600 13px ${F.hand}`;x.fillText(dayHead(g.ms,m.now),X+16,y+21);y+=HEAD;
-    g.live.forEach(l=>{
-      const bx=X+10,bw=CW-20,top=y;
-      x.strokeStyle=C.pencil;x.lineWidth=1.5;x.strokeRect(bx+1,top+1,bw-2,LIVE-8);
-      x.font=`700 11px ${F.num}`;const pw=x.measureText("ON AIR").width+26;
-      x.fillStyle=C.pencil;rr(x,bx+12,top+12,pw,18,9);x.fill();
-      x.fillStyle="#e27a94";x.beginPath();x.arc(bx+21,top+21,3,0,7);x.fill();x.fillStyle="#fff";x.fillText("ON AIR",bx+28,top+25);
-      x.fillStyle=C.faded;x.font=`700 12px ${F.body}`;x.fillText(l.station,bx+12+pw+8,top+25);
-      const cd=left(l.s1).long+"で終了";x.fillStyle=C.pencil;x.font=`700 12px ${F.num}`;x.textAlign="right";x.fillText(cd,bx+bw-12,top+25);x.textAlign="left";
-      x.fillStyle=C.pencil;x.font=`700 16px ${F.body}`;x.fillText(fit(x,l.title,bw-24),bx+12,top+50);
-      x.fillStyle="rgba(64,56,47,.12)";rr(x,bx+12,top+60,bw-24,5,2.5);x.fill();
-      const pct=Math.min(1,Math.max(0,(m.now-l.s0)/(l.s1-l.s0)));x.fillStyle="#e27a94";rr(x,bx+12,top+60,Math.max(5,(bw-24)*pct),5,2.5);x.fill();
-      x.fillStyle=C.faded;x.font=`600 11px ${F.num}`;x.fillText(hm(l.s0),bx+12,top+80);x.textAlign="right";x.fillText(hm(l.s1),bx+bw-12,top+80);x.textAlign="left";
-      y+=LIVE;
-    });
-    x.setLineDash([4,4]);x.lineWidth=1.5;x.strokeStyle=C.line;
-    g.rows.forEach((r,ri)=>{
-      if(ri||g.live.length){x.beginPath();x.moveTo(X,y);x.lineTo(X+CW,y);x.stroke()}
-      x.fillStyle=C.pencil;x.font=`700 15px ${F.num}`;x.fillText(hm(r.ms),X+14,y+33);
-      if(r.app){x.strokeStyle="rgba(64,56,47,.35)";x.setLineDash([]);rr(x,X+72.75,y+18.75,30.5,16.5,8.25);x.stroke();x.setLineDash([4,4]);x.strokeStyle=C.line}else{x.fillStyle=C.berry;rr(x,X+72,y+18,32,18,9);x.fill()}
-      x.fillStyle=r.app?C.pencil:C.berryInk;x.font=`700 11px ${F.body}`;x.textAlign="center";x.fillText(r.app?"出演":"〆",X+88,y+31);x.textAlign="left";
-      const cd=left(r.ms).t;x.font=`700 12px ${F.num}`;const cw=x.measureText(cd).width;
-      x.fillStyle=r.urgent?C.red:C.pencil;x.textAlign="right";x.fillText(cd,X+CW-16,y+32);x.textAlign="left";
-      const tw=X+CW-16-cw-10-(X+114);
-      x.fillStyle=C.pencil;x.font=`700 14px ${F.body}`;x.fillText(fit(x,r.title,tw),X+114,y+24);
-      x.fillStyle=C.faded;x.font=`400 12px ${F.body}`;x.fillText(fit(x,r.sub,tw),X+114,y+42);
-      y+=ROW;
-    });
-    x.setLineDash([]);
-  });
-  x.setLineDash([]);
-  if(!m.rows.length&&!m.live.length){x.fillStyle=C.faded;x.font=`600 13px ${F.hand}`;x.fillText("今日の出演も、明日までの締め切りもないよ",X+16,y+24)}
-  // 下の名前
-  y=24+cardH+30;x.textAlign="center";
-  x.fillStyle=C.pencil;x.font=`700 12px ${F.body}`;x.fillText("MUZE TOOL BOX ｜ 締め切り・出演ボード",W/2,y);
-  x.fillStyle=C.faded;x.font=`500 10px ${F.num}`;x.fillText("rikomuze.github.io/muze-tool-box/deadline-board/",W/2,y+16);
-  return new Promise(r=>cv.toBlob(r,"image/png"));
+function ranges(host){
+ host.replaceChildren();host.className="ranges";
+ for(const n of [7,14,30]){
+  const btn=el("button",null,n===30?"1か月":n+"日間");btn.setAttribute("aria-pressed",spanDays===n);
+  btn.onclick=()=>{spanDays=n;offsetDays=0;ranges($("period"));if(view==="chart")render();if($("shareDlg").open)paintShare()};host.append(btn)
+ }
+}
+function days(start){
+ if(spanDays!==30)return spanDays;
+ const j=jst(start),d=Math.min(j.d,new Date(Date.UTC(j.y,j.m+1,0)).getUTCDate());
+ return (Date.UTC(j.y,j.m,d)-9*3600000-start)/DAY
+}
+const ink="#392f30",rose="#b73960",muted="#756863",teal="#307564";
+function paper(){
+ const c=el("canvas");c.width=1440;c.height=1800;const x=c.getContext("2d");x.scale(3,3);
+ const rect=(a,b,w,h,color)=>{x.fillStyle=color;x.fillRect(a,b,w,h)};
+ const font=(s,w)=>x.font=w+" "+s+"px -apple-system, 'Hiragino Sans', sans-serif";
+ const text=(a,b,str,s=14,w=600,color=ink,align="left")=>{font(s,w);x.fillStyle=color;x.textAlign=align;x.textBaseline="middle";x.fillText(str,a,b)};
+ const wrap=(str,width,size,weight=600)=>{
+  font(size,weight);const out=[];let line="";
+  for(const ch of str){if(ch==="\n"){out.push(line);line="";continue}if(line&&x.measureText(line+ch).width>width){out.push(line);line=""}line+=ch}
+  if(line)out.push(line);return out
+ };
+ return {x,c,rect,text,wrap}
+}
+function layout(rows,chart){
+ const p=paper(),pages=[];let page=[],y=122;
+ for(const row of rows){
+  const title=p.wrap(row.name,chart?143:318,chart?14:16,700);
+  const sub=p.wrap(row.sub||"",chart?143:318,12,500);
+  const height=Math.max(53,14+title.length*(chart?18:21)+sub.length*16);
+  if(y+height>515&&page.length){pages.push(page);page=[];y=122}
+  page.push({...row,y,height,title,sub});y+=height
+ }
+ p.c.width=0;pages.push(page);
+ for(const pack of pages){
+  if(!pack.length)continue;
+  const last=pack[pack.length-1],extra=Math.max(0,Math.min(24,(515-last.y-last.height)/pack.length));
+  pack.forEach((r,i)=>{r.y+=extra*i;r.height+=extra;r.shift=extra/2})
+ }
+ return pages
+}
+function drawPage(model,index,total,pic,now){
+ const {page,start,end,chart,title}=model,{x,c,rect,text}=paper(),count=(end-start)/DAY;
+ rect(0,0,480,600,"#fffcf6");rect(0,0,480,105,"#fff0ed");
+ for(let i=0;i<480;i+=14)rect(i,0,.65,105,"#f9e2dc");
+ for(let i=0;i<105;i+=14)rect(0,i,480,.65,"#f9e2dc");
+ text(21,22,"M A Z Z E L   /   M U Z E   T O O L   B O X",11,800,rose);
+ text(20,54,title,23,750);text(21,85,jst(start).y+"年 "+mdBoard(start)+" 〜 "+mdBoard(end-DAY),14);
+ if(!pic){text(454,51,"✦",27,700,rose,"right");text(428,34,"✦",14,700,"#da9432","right")}
+ if(pic){const f=86/Math.max(pic.naturalWidth,pic.naturalHeight),w=pic.naturalWidth*f,h=pic.naturalHeight*f;x.drawImage(pic,418-w/2,52-h/2,w,h)}
+ const col=286/count;
+ if(chart)for(let i=0;i<count;i++){
+  const j=jst(start+i*DAY),a=173+i*col;
+  if("土日".includes(j.w))rect(a,107,col,409,j.w==="土"?"#edf3f6":"#fcecef");
+  rect(a,107,.7,409,"#e6ded7");text(a+col/2,116,j.d,12,700,j.w==="日"?rose:ink,"center")
+ }
+ for(const r of page){
+  let y=r.y+15+r.shift;const a=chart?20:137;
+  if(!chart){text(20,y,r.date,13,700,r.show?teal:rose);text(20,y+20,r.time,15,700,r.show?teal:rose)}
+  for(const line of r.title){text(a,y,line,chart?14:16,700);y+=chart?18:21}
+  for(const line of r.sub){text(a,y,line,12,500,muted);y+=16}
+  const cy=r.y+r.height/2;
+  if(chart){
+   const pos=m=>173+((dayStart(m)-start)/DAY+.5)*col;
+   const until=r.until,continues=until>=end,right=continues?455:pos(until);
+   if(Number.isFinite(r.from)&&r.from<=until){
+    const left=Math.max(174,pos(r.from));rect(left,cy-5,Math.max(1,right-left),10,continues?"#bde1d6":"#f1bdcc")
+   }
+   if(continues)text(452,cy,"›",24,800,teal,"center");
+   else{x.beginPath();x.arc(right,cy,5,0,Math.PI*2);x.fillStyle=rose;x.fill()}
+  }
+  rect(20,r.y+r.height-1,440,.8,"#e6ded7")
+ }
+ if(!page.length)text(240,274,"この期間の予定はありません",16,600,muted,"center");
+ if(chart)text(20,532,"帯  受付期間     ●  締め切り     ›  翌週以降も受付     点のみは開始日未確認",11,600,rose);
+
+ text(20,553,[model.due&&("締め切り更新 "+(dataDate?stampBoard(ts(dataDate)):"不明")),model.air&&("出演更新 "+(airUpdated?stampBoard(ts(airUpdated)):"不明"))].filter(Boolean).join("　"),11,500,muted);
+ rect(20,565,440,1,"#e7dfd7");text(20,582,"非公式まとめ  ·  "+stampBoard(now)+" 作成（日本時間）",11,600,muted);text(459,582,index+" / "+total,12,700,rose,"right");return c
+}
+function chartPages(list,start,end){
+ const rows=list.filter(a=>dueMs(a)>=start&&(!Number.isFinite(ts(a.start))||ts(a.start)<end)&&Number.isFinite(dueMs(a))).sort(by("end")).map(a=>({a,name:nameOf(a).replace(/（MAZZEL）$/,"").replace("LINE先行","\nLINE先行"),from:ts(a.start),until:dueMs(a),sub:(a.start&&ts(a.start)>=start?stampBoard(ts(a.start))+" 〜 ":"")+"〆 "+stampBoard(dueMs(a))}));
+ return layout(rows,true).map(page=>({page,start,end,chart:true,title:labels[2],due:true}))
+}
+const ticket=a=>["ticket","event"].includes(a.category)||/番組観覧/.test(nameOf(a));
+function renderChart(all){
+ const host=$("timeline"),start=dayStart(Date.now())+offsetDays*DAY,range=el("div"),nav=el("div","ranges");
+ host.querySelectorAll("canvas").forEach(c=>c.width=0);
+ host.replaceChildren(el("h2",null,"ガント  ·  共通のチケット・観覧"),range,nav);ranges(range);
+ for(const [label,n] of [["‹ 前の週",-7],["今日",0],["次の週 ›",7]]){
+  const btn=el("button",null,label);btn.onclick=()=>{offsetDays=n?offsetDays+n:0;render()};nav.append(btn)
+ }
+ if(!gotDue){host.append(el("p",null,loaded?"締め切りデータを取得できませんでした":"読み込み中…"));return}
+ const list=catalog.filter(a=>ticket(a)&&!a.parentId),end=start+days(start)*DAY;
+ for(let day=start;day<end;day+=7*DAY){
+  const pages=chartPages(list,day,Math.min(day+7*DAY,end));
+  pages.forEach((m,i)=>{
+   const c=drawPage(m,i+1,pages.length,null,Date.now());c.setAttribute("aria-label",mdBoard(day)+"からの受付期間");
+   c.onclick=e=>{const y=e.offsetY/c.clientHeight*600;const row=m.page.find(r=>r.y<=y&&r.y+r.height>y);if(row)openDetail(items.find(a=>a.id===row.a.id)||row.a)};
+   host.append(c);
+   if(m.page.length){const details=el("details");details.append(el("summary",null,"予定の詳細  "+m.page.length+"件"));for(const r of m.page){const btn=el("button","event",r.name+"　"+r.sub);btn.onclick=()=>openDetail(items.find(a=>a.id===r.a.id)||r.a);details.append(btn)}host.append(details)}
+  })
+ }
+}
+let files=[],urls=[],generation=0;
+function models(now){
+ const start=dayStart(now),end=start+days(start)*DAY,out=[];
+ const publicItems=catalog.filter(a=>!a.parentId);
+ for(const input of $("pick").querySelectorAll(":checked")){
+  const k=+input.value,air=k===1||k===0&&$("shareApp").checked,due=k>1||k===0&&$("shareDue").checked;
+  if(!air&&!due)throw Error("今日の出演か締め切りを選んでください");
+  if(air&&!gotAir||due&&!gotDue)throw Error("共通の予定を取得できません。再読み込みしてください");
+  if(k===2){
+   for(let day=start;day<end;day+=7*DAY)out.push(...chartPages(publicItems.filter(ticket),day,Math.min(day+7*DAY,end)));
+   continue
+  }
+  const rows=[],limit=k?end:start+(due?2:1)*DAY;
+  function add(a,show){
+   const time=show?ts(a.start):dueMs(a);
+   if(!(time>=now&&time<(show&&!k?start+DAY:limit))&&!(show&&isLive(a,now)))return;
+   const [name,members]=parts(a);
+   rows.push({show,name:show?name.replace("（生配信）",""):name.replace(/\s+(見逃し|アーカイブ)$/,""),date:mdBoard(time),time:hm(time),sort:time,sub:[members,show?[a.station||MEDIA[a.media]||"出演",name.includes("（生配信）")?"生配信":""].filter(Boolean).join(" · "):kindOf(a).l,show&&isLive(a,now)?"放送中":""].filter(Boolean).join("  ·  ")})
+  }
+  if(air)appearances.forEach(a=>add(a,true));
+  if(due)publicItems.filter(a=>!k||["watch","listen"].includes(flowOf(a))).forEach(a=>add(a,false));
+  for(const page of layout(rows.sort((a,b)=>a.sort-b.sort),false))out.push({page,start,end:limit,title:k?labels[k]:air&&due?"今日の出演と明日までの締め切り":air?"今日の出演":"明日までの締め切り",air,due})
+ }
+ return out
+}
+function clearImages(){
+ generation++;files=[];urls.forEach(url=>URL.revokeObjectURL(url));urls=[];$("previews").replaceChildren();$("shareSave").disabled=true;$("shareNative").hidden=true;$("shareTextOnly").hidden=true
 }
 async function paintShare(){
-  const m=shareModel(),gen=++shareGen;
-  $("shareApp").textContent=`出演 ${m.na}`;$("shareDue").textContent=`締め切り ${m.nd}`;
-  $("shareApp").setAttribute("aria-pressed",String(shareApp));$("shareDue").setAttribute("aria-pressed",String(shareDue));
-  shareMsgNow=shareMsg(m);$("shareMsg").textContent=shareMsgNow;
-  $("shareX2").href="https://x.com/intent/post?text="+encodeURIComponent(shareMsgNow);
-  $("shareLine").href="https://line.me/R/share?text="+encodeURIComponent(shareMsgNow);
-  const blob=await drawShare(m);if(gen!==shareGen||!blob)return;
-  shareBlob=blob;if(shareUrl)URL.revokeObjectURL(shareUrl);shareUrl=URL.createObjectURL(blob);$("shareImg").src=shareUrl;
-  const f=shareFile(),can=!!(f&&navigator.canShare&&navigator.canShare({files:[f]}));
-  $("shareNative").hidden=!can;$("shareTextOnly").hidden=can;
+ clearImages();const g=generation,now=Date.now(),msg=$("shareMsg");
+ document.querySelector(".opts").hidden=!$("pick").querySelector("input").checked;
+ $("period").hidden=!$("pick").querySelector("input:not([value='0']):checked");
+ try{
+  const pages=models(now);
+  if(!pages.length)throw Error("画像の種類を選んでください");
+  msg.textContent="画像を準備しています…";
+  const local=[];
+  for(const [i,m] of pages.entries()){
+   const c=drawPage(m,i+1,pages.length,portrait,now);
+   const blob=await new Promise(resolve=>c.toBlob(resolve,"image/png"));c.width=0;
+   if(g!==generation)return;if(!blob)throw Error("画像を作成できません。期間を短くしてください");
+   local.push(new File([blob],"MAZZEL-"+dayKey(now)+"-"+(i+1)+".png",{type:"image/png"}))
+  }
+  files=local;
+  files.forEach((file,i)=>{
+   const link=el("a",null,(i+1)+"枚目を保存"),img=el("img"),url=URL.createObjectURL(file);
+   urls.push(url);img.src=url;img.alt=pages[i].title;link.href=url;link.download=file.name;$("previews").append(img,link)
+  });
+  const message="MAZZEL　"+[...new Set(pages.map(m=>m.title))].join("・")+"\nhttps://rikomuze.github.io/muze-tool-box/deadline-board/";
+  $("shareX2").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(message);
+  $("shareLine").href="https://social-plugins.line.me/lineit/share?text="+encodeURIComponent(message);
+  $("shareTextOnly").hidden=false;msg.textContent=files.length+"枚のプレビュー（画像を長押しして保存もできます）";
+  $("shareNative").hidden=!navigator.canShare?.({files});$("shareSave").disabled=false;$("shareSave").textContent=files.length>1?"全"+files.length+"枚を保存":"画像を保存"
+ }catch(e){if(g===generation)msg.textContent=e.message}
 }
-function shareName(){const n=jst(Date.now());return`mazzel-shimekiri-${n.m}${String(n.d).padStart(2,"0")}.png`}
-function shareFile(){try{return shareBlob?new File([shareBlob],shareName(),{type:"image/png"}):null}catch(e){return null}}
-function openShare(){shareBlob=null;$("shareImg").removeAttribute("src");$("shareNative").hidden=true;paintShare();if(!$("shareDlg").open)$("shareDlg").showModal();lockPage()}
+function openShare(){$("shareDlg").showModal();lockPage();$("shareDlg").querySelector(".sheet").scrollTop=0;paintShare()}
 async function shareNative(){
-  const f=shareFile();if(!f)return;
-  try{await navigator.share({files:[f],text:shareMsgNow})}catch(e){if(e&&e.name!=="AbortError")toast("シェアできなかった。画像を保存してから送ってね")}
+ if(!files.length)return;
+ try{await navigator.share({files})}catch(e){if(e.name!=="AbortError")$("shareMsg").textContent="共有できませんでした。画像を個別に保存してください"}
 }
-function saveShare(){
-  if(!shareUrl)return;
-  const a=document.createElement("a");a.href=shareUrl;a.download=shareName();document.body.append(a);a.click();a.remove();
-  toast("画像を保存したよ");
+function saveShare(){for(const link of $("previews").querySelectorAll("a"))link.click();if(files.length>1)$("shareMsg").textContent="一括保存できない場合は各画像の下から保存してください"}
+let picChange=0;
+async function loadPic(src,save){
+ const seq=++picChange;
+ try{
+  let img=new Image();img.src=src;await img.decode();
+  if(save){
+   const c=el("canvas"),scale=Math.min(1,512/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+   img=new Image();img.src=c.toDataURL();await img.decode()
+  }
+  if(seq!==picChange)return;
+  if(save)localStorage.setItem(picKey,img.src);
+  img.alt="";portrait=img;$("picMsg").textContent="画像を設定しました";render();if($("shareDlg").open)paintShare()
+ }catch(e){$("picMsg").textContent="画像を読み込めません。小さなPNGかJPEGをお試しください"}
+}
+function initBoard(){
+ $("vChart").onclick=()=>{view="chart";offsetDays=0;remember();render();scrollTo(0,0)};
+ labels.forEach((name,k)=>{const label=el("label"),input=el("input");input.type="checkbox";input.value=k;input.checked=k<2;label.append(input,name);$("pick").append(label)});
+ $("pick").onchange=paintShare;$("shareApp").onchange=paintShare;$("shareDue").onchange=paintShare;
+ ranges($("period"));$("shareDlg").addEventListener("close",clearImages);
+ $("upload").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;e.target.value="";
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>16000000){$("picMsg").textContent="16MB以下のPNG・JPEG・WebPを選んでください";return}
+  const url=URL.createObjectURL(file);try{await loadPic(url,true)}finally{URL.revokeObjectURL(url)}
+ };
+ $("removePic").onclick=()=>{picChange++;portrait=null;try{localStorage.removeItem(picKey)}catch{}$("picMsg").textContent="画像を外しました";render();paintShare()};
+ try{const src=localStorage.getItem(picKey);if(src?.startsWith("data:image/png;base64,"))loadPic(src,false)}catch{}
 }
 
-/* 出演のくわしくシート（締め切りと同じシートを使う） */
 function openApp(a){openId="app:"+a.id;fillApp(a);if(!$("detail").open)$("detail").showModal();lockPage()}
 function fillApp(a){
   const B=$("detailBody"),now=Date.now(),s0=ts(a.start),s1=ts(a.airEnd);B.textContent="";
@@ -998,12 +1103,14 @@ function render(){
   renderChips();renderNext(all);renderSoon(all);renderShows();
   $("vList").setAttribute("aria-pressed",String(view==="list"));$("vCal").setAttribute("aria-pressed",String(view==="cal"));
   $("listView").hidden=view!=="list";$("calView").hidden=view!=="cal";
-  if(view==="list"){renderTabs(all);renderList(all)}else renderCal(all);
+  $("timeline").hidden=view!=="chart";$("vChart").setAttribute("aria-pressed",view==="chart");
+  $("soon").hidden=view==="chart"||!loaded;
+  if(view==="chart")renderChart(all);else if(view==="list"){renderTabs(all);renderList(all)}else renderCal(all);
   if($("detail").open&&openId){
     if(openId.startsWith("app:")){const a=appearances.find(x=>"app:"+x.id===openId);if(a)fillApp(a);else $("detail").close()}
     else{const cur=items.find(x=>x.id===openId);if(cur)fillDetail(cur);else $("detail").close()}
   }
-  if($("shareDlg").open)paintShare();
+  
 }
 function remember(){try{localStorage.setItem("muze-deadline-board:ui",JSON.stringify({view,tab,filter}))}catch(e){}}
 
@@ -1171,8 +1278,7 @@ function bindSheetSwipe(dialog){
   $("detail").addEventListener("close",()=>{openId=null});
   $("shareBtn").onclick=openShare;$("shareX").onclick=()=>$("shareDlg").close();
   $("shareDlg").addEventListener("click",e=>{if(e.target===$("shareDlg"))$("shareDlg").close()});
-  $("shareApp").onclick=()=>{shareApp=!shareApp;if(!shareApp&&!shareDue)shareDue=true;paintShare()};
-  $("shareDue").onclick=()=>{shareDue=!shareDue;if(!shareApp&&!shareDue)shareApp=true;paintShare()};
+  initBoard();
   $("shareNative").onclick=shareNative;$("shareSave").onclick=saveShare;
   bindSheetSwipe($("detail"));
   bindSheetSwipe($("dlg"));
@@ -1181,9 +1287,9 @@ function bindSheetSwipe(dialog){
 })();
 (async()=>{
   loadStore();
-  try{const r=await fetch("deadlines.json",{cache:"no-cache"});const j=await r.json();catalog=Array.isArray(j.items)?j.items:[];dataDate=j.updatedAt||""}
+  try{const r=await fetch("deadlines.json",{cache:"no-cache"});const j=await r.json();if(!Array.isArray(j.items))throw Error(); catalog=j.items; gotDue=true;dataDate=j.updatedAt||""}
   catch(e){toast("締め切りデータを読み込めなかった。開き直してね")}
-  try{const r=await fetch("appearances.json",{cache:"no-cache"});const j=await r.json();appearances=(Array.isArray(j.items)?j.items:[]).filter(a=>a&&a.id&&!isNaN(ts(a.start)))}
+  try{const r=await fetch("appearances.json",{cache:"no-cache"});const j=await r.json();if(!Array.isArray(j.items))throw Error(); gotAir=true;airUpdated=j.updatedAt;appearances=j.items.filter(a=>a&&a.id&&!isNaN(ts(a.start)))}
   catch(e){/* 出演データがなくても締め切りは使える */}
   loaded=true;rebuild();
   if(!userTab){const ph=items.map(info);if(!ph.some(x=>x.ph==="go")&&ph.some(x=>x.ph==="undecided"))tab="undecided"}
