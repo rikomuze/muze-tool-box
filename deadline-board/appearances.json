@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T23:03:00Z",
+  "updatedAt": "2026-12-18T11:32:23Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1172,6 +1172,17 @@
       "url": "https://www.ntv.co.jp/music-award/",
       "note": "番組は17:30〜22:54。MAZZEL出演。マイケル・ジャクソンSPステージでは、RAN・SEITO・RYUKI・TAKUTOがTravis Japan、BE:FIRSTの選抜メンバーと共演。",
       "source": "日本テレビ 番組公式"
+    },
+    {
+      "id": "app-20270103-premier-melodix-sp-2027",
+      "short": "プレミアMelodiX! スペシャル2027（MAZZEL）",
+      "title": "大正製薬presents プレミアMelodiX!スペシャル2027（MAZZEL）",
+      "media": "tv",
+      "station": "テレ東系",
+      "start": "2027-01-03T23:45:00+09:00",
+      "url": "https://www.tv-tokyo.co.jp/melodix_premium/sp2027/",
+      "note": "MAZZEL出演。番組放送は1/3(日)23:45〜翌1:15。",
+      "source": "テレ東・番組公式X"
     }
   ]
 }
