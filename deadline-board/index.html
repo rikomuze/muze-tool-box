@@ -922,15 +922,20 @@ function shortLabel(a){
 }
 function digest(air,due){
  const names=arr=>[...new Set(arr.map(shortLabel))].join("、");
- const watch=due.filter(a=>["listen","watch"].includes(flowOf(a))),other=due.filter(a=>!watch.includes(a));
- const texts=[];
- if(air.length)texts.push("今日は"+names(air)+"！");
- if(watch.length){
-  const kinds=watch.map(a=>vb(a)===FLOW.listen?"聴き逃し":"見逃し");
-  texts.push(names(watch)+"の"+[...new Set(kinds)].join("・")+(air.length?"も":"は")+"今日までだよ。")
+ const lines=[],add=(arr,make,strong=false)=>{if(arr.length)lines.push({text:make(names(arr)),strong})};
+ const apply=due.filter(a=>kindOf(a).c==="apply");
+ const watch=due.filter(a=>["listen","watch"].includes(flowOf(a))&&vb(a)!==FLOW_DOWNLOAD);
+ const other=due.filter(a=>!apply.includes(a)&&!watch.includes(a));
+ // 先に締め切りをすべて案内し、それから出演。重要な種類はすべて太字。
+ add(apply,n=>n+"は今日が応募締切だよ。",true);
+ for(const kind of ["アーカイブ","見逃し","聴き逃し","視聴"]){
+  add(watch.filter(a=>kindOf(a).l===kind),n=>n+"の"+(kind==="視聴"?"視聴期限":kind)+"は今日までだよ。",true)
  }
- if(other.length)texts.push(names(other)+(texts.length?"も":"は")+"今日が締め切りだよ。");
- return texts
+ add(other,n=>n+"は今日が締切だよ。");
+ const terrestrial=air.filter(a=>channel(a)==="地上波");
+ add(terrestrial,n=>"今日は地上波の"+n+"に出演！",true);
+ add(air.filter(a=>!terrestrial.includes(a)),n=>"今日は"+n+(terrestrial.length?"もあるよ。":"があるよ。"));
+ return lines
 }
 function renderShows(){
   const sec=$("shows"),box=$("showsBox"),now=Date.now();
@@ -967,9 +972,9 @@ function renderSoon(all){
  if(portrait)b.append(portrait);
  msg.append(el("small",null,j.m+"月"+j.d+"日（"+j.w+"）"));
  const lines=digest(air,today);
- if(!gotDue||!gotAir)lines.push("一部の予定を取得できませんでした");
- if(!lines.length)lines.push(soonest?"次の締め切りは "+stampBoard(dueMs(soonest))+"、"+nameOf(soonest)+" だよ。":"直近の予定はありません");
- lines.forEach((line,i)=>msg.append(el(i?"span":"b",null,line)));b.append(msg);
+ if(!gotDue||!gotAir)lines.push({text:"一部の予定を取得できませんでした",strong:false});
+ if(!lines.length)lines.push({text:soonest?"次の締め切りは "+stampBoard(dueMs(soonest))+"、"+nameOf(soonest)+" だよ。":"直近の予定はありません",strong:!!soonest});
+ lines.forEach(line=>msg.append(el(line.strong?"b":"span",null,line.text)));b.append(msg);
  const rows=[...air.map(a=>({a,time:ts(a.start),show:true})),...due.map(a=>({a,time:dueMs(a)}))].sort((a,b)=>a.time-b.time);
  for(const tomorrow of [false,true]){
   const set=rows.filter(r=>(r.time>=next)===tomorrow);if(!set.length)continue;
