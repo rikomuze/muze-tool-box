@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T22:06:16Z",
+  "updatedAt": "2026-12-19T04:02:59Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1103,7 +1103,7 @@
       "start": "2026-12-20T19:00:00+09:00",
       "airEnd": "2026-12-20T21:00:00+09:00",
       "url": "https://funky802.com/site/blog/1719",
-      "note": "番組放送枠は19:00〜21:00。",
+      "note": "番組放送枠は19:00〜21:00。radiko 19時台：https://radiko.jp/mobile/events/14361892?play=auto\nradiko 20時台：https://radiko.jp/mobile/events/14361893?play=auto",
       "source": "MAZZEL公式・FM802「NEO(N)POP」",
       "xUrl": "https://x.com/mazzel_official/status/2132312126584930772"
     },
@@ -1158,9 +1158,9 @@
       "media": "tv",
       "station": "テレ東",
       "start": "2026-12-22T02:50:00+09:00",
-      "url": "https://bangumi.org/tv_events/AmdQQwH70AM?overwrite_area=23",
+      "url": "https://www.tv-tokyo.co.jp/broad_tvtokyo/program/detail/202612/22545_202612212650.html",
       "note": "12/21(月)深夜26:50〜27:20。MAZZEL「BANQUET BANG」と未公開トークを放送。",
-      "source": "テレ東・Gガイド番組表"
+      "source": "テレ東公式"
     },
     {
       "id": "app-20261228-ntv-music-award-2026",
