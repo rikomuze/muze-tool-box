@@ -685,6 +685,7 @@ const isAudio=it=>flowOf(it)==="listen"||it.media==="radio"||/聴き逃し|聴�
 // 種類スタンプ。見る系（見逃し・聴き逃し・アーカイブ）・応募・購入（支払い含む）で色を分ける
 function kindOf(it){
   const f=flowOf(it),t=(it.short||"")+" "+(it.title||"");
+  if(it.id==="muzeum-foyer-photo-save-20261224")return{c:"watch",l:"写真保存"};
   if(f==="watch"||f==="listen")return{c:"watch",l:/アーカイブ/.test(t)?"アーカイブ":isAudio(it)?"聴き逃し":/見逃し|TVer|NHK ONE|配信期限/.test(t)?"見逃し":"視聴"};
   if(f==="buy")return{c:"buy",l:"購入"};
   if(f==="pay")return{c:"buy",l:"支払い"};
@@ -694,7 +695,8 @@ function kindOf(it){
 const canCal=(it,i)=>!isNaN(ts(it.end))&&dueMs(it)>Date.now()&&i.ph!=="done"&&i.ph!=="pass";
 // ラジオの聴き逃し（radiko など）は「見る」ではなく「聴く」
 const FLOW_DOWNLOAD={yes:"DLする",no:"しない",did:"DLした",fin:"watched",steps:["DLする","DLした"]};
-const vb=it=>it.id==="touch-dl-campaign-reward-download-20261130"?FLOW_DOWNLOAD:flowOf(it)==="watch"&&isAudio(it)?FLOW.listen:FLOW[flowOf(it)];
+const FLOW_PHOTO_SAVE={...FLOW_DOWNLOAD,yes:"保存する",did:"保存した",steps:["保存する","保存した"]};
+const vb=it=>it.id==="muzeum-foyer-photo-save-20261224"?FLOW_PHOTO_SAVE:it.id==="touch-dl-campaign-reward-download-20261130"?FLOW_DOWNLOAD:flowOf(it)==="watch"&&isAudio(it)?FLOW.listen:FLOW[flowOf(it)];
 // 直近の締め切り一覧は決定ではなく実行済みの記録だけを行う。
 function deadlineDone(it){
   const v=vb(it);
@@ -954,7 +956,7 @@ function digest(air,due){
  const names=arr=>[...new Set(arr.map(shortLabel))].join("、");
  const lines=[],add=(arr,make,strong=false)=>{if(arr.length)lines.push({text:make(names(arr)),strong})};
  const apply=due.filter(a=>kindOf(a).c==="apply");
- const watch=due.filter(a=>["listen","watch"].includes(flowOf(a))&&vb(a)!==FLOW_DOWNLOAD);
+ const watch=due.filter(a=>["listen","watch"].includes(flowOf(a))&&vb(a)!==FLOW_DOWNLOAD&&vb(a)!==FLOW_PHOTO_SAVE);
  const other=due.filter(a=>!apply.includes(a)&&!watch.includes(a));
  // 先に締め切りをすべて案内し、それから出演。重要な種類はすべて太字。
  add(apply,n=>n+"は今日が応募締切だよ。",true);
