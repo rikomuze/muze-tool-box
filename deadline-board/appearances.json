@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T04:02:59Z",
+  "updatedAt": "2026-12-19T10:51:02Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1181,7 +1181,7 @@
       "station": "テレ東系",
       "start": "2027-01-03T23:45:00+09:00",
       "url": "https://www.tv-tokyo.co.jp/melodix_premium/sp2027/",
-      "note": "MAZZEL出演。番組放送は1/3(日)23:45〜翌1:15。",
+      "note": "MAZZELは「Touch」を披露。番組放送は1/3(日)23:45〜翌1:15。\nMAZZEL公式告知：https://x.com/mazzel_official/status/2134113003377455570",
       "source": "テレ東・番組公式X"
     },
     {
