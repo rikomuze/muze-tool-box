@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T11:06:57Z",
+  "updatedAt": "2026-12-19T14:03:40Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -620,8 +620,8 @@
     },
     {
       "id": "muzeum-fc-bangumi-kanran-20261220",
-      "short": "MUZEUM会員限定 番組観覧",
-      "title": "MUZEUM会員限定 番組観覧募集（抽選）",
+      "short": "Mステ SUPER LIVE 2026 観覧（MUZEUM）",
+      "title": "ミュージックステーション SUPER LIVE 2026 MUZEUM会員限定 観覧募集（抽選）",
       "category": "ticket",
       "flow": "lottery",
       "tag": "MUZEUM",
@@ -630,7 +630,7 @@
       "resultAt": "2026-12-23T20:00:00+09:00",
       "resultNote": "12/23(水)20:00頃、当選者にのみメールで通知。",
       "url": "https://service.bwithu.app/",
-      "note": "応募はB with UのMUZEUM内の番組観覧告知から。観覧はスタンディング形式で、集合から解散まで約5時間。",
+      "note": "12/25(金)の「ミュージックステーション SUPER LIVE 2026」の観覧募集。応募はB with UのMUZEUM内の観覧告知から。観覧はスタンディング形式で、集合から解散まで約5時間。",
       "source": "MUZEUM公式会員向け告知"
     },
     {
