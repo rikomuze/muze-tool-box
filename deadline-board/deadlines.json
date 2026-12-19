@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:58:04Z",
+  "updatedAt": "2026-12-19T04:02:59Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -686,6 +686,45 @@
       "source": "JAPAN JAM公式・MAZZEL公式",
       "resultAt": "2026-12-24T16:00:00+09:00",
       "resultNote": "12/24(木)16:00 当落発表。入金は12/28(月)16:00まで。"
+    },
+    {
+      "id": "best-artist-2026-part1-tver",
+      "short": "ベストアーティスト2026 PART1（MAZZEL）",
+      "title": "ベストアーティスト2026 PART1（MAZZEL）TVer見逃し",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "addedAt": "2026-12-19T04:02:59Z",
+      "end": "",
+      "url": "https://tver.jp/episodes/epr3s3ciel",
+      "note": "11/28(土)放送。30:30頃からMAZZEL「So Strawberry」。",
+      "source": "TVer当該回"
+    },
+    {
+      "id": "dayday-20261209-eiki-tver",
+      "short": "DayDay.「ナゼ？ナゼ？」（EIKI）",
+      "title": "DayDay.「ナゼ？ナゼ？」新語特集（EIKI）TVer見逃し",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "addedAt": "2026-12-19T04:02:59Z",
+      "end": "",
+      "url": "https://tver.jp/episodes/epoxaawsd6",
+      "note": "12/9(水)放送の新語特集。",
+      "source": "TVer当該回"
+    },
+    {
+      "id": "nonstop-20260609-mazzel-tver",
+      "short": "ノンストップ！ MAZZEL独占取材",
+      "title": "ノンストップ！ MAZZEL独占取材 TVer見逃し",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "addedAt": "2026-12-19T04:02:59Z",
+      "end": "",
+      "url": "https://tver.jp/episodes/eptg9ah8ag",
+      "note": "6/9(火)放送。アリーナツアーファイナルの取材に未放送インタビューを加えた特別版。",
+      "source": "TVer当該回"
     }
   ]
 }
