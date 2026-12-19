@@ -140,7 +140,31 @@ const amt=v=>Math.max(0,Math.min(100000000,Math.round(Number(v)||0)));
 const chosen=()=>events.filter(e=>plans[e.id]);
 const cost=e=>amt(plans[e.id].ticket??e.price)+amt(plans[e.id].fee)+amt(plans[e.id].travel)+amt(plans[e.id].hotel);
 function savePlan(){try{localStorage.setItem(planKey,JSON.stringify(plans))}catch{alert("端末に保存できませんでした")}}
-function agenda(){let out=[];for(const e of chosen()){out.push({day:e.day,end:e.lastDay,title:e.name+(e.id==="dunk"?" 開催期間（出演日未発表）":" 出演日")});for(const w of enrollment(e).windows){if(w.end&&until(w)>=now())out.push({day:w.end.slice(0,10),stamp:w.end,title:e.name+" 申込締切"});if(toDate(w.start)>now())out.push({day:w.start.slice(0,10),stamp:w.start,title:e.name+" 受付開始"})}for(const w of board){const t=w.start||w.end;if(w.tag===e.tag&&/当落/.test(w.short||"")&&toDate(t)>=now())out.push({day:t.slice(0,10),stamp:t,title:e.name+" "+w.short})}}return [...new Map(out.map(x=>[x.title+(x.stamp||x.day),x])).values()].sort((a,b)=>(a.stamp||a.day).localeCompare(b.stamp||b.day))}
+function agenda(){
+ const out=[],at=now();
+ for(const e of chosen()){
+  out.push({day:e.day,end:e.lastDay,title:e.name+(e.id==="dunk"?" 開催期間（出演日未発表）":" 出演日")});
+  const resultTimes=new Set();
+  for(const w of enrollment(e,at).windows){
+   const cutoff=until(w),start=toDate(w.start),result=toDate(w.resultAt);
+   if(cutoff!==null&&cutoff>=at)out.push({day:w.end.slice(0,10),stamp:w.end,title:e.name+" 申込締切"});
+   if(start!==null&&start>at)out.push({day:w.start.slice(0,10),stamp:w.start,title:e.name+" 受付開始"});
+   if(result!==null&&result>=at){
+    const round=(w.short||w.title||"チケット").replace(/（MAZZEL）$/,"").replace(/（抽選）$/,"");
+    out.push({day:w.resultAt.slice(0,10),stamp:w.resultAt,title:(round.startsWith(e.name)?round:e.name+" "+round)+" 当落"});
+    resultTimes.add(result);
+   }
+  }
+  for(const w of board){
+   if(w.tag!==e.tag||!/当落/.test(w.short||""))continue;
+   const t=w.start||w.end,stamp=toDate(t);
+   if(stamp!==null&&stamp>=at&&!resultTimes.has(stamp)){
+    out.push({day:t.slice(0,10),stamp:t,title:(w.short.startsWith(e.name)?w.short:e.name+" "+w.short)});
+   }
+  }
+ }
+ return [...new Map(out.map(x=>[x.title+(x.stamp||x.day),x])).values()].sort((a,b)=>(a.stamp||a.day).localeCompare(b.stamp||b.day));
+}
 function renderPlan(){const list=chosen(),total=list.reduce((n,e)=>n+cost(e),0),confirmed=list.filter(e=>plans[e.id].stage==="参戦確定").reduce((n,e)=>n+cost(e),0),unknown=list.some(e=>e.price==null&&plans[e.id].ticket==null);$("planTotal").textContent=list.length?list.length+"公演 / "+money(total)+(unknown?"＋未発表分":""):"未選択";for(const row of $("results").querySelectorAll(".festival-row")){const e=events.find(e=>e.name===row.getAttribute("aria-label"));if(!e)continue;let b=row.querySelector(".wish");if(!b){b=document.createElement("button");b.className="wish";b.type="button";b.dataset.wish=e.id;b.setAttribute("aria-label",e.name+"：行きたい");row.querySelector(".apply-cell").append(b)}b.textContent=plans[e.id]?"♥ 行きたい":"♡ 行きたい";b.setAttribute("aria-pressed",String(!!plans[e.id]))}if($("planPanel").hidden){$("planToggle").textContent="予定・費用を見る";return}const opened=new Set([...$("planPanel").querySelectorAll("details[open]")].map(d=>d.dataset.plan));$("planPanel").innerHTML='<div class="plan-summary"><div><small>予定費用</small><div class="planamount">'+money(total)+(unknown?'<small> ＋未発表分</small>':'')+'</div></div><div><small>参戦確定分</small><b>'+money(confirmed)+'</b></div></div>'+list.map(e=>'<article class="planitem"><div class="planrow"><strong>'+escapeText(e.name)+'</strong><b>'+ (e.price==null&&plans[e.id].ticket==null?(cost(e)?money(cost(e))+'＋未定':'未定'):money(cost(e)))+'</b></div><div class="planrow"><select data-stage="'+e.id+'" aria-label="'+escapeText(e.name)+'の参戦状況">'+stages.map(s=>'<option'+(plans[e.id].stage===s?' selected':'')+'>'+s+'</option>').join("")+'</select><button class="plain planedit" data-edit="'+e.id+'">費用編集 ›</button><button class="plain planremove" data-remove="'+e.id+'" aria-label="'+escapeText(e.name)+'を予定から外す">×</button></div><details data-plan="'+e.id+'"><summary class="sr-only">費用の内訳</summary><div class="planfields">'+fields.map(([k,l])=>'<label>'+l+'（円）<input type="number" min="0" max="100000000" inputmode="numeric" data-cost="'+e.id+'" data-field="'+k+'" value="'+escapeText(plans[e.id][k]??(k==="ticket"?e.price??"":0))+'"></label>').join("")+'</div></details></article>').join("")+(!list.length?'<p>♡ 行きたい を押して追加</p>':'')+'<div class="plan-calendar-head"><h2>参戦カレンダー</h2>'+(list.length?'<button id="exportPlan" class="plain">カレンダー登録 ↗</button>':'')+'</div>'+agenda().map(x=>'<div class="plandate"><strong>'+escapeText(x.stamp?fmt(x.stamp):x.day.slice(5).replace("-","/")+(x.end?"〜"+x.end.slice(5).replace("-","/"):""))+'</strong><span>'+escapeText(x.title)+'</span></div>').join("")+'<p class="note">このブラウザに保存</p>';for(const d of $("planPanel").querySelectorAll("details"))d.open=opened.has(d.dataset.plan);$("planToggle").textContent="閉じる";$("planPanel").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const d=b.closest("article").querySelector("details");d.open=!d.open})}
 function exportCalendar(){const stamp=s=>new Date(s).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");const day=s=>s.replace(/-/g,"");const next=s=>new Date(Date.parse(s+"T00:00:00Z")+86400000).toISOString().slice(0,10);const esc=s=>s.replace(/\\/g,"\\\\").replace(/,/g,"\\,").replace(/;/g,"\\;").replace(/\n/g,"\\n");let lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MUZE TOOL BOX//Festival//JA"];for(const x of agenda())lines.push("BEGIN:VEVENT","UID:"+encodeURIComponent(x.title+(x.stamp||x.day))+"@muze-tool-box","DTSTAMP:"+stamp(new Date()),x.stamp?"DTSTART:"+stamp(x.stamp):"DTSTART;VALUE=DATE:"+day(x.day),x.stamp?"DTEND:"+stamp(Date.parse(x.stamp)+900000):"DTEND;VALUE=DATE:"+day(next(x.end||x.day)),"SUMMARY:"+esc(x.title),"END:VEVENT");lines.push("END:VCALENDAR");const url=URL.createObjectURL(new Blob([lines.join("\r\n")+"\r\n"],{type:"text/calendar"}));const a=document.createElement("a");a.href=url;a.download="muze-festival-plan.ics";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}
 $("planToggle").onclick=()=>{$("planPanel").hidden=!$("planPanel").hidden;$("planToggle").setAttribute("aria-expanded",String(!$("planPanel").hidden));renderPlan()};
