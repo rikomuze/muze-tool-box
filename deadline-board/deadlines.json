@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T10:50:19Z",
+  "updatedAt": "2026-12-19T11:06:57Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -688,6 +688,17 @@
       "source": "JAPAN JAM公式・MAZZEL公式",
       "resultAt": "2026-12-24T16:00:00+09:00",
       "resultNote": "12/24(木)16:00 当落発表。入金は12/28(月)16:00まで。"
+    },
+    {
+      "id": "muzeum-foyer-photo-save-20261224",
+      "short": "MUZEUM Foyer 写真保存期限",
+      "title": "MUZEUM Foyer 投稿写真の保存期限",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "MUZEUM",
+      "end": "2026-12-24T23:59:00+09:00",
+      "note": "MUZEUM Foyerは12/24(木)23:59に終了。保存したい写真を開き、右上のダウンロードマークをタップ。",
+      "source": "MUZEUMスタッフ公式案内"
     }
   ]
 }
