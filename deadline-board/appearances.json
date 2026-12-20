@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T03:58:32Z",
+  "updatedAt": "2026-12-20T10:50:12Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -894,8 +894,8 @@
       "start": "2026-12-25T16:30:00+09:00",
       "end": "2026-12-25T23:10:00+09:00",
       "url": "https://www.tv-asahi.co.jp/music/superlive2026/",
-      "note": "MAZZEL出演決定。個別出演時刻は未発表。",
-      "source": "MAZZEL公式X"
+      "note": "MAZZELは「Touch」を披露。番組放送は16:30〜23:10。\n歌唱曲：https://post.tv-asahi.co.jp/post-924003/",
+      "source": "テレビ朝日公式・MAZZEL公式X"
     },
     {
       "id": "app-20261228-mtv-mazzel-starglow",
