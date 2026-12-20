@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T22:01:43Z",
+  "updatedAt": "2026-12-20T01:50:34Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -710,6 +710,7 @@
       "category": "stream",
       "flow": "watch",
       "tag": "MUZEUM",
+      "addedAt": "2026-12-19",
       "end": "2026-12-24T23:59:00+09:00",
       "note": "MUZEUM Foyerは12/24(木)23:59に終了。保存したい写真を開き、右上のダウンロードマークをタップ。",
       "source": "MUZEUMスタッフ公式案内"
