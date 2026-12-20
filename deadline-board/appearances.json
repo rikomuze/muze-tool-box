@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T22:02:53Z",
+  "updatedAt": "2026-12-20T01:28:30Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1141,14 +1141,15 @@
     },
     {
       "id": "app-20261226-talkabout-kairyu",
-      "short": "TALK ABOUT（KAIRYU）",
-      "title": "TBSラジオ「TALK ABOUT」KAIRYU（MC）",
+      "short": "TALK ABOUT（KAIRYU・RAN・RYUKI）",
+      "title": "TBSラジオ「TALK ABOUT」KAIRYU（MC）・RAN、RYUKI（生出演ゲスト）",
       "media": "radio",
       "station": "TBSラジオ",
       "start": "2026-12-26T22:00:00+09:00",
       "airEnd": "2026-12-26T23:30:00+09:00",
       "url": "https://www.tbsradio.jp/talk/",
-      "source": "BMSG公式カレンダー・TBSラジオ"
+      "source": "TBSラジオ・radiko",
+      "note": "「目指せ47都道府県！日本列島リスナー生電話SP」。RAN・RYUKIは22:00からと23時台に生出演。"
     },
     {
       "id": "app-20261222-premier-melodix-year-end",
