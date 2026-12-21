@@ -75,8 +75,8 @@ window.MUZE_DAY_EVENTS = (function () {
       id: "fukuoka-music-fes27", date: "2027-01-30", kind: "OTHER", tag: "その他",
       name: "FUKUOKA MUSIC FES. 2027", title: "FUKUOKA MUSIC FES. 2027 supported by Trunk",
       venue: "みずほPayPayドーム福岡",
-      official: [{ label: "開場", time: "09:00" }, { label: "開演", time: "10:20" }],
-      note: "MAZZEL出演日：1/30(土)。"
+      official: [{ label: "開場", time: "09:00" }, { label: "開演", time: "10:20" }, { label: "MAZZEL出演", time: "17:50" }],
+      note: "MAZZELはRIGHT STAGEに出演。"
     },
     {
       id: "uniharu-2027-mazzel", date: "2027-02-20", kind: "OTHER", tag: "その他",
