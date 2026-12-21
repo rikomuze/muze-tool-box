@@ -1362,14 +1362,34 @@ function linkedVisible(it){
   if(it.parentVisibility==="participated")return ["applied","won","paid","watched"].includes(parent.status);
   return parent.status==="won" || parent.status==="paid";
 }
+// Keep all windows and records; collapse only the actionable list by performance.
+function nearestSalesForList(all,now){
+  const chosen=new Map();
+  const rank=(it)=>{
+    const start=ts(it.start),end=dueMs(it);
+    if(it.saleClosed||(Number.isFinite(end)&&end<=now))return null;
+    const future=Number.isFinite(start)&&start>now;
+    if(!Number.isFinite(end)&&!it.endsOnSellout)return null;
+    if(it.endsOnSellout&&ts(it.eventDate)+DAY<=now)return null;
+    return future?[1,start,Number.isFinite(end)?end:Infinity]:[0,Number.isFinite(end)?end:Infinity,Number.isFinite(start)?-start:0];
+  };
+  const earlier=(a,b)=>a[0]<b[0]||a[0]===b[0]&&(a[1]<b[1]||a[1]===b[1]&&a[2]<b[2]);
+  for(const it of all){
+    if(!it.saleGroup||it._custom)continue;
+    const r=rank(it),prev=chosen.get(it.saleGroup);
+    if(r&&(!prev||earlier(r,prev.rank)))chosen.set(it.saleGroup,{id:it.id,rank:r});
+  }
+  return all.filter(it=>!it.saleGroup||it._custom||!["before","undecided"].includes(it._i.sub)||chosen.get(it.saleGroup)?.id===it.id);
+}
 function render(){
   const all=items.filter(linkedVisible).map(it=>({...it,_i:info(it)}));
-  renderChips();renderNext(all);renderSoon(all);renderShows();
+  const listing=nearestSalesForList(all,Date.now());
+  renderChips();renderNext(all);renderSoon(listing);renderShows();
   $("vList").setAttribute("aria-pressed",String(view==="list"));$("vCal").setAttribute("aria-pressed",String(view==="cal"));
   $("listView").hidden=view!=="list";$("calView").hidden=view!=="cal";
   $("timeline").hidden=view!=="chart";$("vChart").setAttribute("aria-pressed",view==="chart");
   $("soon").hidden=view!=="list"||!loaded;
-  if(view==="chart")renderChart(all);else if(view==="list"){renderTabs(all);renderList(all)}else renderCal(all);
+  if(view==="chart")renderChart(all);else if(view==="list"){renderTabs(listing);renderList(listing)}else renderCal(all);
   if($("detail").open&&openId){
     if(openId.startsWith("app:")){const a=appearances.find(x=>"app:"+x.id===openId);if(a)fillApp(a);else $("detail").close()}
     else{const cur=items.find(x=>x.id===openId);if(cur)fillDetail(cur);else $("detail").close()}
