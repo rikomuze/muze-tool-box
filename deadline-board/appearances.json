@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T14:05:14Z",
+  "updatedAt": "2026-12-21T01:45:44Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1252,6 +1252,28 @@
       "url": "https://www.m-on.jp/program/detail/hits-on-drama-2026/",
       "note": "番組は22:30〜24:00。『再生のウズメ』主題歌、MAZZEL「Touch」のミュージックビデオを放送。",
       "source": "MUSIC ON! TV公式"
+    },
+    {
+      "id": "app-20261225-fod-duo-mission-s2-ep4",
+      "short": "MAZZEL DUO MISSION S2 #4（KAIRYU・RAN）",
+      "title": "FOD「MAZZEL DUO MISSION」シーズン2 第4回（KAIRYU・RAN）配信開始",
+      "media": "stream",
+      "station": "FOD",
+      "start": "2026-12-25T12:00:00+09:00",
+      "url": "https://fod.fujitv.co.jp/title/71ch",
+      "note": "KAIRYU・RANがミッションに挑戦。",
+      "source": "MAZZEL公式週間スケジュール・FOD公式"
+    },
+    {
+      "id": "app-20261225-mtv-vmaj-behind-vol1",
+      "short": "MTV VMAJ 2026 舞台裏 Vol.1",
+      "title": "MTV「MTV VMAJ 2026 -Behind The Scenes- Vol.1」（MAZZEL）",
+      "media": "tv",
+      "station": "MTV JAPAN",
+      "start": "2026-12-25T16:00:00+09:00",
+      "url": "https://www.skyperfectv.co.jp/program/detail/?uid=i36641936",
+      "note": "授賞式の舞台裏を紹介。番組放送は16:00〜16:30。",
+      "source": "MAZZEL公式週間スケジュール・スカパー！番組表"
     }
   ]
 }
