@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T06:38:35Z",
+  "updatedAt": "2026-12-21T06:55:46Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -785,13 +785,13 @@
       "flow": "buy",
       "tag": "TGC",
       "start": "2026-11-28T10:00:00+09:00",
-      "end": "",
-      "url": "https://tgc.girlswalker.com/27ss/ticket/",
-      "source": "マイナビ TGC 2027 S/S公式",
-      "note": "TGC CARD会員対象。新規入会も対象です。",
+      "end": "2027-01-22",
+      "url": "https://www.aeon.co.jp/campaign/lp/tgc/ticket_presale/",
+      "source": "イオンカード公式・マイナビ TGC公式",
+      "note": "TGC CARD会員対象。AEON Payアプリへのカード登録が必要です。\n予定枚数に達し次第終了。",
       "endsOnSellout": true,
       "eventDate": "2027-03-06",
-      "officialUrl": "https://tgc.girlswalker.com/27ss/artist/",
+      "officialUrl": "https://tgc.girlswalker.com/27ss/ticket/",
       "saleGroup": "tgc2027ss"
     },
     {
