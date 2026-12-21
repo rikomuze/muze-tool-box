@@ -207,7 +207,7 @@ html.modal-open,html.modal-open body{overscroll-behavior:none}
 .tl .v{font-family:var(--f-num);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
 .tl .rn{display:block;font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--faded)}
 .tl li.now .v{color:var(--pencil)}
-.desc{font-size:13.5px;line-height:1.7;margin:0;overflow-wrap:anywhere}
+.desc{font-size:13.5px;line-height:1.7;margin:0;overflow-wrap:anywhere;white-space:pre-line}
 .src{font-size:11.5px;color:var(--faded)}
 .linkb{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid var(--line2);font-weight:700;font-size:14px;text-decoration:none;color:var(--pencil);background:var(--paper)}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
@@ -673,6 +673,7 @@ function info(it){
   if(st==="skip"||dec==="no")return{ph:"pass",sub:"pass"};
   if(st==="won")return{ph:"go",sub:"won"};
   if(st==="applied")return isLot(it)?{ph:"go",sub:"applied"}:{ph:"done",sub:"fin"};
+  if(it.endsOnSellout&&(it.saleClosed||ts(it.eventDate)+DAY<=now))return{ph:"done",sub:"expired"};
   if(dec==="yes")return{ph:"go",sub:end<now?"missed":"before"};
   if(end<now)return{ph:"done",sub:"expired"};
   return{ph:"undecided",sub:"undecided"};
@@ -796,6 +797,7 @@ function card(it,kind){
   // stub
   let sMs=endMs,k="〆",sIsD=false;
   if(kind==="result"||(!kind&&i.sub==="applied"&&!isNaN(resMs))){sMs=resMs;k="当落";sIsD=isD(it.resultAt)}
+  if(it.endsOnSellout&&k==="〆"&&isNaN(sMs)&&!isNaN(startMs)){sMs=startMs;k="受付"}
   const st=el("div","stub");
   if(!isNaN(sMs)){const j=jst(sMs);if(k!=="〆")st.append(el("span","kd",k));st.append(el("b",null,`${j.m}/${j.d}`),el("span","wd",j.w));if(!sIsD)st.append(el("span","tm",`${j.h}:${j.mi}`))}
   else st.append(el("b",null,"?"));
@@ -804,7 +806,8 @@ function card(it,kind){
   m.append(titleParts(it));
   const sub=el("span","sub");
   if(active){
-    if(!isNaN(startMs)&&startMs>now)sub.append(el("span","cd",`${md(it.start)}から`));
+    if(it.endsOnSellout&&!it.end)sub.append(el("span","cd","売り切れ次第終了"));
+    else if(!isNaN(startMs)&&startMs>now)sub.append(el("span","cd",`${md(it.start)}から`));
     else if(L.t)sub.append(el("span","cd"+(L.u?" u":""),L.t));
   }
   // 種類：タイトルに同じ言葉があるとき、当落日を出すとき（＝応募だとわかる）は省く
@@ -1345,6 +1348,7 @@ function fillApp(a){
   li.append(v);tl.append(li);B.append(tl);
   if(a.note)B.append(el("p","desc",a.note));
   if(a.url){const l=el("a","linkb","番組・配信のページをひらく ↗");l.href=a.url;l.target="_blank";l.rel="noopener";B.append(l)}
+  if(a.officialUrl&&a.officialUrl!==a.url){const l=el("a","linkb","番組の公式案内 ↗");l.href=a.officialUrl;l.target="_blank";l.rel="noopener";B.append(l)}
   if(a.xUrl){const l=el("a","linkb","公式のポストを見る ↗");l.href=a.xUrl;l.target="_blank";l.rel="noopener";B.append(l)}
   if(s0>now)B.append(calBox({id:a.id,short:a.short||a.title,end:a.start,_to:a.airEnd,_pre:"出演 "}));
   if(a.source)B.append(el("div","src","出典："+a.source));
@@ -1383,13 +1387,14 @@ function fillDetail(it){
   B.append(el("h3",null,it.title||nameOf(it)));
   if(i.ph!=="pass")B.append(stepBar(it,i,true));
   const tl=el("ol","tl"),steps=[];
-  if(it.start)steps.push(["受付",it.start]);steps.push(["〆",it.end]);if(it.resultAt||it.resultNote)steps.push([isLot(it)?"当落":"特典",it.resultAt,it.resultNote]);
+  if(it.start)steps.push(["受付",it.start]);steps.push(["〆",it.end,null,null,it.endsOnSellout?(it.saleClosed?"受付終了":"売り切れ次第終了"):null]);if(it.resultAt||it.resultNote)steps.push([isLot(it)?"当落":"特典",it.resultAt,it.resultNote,it.resultEnd]);
   let cur=-1;if(i.ph==="go"||i.ph==="undecided"){cur=(i.sub==="applied"||i.sub==="won")?steps.findIndex(s=>s[0]==="当落"):steps.findIndex(s=>ts(s[1])>now)}
   steps.forEach((s,n)=>{const li=el("li");if(n===cur)li.classList.add("now");else if(ts(s[1])<now)li.classList.add("done");
-    li.append(el("span","k",s[0]));const v=el("span","v",s[1]?fmt(s[1]):"未定");if(n===cur&&s[0]!=="当落"){const L=left(ts(s[1]));if(L.long)v.append(el("span","rn",L.long))}if(s[2])v.append(el("span","rn",s[2]));li.append(v);tl.append(li)});
+    li.append(el("span","k",s[0]));const v=el("span","v",s[1]?fmt(s[1])+(s[3]?"〜"+fmt(s[3]):""):(s[4]||"未定"));if(n===cur&&s[0]!=="当落"){const L=left(ts(s[1]));if(L.long)v.append(el("span","rn",L.long))}if(s[2])v.append(el("span","rn",s[2]));li.append(v);tl.append(li)});
   B.append(tl);
 
   if(it.url){const a=el("a","linkb","公式ページをひらく ↗");a.href=it.url;a.target="_blank";a.rel="noopener";B.append(a)}
+  if(it.officialUrl&&it.officialUrl!==it.url){const a=el("a","linkb","公演・案内の公式ページ ↗");a.href=it.officialUrl;a.target="_blank";a.rel="noopener";B.append(a)}
   const acts=openFromDeadline?deadlineActions(it,i):actionsFor(it,i);
   if(acts.length){const r=el("div","acts");acts.forEach(a=>r.append(pbtn(a,it)));B.append(r)}
   if(it.note)B.append(el("p","desc",it.note));
