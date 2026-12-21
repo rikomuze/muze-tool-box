@@ -666,7 +666,7 @@ function calBox(it){
 
 /* state */
 function info(it){
-  const now=Date.now(),end=ts(it.end),st=it.status||"todo",dec=it.decision||"";
+  const now=Date.now(),end=dueMs(it),st=it.status||"todo",dec=it.decision||"";
   if(st==="lost")return{ph:"done",sub:"lost"};
   if(st==="paid"||st==="watched")return{ph:"done",sub:"fin"};
   if(st==="skip"&&dec==="yes")return{ph:"done",sub:"closed"};
@@ -789,13 +789,13 @@ function pbtn(a,it){const b=el("button","pb "+a.c,a.l);b.type="button";b.onclick
 /* card */
 function card(it,kind){
   const i=info(it),[cc]=look(it,i),now=Date.now();
-  const endMs=ts(it.end),resMs=ts(it.resultAt),startMs=ts(it.start);
+  const endMs=dueMs(it),resMs=ts(it.resultAt),startMs=ts(it.start);
   const c=el("article","card "+cc);c.dataset.record=it.id;
   if(/st-go|st-wait|st-won|st-miss/.test(cc))c.append(el("span","tape"));
   const active=i.sub==="before"||i.sub==="undecided";
   const L=left(endMs);if(active&&L.u)c.classList.add("urgent");
   // stub
-  let sMs=endMs,k="〆",sIsD=false;
+  let sMs=endMs,k="〆",sIsD=isD(it.end);
   if(kind==="result"||(!kind&&i.sub==="applied"&&!isNaN(resMs))){sMs=resMs;k="当落";sIsD=isD(it.resultAt)}
   if(it.endsOnSellout&&k==="〆"&&isNaN(sMs)&&!isNaN(startMs)){sMs=startMs;k="受付"}
   const st=el("div","stub");
@@ -989,6 +989,7 @@ let gotDue=false,gotAir=false,airUpdated="",portrait=null,offsetDays=0,spanDays=
 const picKey="muze-board:portrait",labels=["今日のまとめ","これからの出演","全締め切りのガント","見逃し配信・アーカイブ期限"];
 const mdBoard=m=>{const j=jst(m);return j.m+"/"+j.d+"（"+j.w+"）"};
 const stampBoard=m=>mdBoard(m)+" "+hm(m);
+const dueStamp=a=>isD(a.end)?mdBoard(dueMs(a)):stampBoard(dueMs(a));
 const parts=a=>{
  const name=nameOf(a),match=name.match(/（([A-Z・、 &]+)）$/);
  return [match?name.slice(0,match.index):name,match?.[1]||""];
@@ -1008,7 +1009,7 @@ function renderSoon(all){
  msg.append(el("small",null,j.m+"月"+j.d+"日（"+j.w+"）"));
  const lines=digest(air,today);
  if(!gotDue||!gotAir)lines.push({text:"一部の予定を取得できませんでした",strong:false});
- if(!lines.length)lines.push({text:soonest?"次の締め切りは "+stampBoard(dueMs(soonest))+"、"+nameOf(soonest)+" だよ。":"直近の予定はありません",strong:!!soonest});
+ if(!lines.length)lines.push({text:soonest?"次の締め切りは "+dueStamp(soonest)+"、"+nameOf(soonest)+" だよ。":"直近の予定はありません",strong:!!soonest});
  lines.forEach(line=>msg.append(el(line.strong?"b":"span",null,line.text)));b.append(msg);
  const rows=[...air.map(a=>({a,time:ts(a.start),show:true})),...due.map(a=>({a,time:dueMs(a)}))].sort((a,b)=>a.time-b.time);
  for(const tomorrow of [false,true]){
@@ -1017,7 +1018,7 @@ function renderSoon(all){
   h.append(el("span",null,tomorrow?"あした":"きょう"),el("small",null,mdBoard(tomorrow?next:now)+"　"+set.length+"件"));group.append(h);
   let last="";
   for(const {a,time,show} of set){
-   const live=show&&isLive(a,now),key=live?"放送中":hm(time)+(show?" 開始":" まで");
+   const live=show&&isLive(a,now),key=live?"放送中":!show&&isD(a.end)?"日付のみ":hm(time)+(show?" 開始":" まで");
    const quick=!show&&!(ts(a.start)>now);
    const btn=el(quick?"div":"button","event"+(show?" air":quick?" has-quick":""));
    if(last!==key){group.append(el("div",show?"clock live":"clock",show?key:key+"  ·  "+left(time).t));last=key}
@@ -1128,7 +1129,7 @@ function barFrom(a){
  const own=a._custom&&/^my-([0-9a-z]{8})$/.exec(a.id);return own?parseInt(own[1],36):NaN
 }
 function chartPages(list,start,end){
- const rows=list.filter(a=>dueMs(a)>=start&&!(barFrom(a)>=end)&&Number.isFinite(dueMs(a))).sort(by("end")).map(a=>({a,name:nameOf(a).replace(/（MAZZEL）$/,"").replace("LINE先行","\nLINE先行"),from:barFrom(a),until:dueMs(a),sub:(a.start&&ts(a.start)>=start?stampBoard(ts(a.start))+" 〜 ":"")+"〆 "+stampBoard(dueMs(a))}));
+ const rows=list.filter(a=>dueMs(a)>=start&&!(barFrom(a)>=end)&&Number.isFinite(dueMs(a))).sort(by("end")).map(a=>({a,name:nameOf(a).replace(/（MAZZEL）$/,"").replace("LINE先行","\nLINE先行"),from:barFrom(a),until:dueMs(a),sub:(a.start&&ts(a.start)>=start?stampBoard(ts(a.start))+" 〜 ":"")+"〆 "+dueStamp(a)}));
  return layout(rows,true).map(page=>({page,start,end,chart:true,title:labels[2],due:true}))
 }
 function renderChart(all){
@@ -1157,8 +1158,8 @@ function renderChart(all){
  for(const a of list){
   const btn=el("button","gRow"),name=el("span","gName",parts(a)[0].replace(/\s+(見逃し|アーカイブ)$/,"")),until=dueMs(a),from=barFrom(a);
   if(["watch","listen"].includes(flowOf(a)))btn.classList.add("replay");
-  btn.setAttribute("aria-label",nameOf(a)+" 〆 "+stampBoard(until));
-  name.append(el("small",null,(a._custom?"自分 · ":"")+(btn.classList.contains("replay")?kindOf(a).l+" ":"〆 ")+jst(until).m+"/"+jst(until).d+" "+hm(until)));
+  btn.setAttribute("aria-label",nameOf(a)+" 〆 "+dueStamp(a));
+  name.append(el("small",null,(a._custom?"自分 · ":"")+(btn.classList.contains("replay")?kindOf(a).l+" ":"〆 ")+jst(until).m+"/"+jst(until).d+(isD(a.end)?"":" "+hm(until))));
   btn.append(name);btn.onclick=()=>openDetail(a);
   for(let i=0;i<n;i++){
    const m=start+i*DAY,cell=el("span","gCell "+cols[i]);cell.setAttribute("aria-hidden","true");
@@ -1189,7 +1190,7 @@ function models(now){
    const time=show?ts(a.start):dueMs(a);
    if(!(time>=now&&time<(show&&!k?start+DAY:limit))&&!(show&&isLive(a,now)))return;
    const [name,members]=parts(a);
-   rows.push({show,name:show?name.replace("（生配信）",""):name.replace(/\s+(見逃し|アーカイブ)$/,""),date:mdBoard(time),time:hm(time),sort:time,sub:[members,show?[channel(a),a.station,name.includes("（生配信）")?"生配信":""].filter(Boolean).join(" · "):kindOf(a).l,show&&isLive(a,now)?"放送中":""].filter(Boolean).join("  ·  ")})
+   rows.push({show,name:show?name.replace("（生配信）",""):name.replace(/\s+(見逃し|アーカイブ)$/,""),date:mdBoard(time),time:!show&&isD(a.end)?"":hm(time),sort:time,sub:[members,show?[channel(a),a.station,name.includes("（生配信）")?"生配信":""].filter(Boolean).join(" · "):kindOf(a).l,show&&isLive(a,now)?"放送中":""].filter(Boolean).join("  ·  ")})
   }
   if(air)appearances.forEach(a=>add(a,true));
   if(due)publicItems.filter(a=>!k||["watch","listen"].includes(flowOf(a))).forEach(a=>add(a,false));
@@ -1410,7 +1411,7 @@ function fillDetail(it){
   if(it.start)steps.push(["受付",it.start]);steps.push(["〆",it.end,null,null,it.endsOnSellout?(it.saleClosed?"受付終了":"売り切れ次第終了"):null]);if(it.resultAt||it.resultNote)steps.push([isLot(it)?"当落":"特典",it.resultAt,it.resultNote,it.resultEnd]);
   let cur=-1;if(i.ph==="go"||i.ph==="undecided"){cur=(i.sub==="applied"||i.sub==="won")?steps.findIndex(s=>s[0]==="当落"):steps.findIndex(s=>ts(s[1])>now)}
   steps.forEach((s,n)=>{const li=el("li");if(n===cur)li.classList.add("now");else if(ts(s[1])<now)li.classList.add("done");
-    li.append(el("span","k",s[0]));const v=el("span","v",s[1]?fmt(s[1])+(s[3]?"〜"+fmt(s[3]):""):(s[4]||"未定"));if(n===cur&&s[0]!=="当落"){const L=left(ts(s[1]));if(L.long)v.append(el("span","rn",L.long))}if(s[2])v.append(el("span","rn",s[2]));li.append(v);tl.append(li)});
+    li.append(el("span","k",s[0]));const v=el("span","v",s[1]?fmt(s[1])+(s[3]?"〜"+fmt(s[3]):""):(s[4]||"未定"));if(n===cur&&s[0]!=="当落"){const L=left(ts(s[1]));if(L.long)v.append(el("span","rn",L.long))}if(s[2]||s[1]&&s[4])v.append(el("span","rn",s[2]||s[4]));li.append(v);tl.append(li)});
   B.append(tl);
 
   if(it.url){const a=el("a","linkb","公式ページをひらく ↗");a.href=it.url;a.target="_blank";a.rel="noopener";B.append(a)}
