@@ -867,6 +867,19 @@
       "source": "JAPAN JAM公式",
       "note": "第1次先行の当選者のみ。",
       "parentId": "japanjam2027-first-lottery"
+    },
+    {
+      "id": "premier-melodix-20261221-year-end-tver",
+      "short": "プレミアMelodiX! 年末総集編 見逃し（MAZZEL）",
+      "title": "テレ東「プレミアMelodiX!」年末総集編（MAZZEL）TVer見逃し",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "addedAt": "2026-12-22",
+      "end": "2026-12-29T06:59:00+09:00",
+      "url": "https://tver.jp/episodes/ep85ix0169",
+      "note": "「BANQUET BANG」と未公開トーク。",
+      "source": "TVer当該回・テレ東公式"
     }
   ]
 }
