@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T06:32:53Z",
+  "updatedAt": "2026-12-21T06:38:35Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -77,7 +77,8 @@
       "end": "2026-10-20T23:59:00+09:00",
       "url": "https://www.mtvjapan.com/event/vmaj/2026/ticket/",
       "note": "全席指定¥19,800",
-      "source": "ローチケ / MTV公式"
+      "source": "ローチケ / MTV公式",
+      "saleGroup": "vmaj2026"
     },
     {
       "id": "auto-20261014-03",
@@ -104,7 +105,8 @@
       "start": "2026-10-09T18:00:00+09:00",
       "end": "2026-10-21T23:59:00+09:00",
       "url": "https://www.mtvjapan.com/event/vmaj/2026/ticket/",
-      "source": "MTV公式"
+      "source": "MTV公式",
+      "saleGroup": "vmaj2026"
     },
     {
       "id": "auto-20261014-05",
@@ -116,7 +118,8 @@
       "start": "2026-10-10T12:00:00+09:00",
       "end": "2026-10-22T18:00:00+09:00",
       "url": "https://www.mtvjapan.com/event/vmaj/2026/ticket/",
-      "source": "MTV公式"
+      "source": "MTV公式",
+      "saleGroup": "vmaj2026"
     },
     {
       "id": "auto-20261016-01",
@@ -249,7 +252,8 @@
       "resultAt": "2026-10-28T18:00:00+09:00",
       "resultNote": "",
       "url": "https://dreamfestival.jp/information/#p10",
-      "note": "同日の全席指定チケットを購入済みの方が対象。"
+      "note": "同日の全席指定チケットを購入済みの方が対象。",
+      "saleGroup": "dreamfes2026"
     },
     {
       "id": "auto-20261023-02",
@@ -276,7 +280,8 @@
       "resultAt": "2026-11-12T18:00:00+09:00",
       "resultNote": "頃から順次",
       "source": "チケットぴあ",
-      "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671147"
+      "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671147",
+      "saleGroup": "fukuoka-music-fes-2027-day1"
     },
     {
       "id": "mazzel-autumn2026-merch-ec-20261104",
@@ -330,7 +335,8 @@
       "note": "対象：いち早プレリザーブ・オフィシャル最速／2次／3次先行で購入済みの方",
       "source": "公式X",
       "resultAt": "2026-11-07T12:00:00+09:00",
-      "resultNote": "頃（予定）。申込状況照会で確認。"
+      "resultNote": "頃（予定）。申込状況照会で確認。",
+      "saleGroup": "dreamfes2026"
     },
     {
       "id": "cdj2627-second-lottery",
@@ -344,7 +350,8 @@
       "url": "https://countdownjapan.jp/2627/ticket/",
       "note": "公式「Jフェス」アプリから申込",
       "source": "COUNTDOWN JAPAN 26/27公式",
-      "resultAt": "2026-11-06T16:00:00+09:00"
+      "resultAt": "2026-11-06T16:00:00+09:00",
+      "saleGroup": "cdj2627-day1"
     },
     {
       "id": "fanmeet-vol2-kanagawa-goods-line-20261103",
@@ -373,7 +380,8 @@
       "url": "https://countdownjapan.jp/2627/ticket/",
       "note": "第2次抽選先行の当選者のみ対象",
       "source": "COUNTDOWN JAPAN 26/27公式",
-      "parentId": "cdj2627-second-lottery"
+      "parentId": "cdj2627-second-lottery",
+      "saleGroup": "cdj2627-day1"
     },
     {
       "id": "mazzel-zip-cardigan-second-order-20261109",
@@ -459,7 +467,8 @@
       "source": "福フェス公式・チケットぴあ",
       "url": "https://t.pia.jp/pia/event/event.do?eventBundleCd=b2671147",
       "resultAt": "2026-12-03T18:00:00+09:00",
-      "resultNote": "頃から順次"
+      "resultNote": "頃から順次",
+      "saleGroup": "fukuoka-music-fes-2027-day1"
     },
     {
       "id": "fanmeet-vol2-postshow-goods-line-20261122",
@@ -504,7 +513,8 @@
       "resultAt": "2027-01-15T15:00:00+09:00",
       "note": "MUZEUM会員対象。\n年間パスをお持ちの方も、パーク入場券付きライブチケットが必要です。",
       "source": "USJ公式・MUZEUM先行案内",
-      "url": "https://www.usj.co.jp/web/ja/jp/events/students/spring-2027/live"
+      "url": "https://www.usj.co.jp/web/ja/jp/events/students/spring-2027/live",
+      "saleGroup": "uniharu2027-mazzel"
     },
     {
       "id": "uniharu2027-mazzel-lotike-pre-request-1",
@@ -519,7 +529,8 @@
       "resultAt": "2027-01-22T15:00:00+09:00",
       "resultNote": "頃（予定）",
       "note": "年間パスをお持ちの方も、パーク入場券付きライブチケットが必要です。",
-      "source": "ローソンチケット公式"
+      "source": "ローソンチケット公式",
+      "saleGroup": "uniharu2027-mazzel"
     },
     {
       "id": "uniharu2027-mazzel-lotike-pre-request-2",
@@ -534,7 +545,8 @@
       "resultAt": "2027-01-29T15:00:00+09:00",
       "resultNote": "頃（予定）",
       "note": "年間パスをお持ちの方も、パーク入場券付きライブチケットが必要です。",
-      "source": "ローソンチケット公式"
+      "source": "ローソンチケット公式",
+      "saleGroup": "uniharu2027-mazzel"
     },
     {
       "id": "uniharu2027-mazzel-general-sale",
@@ -547,7 +559,8 @@
       "start": "2027-01-30T12:00:00+09:00",
       "end": "2027-02-09T23:59:00+09:00",
       "note": "年間パスをお持ちの方も、パーク入場券付きライブチケットが必要です。\n予定枚数に達し次第終了。",
-      "source": "ローソンチケット公式"
+      "source": "ローソンチケット公式",
+      "saleGroup": "uniharu2027-mazzel"
     },
     {
       "id": "duo-mission-s2-03-tver-20261204",
@@ -617,7 +630,8 @@
       "url": "https://w.pia.jp/t/piafes/",
       "note": "MAZZEL出演は4/18(日) DAY2。",
       "source": "ぴあふぇす公式・チケットぴあ",
-      "officialUrl": "https://www.piafes.com/okinawa/"
+      "officialUrl": "https://www.piafes.com/okinawa/",
+      "saleGroup": "piafes-okinawa-2027-day2"
     },
     {
       "id": "fukuoka-music-fes-2027-seven-first-20261222",
@@ -630,7 +644,8 @@
       "end": "2026-12-22T23:59:00+09:00",
       "url": "https://t.pia.jp/pia/ticketInformation.do?eventCd=2636741&rlsCd=003",
       "note": "1/30公演の紙チケット。\n予定枚数に達し次第終了。",
-      "source": "FUKUOKA MUSIC FES.公式・チケットぴあ"
+      "source": "FUKUOKA MUSIC FES.公式・チケットぴあ",
+      "saleGroup": "fukuoka-music-fes-2027-day1"
     },
     {
       "id": "muzeum-radio-20261211-archive",
@@ -657,7 +672,8 @@
       "note": "カード払いは当選時に決済。\nセブン-イレブン払いは申込時に表示される期限まで。",
       "source": "CENTRAL27公式・イープラス",
       "resultAt": "2027-01-14T13:00:00+09:00",
-      "resultEnd": "2027-01-15T18:00:00+09:00"
+      "resultEnd": "2027-01-15T18:00:00+09:00",
+      "saleGroup": "central27-day2"
     },
     {
       "id": "muzeum-fc-bangumi-kanran-20261220",
@@ -687,7 +703,8 @@
       "url": "https://tgc.girlswalker.com/27ss/ticket/",
       "note": "申込にはTGC公式LINEの友だち登録が必要です。",
       "source": "マイナビ TGC 2027 S/S公式",
-      "officialUrl": "https://tgc.girlswalker.com/27ss/artist/"
+      "officialUrl": "https://tgc.girlswalker.com/27ss/artist/",
+      "saleGroup": "tgc2027ss"
     },
     {
       "id": "tgc2027ss-line-lottery-2",
@@ -702,7 +719,8 @@
       "url": "https://tgc.girlswalker.com/27ss/ticket/",
       "note": "申込にはTGC公式LINEの友だち登録が必要です。",
       "source": "マイナビ TGC 2027 S/S公式",
-      "officialUrl": "https://tgc.girlswalker.com/27ss/artist/"
+      "officialUrl": "https://tgc.girlswalker.com/27ss/artist/",
+      "saleGroup": "tgc2027ss"
     },
     {
       "id": "muzeum-radio-20261216-archive",
@@ -744,7 +762,8 @@
       "note": "公式アプリ「Jフェス」から応募。\n同行者本人も受付期間内に登録が必要です。",
       "source": "JAPAN JAM公式・MAZZEL公式",
       "resultAt": "2026-12-24T16:00:00+09:00",
-      "officialUrl": "https://mazzel.tokyo/live/5818/"
+      "officialUrl": "https://mazzel.tokyo/live/5818/",
+      "saleGroup": "japanjam2027-day1"
     },
     {
       "id": "muzeum-foyer-photo-save-20261224",
@@ -772,7 +791,8 @@
       "note": "TGC CARD会員対象。新規入会も対象です。",
       "endsOnSellout": true,
       "eventDate": "2027-03-06",
-      "officialUrl": "https://tgc.girlswalker.com/27ss/artist/"
+      "officialUrl": "https://tgc.girlswalker.com/27ss/artist/",
+      "saleGroup": "tgc2027ss"
     },
     {
       "id": "tgc2027ss-general",
@@ -788,7 +808,8 @@
       "note": "ticket board・d ticketで販売。",
       "endsOnSellout": true,
       "eventDate": "2027-03-06",
-      "officialUrl": "https://tgc.girlswalker.com/27ss/artist/"
+      "officialUrl": "https://tgc.girlswalker.com/27ss/artist/",
+      "saleGroup": "tgc2027ss"
     },
     {
       "id": "tgc2027ss-premium-upgrade",
@@ -802,7 +823,8 @@
       "url": "https://tgc.girlswalker.com/27ss/ticket/",
       "source": "マイナビ TGC 2027 S/S公式",
       "note": "TGC Premium有効会員で、チケット購入済みの方が対象。",
-      "resultAt": "2027-01-23T10:00:00+09:00"
+      "resultAt": "2027-01-23T10:00:00+09:00",
+      "saleGroup": "tgc2027ss"
     },
     {
       "id": "central27-all-access-nuro-lottery",
@@ -815,7 +837,8 @@
       "end": "2027-01-11T23:59:00+09:00",
       "url": "https://www.nuro.jp/member/central27-presales",
       "source": "NURO 光公式",
-      "note": "NURO 光の対象コース契約者が対象。\n結果はイープラスの申込み履歴で確認。"
+      "note": "NURO 光の対象コース契約者が対象。\n結果はイープラスの申込み履歴で確認。",
+      "saleGroup": "central27-day2"
     },
     {
       "id": "central27-all-access-sonet-lottery",
@@ -828,7 +851,8 @@
       "end": "2027-01-11T23:59:00+09:00",
       "url": "https://www.so-net.ne.jp/mball/ctrl27-pre-sale/",
       "source": "So-net 光公式",
-      "note": "So-net 光の対象コース契約者が対象。\n結果はイープラスの申込み履歴で確認。"
+      "note": "So-net 光の対象コース契約者が対象。\n結果はイープラスの申込み履歴で確認。",
+      "saleGroup": "central27-day2"
     },
     {
       "id": "japanjam2027-first-payment",
