@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T01:45:44Z",
+  "updatedAt": "2026-12-21T06:33:07Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -894,8 +894,9 @@
       "start": "2026-12-25T16:30:00+09:00",
       "end": "2026-12-25T23:10:00+09:00",
       "url": "https://www.tv-asahi.co.jp/music/superlive2026/",
-      "note": "MAZZELは「Touch」を披露。番組放送は16:30〜23:10。\n歌唱曲：https://post.tv-asahi.co.jp/post-924003/",
-      "source": "テレビ朝日公式・MAZZEL公式X"
+      "note": "MAZZELは「Touch」を披露。番組放送は16:30〜23:10。",
+      "source": "テレビ朝日公式・MAZZEL公式X",
+      "officialUrl": "https://post.tv-asahi.co.jp/post-924003/"
     },
     {
       "id": "app-20261228-mtv-mazzel-starglow",
@@ -1102,7 +1103,7 @@
       "station": "FM802",
       "start": "2026-12-20T19:00:00+09:00",
       "url": "https://radiko.jp/mobile/events/14361892?play=auto",
-      "note": "SEITOの年末コメントは19時台。radikoのチャプターでは開始から約22分半。FM802の放送エリア外でのタイムフリー聴取にはエリアフリー対応プランが必要です。",
+      "note": "SEITOの年末コメントは19時台の約22分半から。\n放送エリア外ではエリアフリー対応プランが必要です。",
       "source": "MAZZEL公式・FM802「NEO(N)POP」・radiko",
       "xUrl": "https://x.com/mazzel_official/status/2132312126584930772"
     },
@@ -1149,7 +1150,8 @@
       "airEnd": "2026-12-26T23:30:00+09:00",
       "url": "https://radiko.jp/mobile/events/14380559?play=auto",
       "source": "TBSラジオ・radiko",
-      "note": "「目指せ47都道府県！日本列島リスナー生電話SP」。RAN・RYUKIは22:00からと23時台に生出演。\n番組公式：https://www.tbsradio.jp/talk/"
+      "note": "「目指せ47都道府県！日本列島リスナー生電話SP」。RAN・RYUKIは22:00からと23時台に生出演。",
+      "officialUrl": "https://www.tbsradio.jp/talk/"
     },
     {
       "id": "app-20261222-premier-melodix-year-end",
@@ -1170,7 +1172,7 @@
       "station": "日本テレビ系",
       "start": "2026-12-28T17:30:00+09:00",
       "url": "https://www.ntv.co.jp/music-award/",
-      "note": "番組は17:30〜22:54。MAZZEL出演。マイケル・ジャクソンSPステージでは、RAN・SEITO・RYUKI・TAKUTOがTravis Japan、BE:FIRSTの選抜メンバーと共演。",
+      "note": "番組放送は17:30〜22:54。\nマイケル・ジャクソンSPではRAN・SEITO・RYUKI・TAKUTOがTravis Japan、BE:FIRSTの選抜メンバーと共演。",
       "source": "日本テレビ 番組公式"
     },
     {
@@ -1181,8 +1183,9 @@
       "station": "テレ東系",
       "start": "2027-01-03T23:45:00+09:00",
       "url": "https://www.tv-tokyo.co.jp/melodix_premium/sp2027/",
-      "note": "MAZZELは「Touch」を披露。番組放送は1/3(日)23:45〜翌1:15。\nMAZZEL公式告知：https://x.com/mazzel_official/status/2134113003377455570",
-      "source": "テレ東・番組公式X"
+      "note": "MAZZELは「Touch」を披露。番組放送は1/3(日)23:45〜翌1:15。",
+      "source": "テレ東・番組公式X",
+      "xUrl": "https://x.com/mazzel_official/status/2134113003377455570"
     },
     {
       "id": "app-20261223-muzeum-kumamoto-youtube-live",
