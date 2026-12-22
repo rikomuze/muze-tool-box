@@ -39,15 +39,33 @@ function namedMembers(it) {
 const tbaMark = (it, ms, now) => it.membersTba === true && ms > now ? (namedMembers(it).length ? "【ほか出演者未発表】" : "【出演者未発表】") : "";
 const TBA_NOTE = "出演メンバーは未発表です。発表後に更新します。";
 
+/* 出演の放送の種類。地上波とBS・CSは放送局名で見分ける。見分けられないときは band（"BS" など）を付ける */
+export const KINDS = { GROUND: "地上波", BS: "BS", CS: "CS", RADIO: "ラジオ", STREAM: "配信" };
+export function kindOf(it) {
+  if (Object.hasOwn(KINDS, it.band || "")) return it.band;
+  if (it.media === "radio") return "RADIO";
+  if (it.media === "stream") return "STREAM";
+  const s = it.station || "";
+  if (/WOWOWプラス|CS|MTV|エムオン|MUSIC ON|ミュージック・ジャパン|スペースシャワー|スペシャ|チャンネル|フジテレビ(NEXT|ONE|TWO)|日テレプラス|歌謡ポップス|スカパー|Mnet|KNTV/i.test(s)) return "CS";
+  if (/WOWOW|(^|[^T])BS/i.test(s)) return "BS";
+  return "GROUND";
+}
 /* 推しで選べるのは出演と見逃しだけ。応募・チケットは全員共通 */
 export const canPick = feed => feed !== "apply";
-/* 選んだ推しを名簿の順にそろえる。全員なら、選んでいないのと同じ */
-export function normalize(picked) {
-  const p = MEMBERS.filter(m => picked.includes(m));
-  return p.length === MEMBERS.length ? [] : p;
+/* そのカレンダーで選べるもの（メンバー名と放送の種類）。URLにもこの名前を使う */
+export const tokensOf = feed => [...(canPick(feed) ? MEMBERS : []), ...(feed === "onair" ? Object.keys(KINDS) : [])];
+/* 選んだものを決まった順にそろえる。メンバー全員、種類すべては、選んでいないのと同じ */
+export function normalize(picked, feed = "onair") {
+  const ok = tokensOf(feed).filter(t => picked.includes(t));
+  const pick = all => { const p = all.filter(t => ok.includes(t)); return p.length === all.length ? [] : p; };
+  return [...pick(MEMBERS), ...pick(Object.keys(KINDS))];
 }
-export const pathOf = (feed, picked = []) => "/" + [feed, ...(canPick(feed) ? normalize(picked) : [])].join("-").toLowerCase() + ".ics";
-export const nameOfFeed = (feed, picked = []) => FEEDS[feed].name + (picked.length ? "（" + picked.join("・") + "）" : "");
+export const pathOf = (feed, picked = []) => "/" + [feed, ...normalize(picked, feed)].join("-").toLowerCase() + ".ics";
+export const nameOfFeed = (feed, picked = []) => {
+  const m = picked.filter(t => MEMBERS.includes(t)), k = picked.filter(t => KINDS[t]).map(t => KINDS[t]);
+  const s = [m, k].filter(x => x.length).map(x => x.join("・")).join("／");
+  return FEEDS[feed].name + (s ? "（" + s + "）" : "");
+};
 
 function describe(it, extra) {
   const long = it.title && it.title !== nameOf(it) ? it.title : "";
@@ -64,8 +82,11 @@ function ev(it, kind, when, title, extra, end) {
 /* 1つのカレンダーに入る予定を、日時順の配列で返す */
 export function buildEvents(feed, deadlines, appearances, picked = [], now = Date.now()) {
   const out = [];
-  if (picked.length && canPick(feed)) {
-    const mine = it => { const m = membersOf(it); return !m.length || m.some(x => picked.includes(x)); };
+  picked = normalize(picked, feed);
+  const kinds = picked.filter(t => KINDS[t]), names = picked.filter(t => !KINDS[t]);
+  if (kinds.length) appearances = appearances.filter(it => kinds.includes(kindOf(it)));
+  if (names.length) {
+    const mine = it => { const m = membersOf(it); return !m.length || m.some(x => names.includes(x)); };
     deadlines = deadlines.filter(mine); appearances = appearances.filter(mine);
   }
   if (feed === "onair") {

@@ -4,11 +4,12 @@
 
    /apply.ics 応募・チケット ／ /watch.ics 見逃し・配信の期限 ／ /onair.ics 出演
    watch と onair は推しで選べる：/onair-eiki.ics、/onair-ran-eiki.ics（推し＋グループ全体の予定）
+   onair は放送の種類でも選べる：/onair-eiki-ground-radio.ics（ground / bs / cs / radio / stream）
 
    更新のしかた：この worker と deadline-board/subscribe/feed.js を、
    "worker.js" と "feed.js" という名前の2つのモジュールとしてアップロードする。
    予定の追加・変更だけなら更新は不要（JSONを直せば自動で反映される）。 */
-import { FEEDS, MEMBERS, BOARD_URL, buildEvents, buildIcs, canPick, normalize } from "./feed.js";
+import { FEEDS, BOARD_URL, buildEvents, buildIcs, normalize, tokensOf } from "./feed.js";
 
 async function load(file) {
   const r = await fetch(BOARD_URL + file, { cf: { cacheTtl: 300, cacheEverything: true } });
@@ -25,8 +26,8 @@ export default {
     const m = /^\/([a-z]+)((?:-[a-z]+)*)\.ics$/.exec(new URL(request.url).pathname);
     if (!m || !Object.hasOwn(FEEDS, m[1])) return text("not found", 404);
     const feed = m[1], names = m[2].toUpperCase().split("-").filter(Boolean);
-    if (names.length && (!canPick(feed) || names.some(n => !MEMBERS.includes(n)))) return text("not found", 404);
-    const picked = normalize(names);
+    if (names.some(n => !tokensOf(feed).includes(n))) return text("not found", 404);
+    const picked = normalize(names, feed);
     try {
       const items = await load(feed === "onair" ? "appearances.json" : "deadlines.json");
       const events = feed === "onair" ? buildEvents(feed, [], items, picked) : buildEvents(feed, items, [], picked);
