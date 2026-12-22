@@ -1298,7 +1298,8 @@
       "start": "2026-12-23T15:10:00+09:00",
       "note": "MUZEUM会員限定生配信。",
       "url": "https://service.bwithu.app/",
-      "source": "MAZZEL公式X・MUZEUM公式お知らせ"
+      "source": "MAZZEL公式X・MUZEUM公式お知らせ",
+      "membersTba": true
     },
     {
       "id": "app-20261223-muzeum-kannai",
@@ -1309,7 +1310,8 @@
       "start": "2026-12-23T14:35:00+09:00",
       "note": "FC限定ラジオ生放送。開始時刻は前後する場合あり。",
       "url": "https://service.bwithu.app/",
-      "source": "MUZEUM公式お知らせ"
+      "source": "MUZEUM公式お知らせ",
+      "membersTba": true
     }
   ]
 }

@@ -88,6 +88,7 @@ dt{font-weight:700;padding-top:14px}dd{margin:2px 0 0;padding-bottom:14px;border
 <dt>すぐには反映されません</dt><dd>更新のタイミングはカレンダーアプリが決めます。数時間から1日以上かかることもあるので、急ぎの締め切りは<a href="../">ボード</a>も見てね。</dd>
 <dt>通知は付いていません</dt><dd>応募すると決めたものは、ボードで開いて「カレンダーに追加」を押すと、締め切り前の通知を付けられます。</dd>
 <dt>自分の記録は入りません</dt><dd>「応募した」「しない」などの記録や、自分で追加した締め切りは、ボードの中だけに残ります。</dd>
+<dt>出演メンバーが未発表のとき</dt><dd>決まるまでは【出演者未発表】と付けて、だれを推しに選んでいても入れておきます。発表後にデータが更新されると、推しが出ない予定は自動で消えます。</dd>
 <dt>推しを変えたいとき</dt><dd>選び直して、もう一度登録してね。前のカレンダーが残ると予定が二重に出るので、カレンダーアプリで消してください。</dd>
 <dt>やめたいとき</dt><dd>カレンダーアプリで「MUZE 応募・チケット」などのカレンダーを選んで、削除（照会をやめる）すれば全部消えます。</dd>
 </dl>
@@ -96,7 +97,7 @@ dt{font-weight:700;padding-top:14px}dd{margin:2px 0 0;padding-bottom:14px;border
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script type="module">
-import {FEEDS,MEMBERS,buildEvents,canPick,normalize,pathOf} from "./feed.js?v=20261222-2";
+import {FEEDS,MEMBERS,buildEvents,canPick,normalize,pathOf} from "./feed.js?v=20261222-3";
 const HOST="muze-calendar.logical-bear-ishi.workers.dev";
 const INFO={apply:["応募・チケット","受付開始、締め切り、当落、入金期限","--berry"],watch:["見逃し・配信の期限","TVer・radiko・館内放送などの、見られる最終日時","--mint"],onair:["出演","テレビ、ラジオ、配信の時間","--lav"]};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};

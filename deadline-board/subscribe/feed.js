@@ -19,16 +19,24 @@ const flowOf = it => FLOWS.includes(it.flow) ? it.flow : ({ stream: "watch", pay
 const isWatch = it => ["watch", "listen"].includes(flowOf(it));
 
 /* だれの予定か。空の配列はグループ全体（だれを選んでも入る）
+   0. membersTba が true（出演者が未発表・追加発表待ち）なら、決まるまで全員に入れる
    1. members があればそれを使う（["EIKI"] など。全員なら []）
    2. （MAZZEL…）と書いてあれば全体。例：（MAZZEL／SP：RAN・SEITO）
    3. short と title にある名前。どこにもなければ全体 */
 export function membersOf(it) {
+  return it.membersTba === true ? [] : namedMembers(it);
+}
+function namedMembers(it) {
   if (Array.isArray(it.members)) return MEMBERS.filter(m => it.members.includes(m));
   const s = (it.short || "") + " " + (it.title || "");
   if (/[（(]MAZZEL/.test(s)) return [];
   const words = s.match(/[A-Za-z]+/g) || [];
   return MEMBERS.filter(m => words.includes(m));
 }
+/* 出演者が未発表のあいだ、予定名の頭につける印 */
+const tbaMark = (it, ms, now) => it.membersTba === true && ms > now ? (namedMembers(it).length ? "【ほか出演者未発表】" : "【出演者未発表】") : "";
+const TBA_NOTE = "出演メンバーは、発表されしだい更新します。";
+
 /* 推しで選べるのは出演と見逃しだけ。応募・チケットは全員共通 */
 export const canPick = feed => feed !== "apply";
 /* 選んだ推しを名簿の順にそろえる。全員なら、選んでいないのと同じ */
@@ -41,7 +49,7 @@ export const nameOfFeed = (feed, picked = []) => FEEDS[feed].name + (picked.leng
 
 function describe(it, extra) {
   const long = it.title && it.title !== nameOf(it) ? it.title : "";
-  return [long, extra, it.note, "変わることがあるので、公式の案内も確認してね。", "締め切りボード（非公式）：" + BOARD_URL].filter(Boolean).join("\n");
+  return [it.membersTba === true ? TBA_NOTE : "", long, extra, it.note, "変わることがあるので、公式の案内も確認してね。", "締め切りボード（非公式）：" + BOARD_URL].filter(Boolean).join("\n");
 }
 function ev(it, kind, when, title, extra, end) {
   const ms = toMs(when), endMs = toMs(end);
@@ -59,12 +67,12 @@ export function buildEvents(feed, deadlines, appearances, picked = [], now = Dat
     deadlines = deadlines.filter(mine); appearances = appearances.filter(mine);
   }
   if (feed === "onair") {
-    for (const it of appearances) out.push(ev(it, "onair", it.start, nameOf(it), it.station, it.airEnd));
+    for (const it of appearances) out.push(ev(it, "onair", it.start, tbaMark(it, toMs(it.start), now) + nameOf(it), it.station, it.airEnd));
   } else {
     for (const it of deadlines) {
       if (isWatch(it) !== (feed === "watch")) continue;
       const n = nameOf(it);
-      out.push(ev(it, "end", it.end, "〆 " + n, it.endsOnSellout ? "売り切れると、この日より前に終わることがあります。" : ""));
+      out.push(ev(it, "end", it.end, "〆 " + tbaMark(it, toMs(it.end), now) + n, it.endsOnSellout ? "売り切れると、この日より前に終わることがあります。" : ""));
       if (feed === "apply") {
         out.push(ev(it, "start", it.start, (flowOf(it) === "pay" ? "入金開始 " : "受付開始 ") + n));
         out.push(ev(it, "result", it.resultAt, "当落 " + n, it.resultNote ? "当落：" + it.resultNote : ""));
