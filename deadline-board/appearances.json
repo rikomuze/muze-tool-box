@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:14:31.000Z",
+  "updatedAt": "2026-12-22T14:56:05.909Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1258,13 +1258,13 @@
     },
     {
       "id": "app-20261225-fod-duo-mission-s2-ep4",
-      "short": "MAZZEL DUO MISSION S2 #4（KAIRYU・RAN）",
-      "title": "FOD「MAZZEL DUO MISSION」シーズン2 第4回（KAIRYU・RAN）配信開始",
+      "short": "MAZZEL DUO MISSION S2 #4",
+      "title": "FOD「MAZZEL DUO MISSION」シーズン2 第4回（MAZZEL全員）配信開始",
       "media": "stream",
       "station": "FOD",
       "start": "2026-12-25T12:00:00+09:00",
       "url": "https://fod.fujitv.co.jp/title/71ch",
-      "note": "KAIRYU・RANがミッションに挑戦。",
+      "note": "MAZZEL全員が出演。KAIRYU・RANのミッション。",
       "source": "MAZZEL公式週間スケジュール・FOD公式"
     },
     {
