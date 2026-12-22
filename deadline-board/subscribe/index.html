@@ -139,6 +139,7 @@ ol{margin:0;padding-left:1.4em;font-size:15px}
 <dt>BSとCSはどう分かれていますか？</dt><dd>WOWOWはBS、MTV・エムオン!・フジテレビNEXTなどはCSに入ります。</dd>
 <dt>メンバーや放送の種類を変更できますか？</dt><dd>登録したカレンダーを削除してから、もう一度登録してください。削除しないと、同じ予定が2つ表示されます。</dd>
 <dt>登録をやめるには？</dt><dd>カレンダーアプリで「MUZE 出演」などのカレンダーを削除すると、登録した予定がすべて消えます。</dd>
+<dt>個人情報は保存されますか？</dt><dd>保存しません。人気の項目を知るために、登録ボタンが押された回数と、選ばれた項目だけを数えています。だれが押したかはわかりません。</dd>
 <dt>締め切りボードの記録も反映されますか？</dt><dd>「応募した」などの記録や、自分で追加した締め切りは反映されません。</dd></dl></template>
 <template id="choiceT">
 <button type="button" class="choice" data-k="apply" style="--c:var(--berry)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 11h28v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z"/><path d="M22 12v3M22 18v3M22 24v3"/></svg></span><span class="tx"><b>応募・チケット</b><span class="w">応募や当落の日がすべて入ります</span></span><span class="go" aria-hidden="true">›</span></button>
@@ -172,6 +173,8 @@ const fmt=e=>{const t=new Date(e.ms+9*3600e3),p=n=>String(n).padStart(2,"0");ret
 const coming=(k,s)=>data?buildEvents(k,data[0],data[1],s).filter(e=>(e.endMs||e.ms)>Date.now()):[];
 function toast(t){const b=$("toast");b.textContent=t;b.hidden=false;clearTimeout(timer);timer=setTimeout(()=>b.hidden=true,3000)}
 async function copy(u){try{await navigator.clipboard.writeText(u);toast("コピーしました")}catch(e){prompt("URLをコピーしてください",u)}}
+/* 登録ボタンが押された回数だけを数える。選んだ項目の名前以外は送らない。公開ページ以外では数えない */
+function tally(){if(location.hostname!=="rikomuze.github.io")return;try{navigator.sendBeacon(`https://${HOST}/count`,pathOf(now.k,sel()))}catch(e){}}
 const H=(...x)=>{const h=el("h1");x.forEach(t=>h.append(el("span",null,t)));h.tabIndex=-1;return h};
 const P=x=>el("p",null,x);
 const end=(...x)=>{const e=el("div","end");e.append(...x);return e};
@@ -230,7 +233,7 @@ const VIEW={
   },
   /* 登録のしかた。端末ごとに、このあと開く画面で何を押すかだけを見せる */
   how(){
-    const reg=(x,h,blank)=>{const a=link("btn",x,h);if(blank){a.target="_blank";a.rel="noopener"}a.addEventListener("click",()=>setTimeout(()=>{if(now.v==="how")go("done")},900));return a};
+    const reg=(x,h,blank)=>{const a=link("btn",x,h);if(blank){a.target="_blank";a.rel="noopener"}a.addEventListener("click",()=>{tally();setTimeout(()=>{if(now.v==="how")go("done")},900)});return a};
     const other=btn("txt","登録できないときは",()=>go("device")),todo=(...x)=>{const o=el("ol","todo");x.forEach(t=>o.append(el("li",null,t)));return o};
     if(os==="android")return[H("パソコンで登録してください"),P("Androidのスマホからは登録できません。"),todo("パソコンでこのページを開く","同じ内容を選んで登録する","スマホのGoogleカレンダーで確認する"),end(btn("btn","ページのURLをコピー",()=>copy(PAGE)),other)];
     if(os==="pc")return[H("次の画面で「追加」を","クリックしてください"),P("登録すると、スマホのGoogleカレンダーにも表示されます。"),end(reg("Googleカレンダーを開く","https://calendar.google.com/calendar/r?cid="+encodeURIComponent(calUrl()),true),other)];
