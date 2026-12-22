@@ -1,0 +1,31 @@
+name: 締め切りボードのデータチェック
+on:
+  push:
+    branches: [main]
+    paths:
+      - deadline-board/deadlines.json
+      - deadline-board/appearances.json
+      - deadline-board/check.mjs
+      - deadline-board/subscribe/feed.js
+      - .github/workflows/deadline-board-check.yml
+  pull_request:
+    paths:
+      - deadline-board/deadlines.json
+      - deadline-board/appearances.json
+      - deadline-board/check.mjs
+      - deadline-board/subscribe/feed.js
+      - .github/workflows/deadline-board-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: node deadline-board/check.mjs "$BASE"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD~1' }}
