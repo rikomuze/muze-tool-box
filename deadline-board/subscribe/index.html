@@ -24,7 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Montserrat:wght@500;600;700&display=swap">
 <style>
-/* 最初の画面は「どれを入れる？」の3択だけ。選ぶとシートが開き、推し選び → 登録 → 完了 と1画面ずつ進む */
+/* 文言：見出しとボタンは名詞、説明は「です・ます」で短く。話しかける口調（〜してね、〜したよ）は使わない。
+   最初の画面は3択だけ。選ぶとシートが開き、推し選び → 登録 → 完了 と1画面ずつ進む */
 :root{color-scheme:light;--desk:#f1ebe1;--paper:#fff;--pencil:#40382f;--faded:#6f6456;--line:rgba(64,56,47,.2);
 --berry:#e27a94;--mint:#a4c5af;--lav:#bfaee3;--lav-ink:#5b4a8a;
 --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
@@ -93,29 +94,30 @@ dl{margin:0}dt{font-weight:700;padding-top:12px}dd{margin:2px 0 0;padding-bottom
 </head>
 <body>
 <div class="wrap">
-<nav class="top"><a href="../">← 締め切りボード</a><button type="button" class="txt" id="infoBtn">使う前に</button></nav>
-<h1><span>カレンダーに、</span><br><span>どれを入れる？</span></h1>
-<p class="lead">一度登録すると、新しい予定も自動で入ります。</p>
+<nav class="top"><a href="../">← 締め切りボード</a><button type="button" class="txt" id="infoBtn">ヘルプ</button></nav>
+<h1>登録するカレンダー</h1>
+<p class="lead">今後の予定が自動で追加されます。</p>
 <main id="choices">
-<button type="button" class="choice" data-k="apply" style="--c:var(--berry)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 11h28v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z"/><path d="M22 12v3M22 18v3M22 24v3"/></svg></span><span class="tx"><b>応募・チケット</b><span class="w">申し込み、当落、入金の日</span></span><span class="go" aria-hidden="true">›</span></button>
-<button type="button" class="choice" data-k="onair" style="--c:var(--lav)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="12" width="28" height="18" rx="2"/><path d="M12 5l6 7 6-7"/></svg></span><span class="tx"><b>出演</b><span class="w">テレビ、ラジオ、配信の時間</span></span><span class="go" aria-hidden="true">›</span></button>
-<button type="button" class="choice" data-k="watch" style="--c:var(--mint)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 4h20M8 32h20M10 4c0 8 16 9 16 14S10 24 10 32M26 4c0 8-16 9-16 14s16 6 16 14"/></svg></span><span class="tx"><b>見逃し</b><span class="w">TVerなどを見られる最後の日</span></span><span class="go" aria-hidden="true">›</span></button>
+<button type="button" class="choice" data-k="apply" style="--c:var(--berry)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 11h28v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z"/><path d="M22 12v3M22 18v3M22 24v3"/></svg></span><span class="tx"><b>応募・チケット</b><span class="w">受付開始・締め切り・当落・入金</span></span><span class="go" aria-hidden="true">›</span></button>
+<button type="button" class="choice" data-k="onair" style="--c:var(--lav)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="12" width="28" height="18" rx="2"/><path d="M12 5l6 7 6-7"/></svg></span><span class="tx"><b>出演</b><span class="w">テレビ・ラジオ・配信</span></span><span class="go" aria-hidden="true">›</span></button>
+<button type="button" class="choice" data-k="watch" style="--c:var(--mint)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 4h20M8 32h20M10 4c0 8 16 9 16 14S10 24 10 32M26 4c0 8-16 9-16 14s16 6 16 14"/></svg></span><span class="tx"><b>見逃し</b><span class="w">TVer・radikoなどの視聴期限</span></span><span class="go" aria-hidden="true">›</span></button>
 </main>
-<p class="foot">BMSG・MAZZEL公式とは関係のない非公式ファンメイドツールです。日時は変わることがあるので、公式の案内も確認してね。　<a href="https://rikomuze.github.io/muze-tool-box/">MUZE TOOL BOX</a></p>
+<p class="foot">BMSG・MAZZEL公式とは関係のない非公式ツールです。日時は変更されることがあります。公式の案内をご確認ください。　<a href="https://rikomuze.github.io/muze-tool-box/">MUZE TOOL BOX</a></p>
 </div>
 
 <dialog id="sheet" aria-labelledby="sheetH"><div class="bar" id="bar"><button type="button" class="txt" id="backB">‹ 戻る</button><span id="barT"></span><button type="button" class="txt" id="closeB">閉じる</button></div><div class="pane" id="pane"></div><div class="toast" id="toast" role="status" hidden></div></dialog>
 
-<template id="infoT"><h2 id="sheetH" tabindex="-1">使う前に</h2><dl>
-<dt>通知は付いていません</dt><dd>応募すると決めたものは、締め切りボードで開いて「カレンダーに追加」を押すと、締め切り前の通知を付けられます。</dd>
-<dt>すぐには反映されません</dt><dd>更新のタイミングはカレンダーアプリが決めます。1日以上かかることもあるので、急ぎの締め切りはボードも見てね。</dd>
-<dt>出演メンバーが未発表のとき</dt><dd>決まるまでは【出演者未発表】と付けて、だれを推しに選んでいても入れておきます。発表後にデータが更新されると、推しが出ない予定は自動で消えます。</dd>
-<dt>推しを変えたいとき</dt><dd>選び直して、もう一度登録してね。前のカレンダーが残ると予定が二重に出るので、カレンダーアプリで消してください。</dd>
-<dt>やめたいとき</dt><dd>カレンダーアプリで「MUZE 出演」などのカレンダーを選んで、削除（照会をやめる）すれば全部消えます。</dd>
-<dt>自分の記録は入りません</dt><dd>「応募した」などの記録や、自分で追加した締め切りは、ボードの中だけに残ります。</dd></dl></template>
+<template id="infoT"><h2 id="sheetH" tabindex="-1">ヘルプ</h2><dl>
+<dt>登録される予定</dt><dd>今日以降の予定だけが登録されます。終わった予定は、翌日以降の更新で削除されます。</dd>
+<dt>通知</dt><dd>通知はありません。通知が必要な場合は、締め切りボードで締め切りを開き、「カレンダーに追加」を使用してください。</dd>
+<dt>更新</dt><dd>予定の追加や変更は自動で反映されます。更新の間隔はカレンダーアプリによって異なり、1日以上かかることがあります。</dd>
+<dt>出演者が未発表の予定</dt><dd>【出演者未発表】と表示し、すべてのメンバーのカレンダーに登録します。発表後、出演しないメンバーのカレンダーからは削除されます。</dd>
+<dt>メンバーの変更</dt><dd>登録済みのカレンダーを削除してから、もう一度登録してください。両方を残すと、同じ予定が2件表示されます。</dd>
+<dt>カレンダーの削除</dt><dd>カレンダーアプリで「MUZE 出演」などのカレンダーを選び、削除してください。登録した予定もすべて削除されます。</dd>
+<dt>締め切りボードの記録</dt><dd>「応募した」などの記録や、自分で追加した締め切りは登録されません。</dd></dl></template>
 
 <script type="module">
-import {MEMBERS,buildEvents,canPick,normalize,pathOf} from "./feed.js?v=20261222-3";
+import {MEMBERS,buildEvents,canPick,normalize,pathOf} from "./feed.js?v=20261222-4";
 const HOST="muze-calendar.logical-bear-ishi.workers.dev",PAGE="https://rikomuze.github.io/muze-tool-box/deadline-board/subscribe/";
 const NAME={apply:"応募・チケット",onair:"出演",watch:"見逃し"},COLOR={apply:"--berry",onair:"--lav",watch:"--mint"};
 const $=id=>document.getElementById(id);
@@ -136,7 +138,7 @@ const title=()=>NAME[feed]+(oshi().length?`（${oshi().join("・")}）`:"");
 const fmt=e=>{const t=new Date(e.ms+9*3600e3),p=n=>String(n).padStart(2,"0");return[`${t.getUTCMonth()+1}/${t.getUTCDate()}(${"日月火水木金土"[t.getUTCDay()]})`,e.allDay?"":`${p(t.getUTCHours())}:${p(t.getUTCMinutes())}`]};
 const coming=(k,who,n)=>data?buildEvents(k,data[0],data[1],who).filter(e=>e.ms>Date.now()).slice(0,n):[];
 function toast(t){const b=$("toast");b.textContent=t;b.hidden=false;clearTimeout(timer);timer=setTimeout(()=>b.hidden=true,3000)}
-async function copy(u){try{await navigator.clipboard.writeText(u);toast("コピーしたよ")}catch(e){prompt("このURLをコピーしてね",u)}}
+async function copy(u){try{await navigator.clipboard.writeText(u);toast("コピーしました")}catch(e){prompt("URLをコピーしてください",u)}}
 
 /* 1画面ずつの中身 */
 const H=x=>{const h=el("h2",null,x);h.id="sheetH";h.tabIndex=-1;return h};
@@ -147,34 +149,34 @@ const VIEW={
     const set=v=>{picked=v;try{localStorage.setItem(KEY,JSON.stringify(picked))}catch(e){}paint()};
     g.append(btn("all","全員",()=>set([])));
     MEMBERS.forEach(m=>{const b=btn("",m,()=>set(normalize(picked.includes(m)?picked.filter(n=>n!==m):[...picked,m])));b.dataset.m=m;g.append(b)});paint();
-    return[H("だれの予定を入れる？"),el("p",null,"何人でも選べます。グループ全体の予定は、だれを選んでも入ります。"),g,end(btn("btn","次へ",()=>go("add")))];
+    return[H("メンバーを選択"),el("p",null,"複数選択できます。グループ全体の予定は常に含まれます。"),g,end(btn("btn","次へ",()=>go("add")))];
   },
   add(){
     const list=coming(feed,oshi(),3),ul=el("ul","next");
     list.forEach(e=>{const li=el("li"),[d,t]=fmt(e),w=el("span","d",d);if(t)w.append(el("br"),t);li.append(w,el("span",null,e.title));ul.append(li)});
     const out=[H(title())];
-    if(list.length)out.push(el("p",null,"こんな予定が入ります。"),ul);
+    if(list.length)out.push(el("p",null,"直近の予定"),ul);
     if(os==="apple"){
       const a=link("btn","カレンダーに登録",calUrl());a.addEventListener("click",()=>setTimeout(()=>{if(trail.at(-1)==="add")go("done")},900));
-      out.push(end(el("p",null,"「照会」や「追加」と出たら、そのまま進めてね。"),a,btn("txt","iPhone以外で使う",()=>go("help"))));
+      out.push(end(el("p",null,"次の画面で「照会」または「追加」を選択してください。"),a,btn("txt","ほかの端末で登録",()=>go("help"))));
     }else if(os==="pc"){
       const a=link("btn","Googleカレンダーに登録","https://calendar.google.com/calendar/r?cid="+encodeURIComponent(calUrl()));a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>setTimeout(()=>{if(trail.at(-1)==="add")go("done")},900));
-      out.push(end(el("p",null,"開いた画面で「追加」を選ぶと、スマホのGoogleカレンダーにも出てきます。"),a,btn("txt","ほかの端末で使う",()=>go("help"))));
+      out.push(end(el("p",null,"次の画面で「追加」を選択してください。スマートフォンのGoogleカレンダーにも表示されます。"),a,btn("txt","ほかの端末で登録",()=>go("help"))));
     }else{
-      const o=el("ol");["パソコンのブラウザでこのページを開く","同じカレンダーを選んで登録する","スマホのGoogleカレンダーにも出てくる"].forEach(x=>o.append(el("li",null,x)));
-      out.push(el("p",null,"Androidは、最初の登録だけパソコンが必要です。Googleカレンダーのアプリからは登録できません。"),o,end(btn("btn","このページのURLをコピー",()=>copy(PAGE)),btn("txt","ほかの端末で使う",()=>go("help"))));
+      const o=el("ol");["パソコンのブラウザでこのページを開く","カレンダーを選んで登録する","スマートフォンのGoogleカレンダーで表示を確認する"].forEach(x=>o.append(el("li",null,x)));
+      out.push(el("p",null,"登録にはパソコンが必要です。Googleカレンダーのアプリからは登録できません。"),o,end(btn("btn","ページのURLをコピー",()=>copy(PAGE)),btn("txt","ほかの端末で登録",()=>go("help"))));
     }
     return out;
   },
   done(){
-    return[H("カレンダーに出てきた？"),el("p",null,`カレンダーアプリに「MUZE ${feed==="watch"?"見逃し・配信の期限":title()}」が増えていたら完了です。予定が出るまで、少し時間がかかることがあります。`),
-      end(btn("btn","ほかのカレンダーも選ぶ",close),btn("txt","開かなかった・うまくいかない",()=>go("help")))];
+    return[H("登録の確認"),el("p",null,`カレンダーアプリに「MUZE ${feed==="watch"?"見逃し・配信の期限":title()}」が表示されていれば完了です。予定の表示には時間がかかることがあります。`),
+      end(btn("btn","ほかのカレンダーを登録",close),btn("txt","登録できない場合",()=>go("help")))];
   },
   help(){
     const s=el("div","seg");s.setAttribute("role","group");s.setAttribute("aria-label","使う端末");
     [["apple","iPhone・Mac"],["android","Android"],["pc","パソコン"]].forEach(([v,x])=>{const b=btn("",x,()=>{os=v;s.querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",String(q===b)))});b.setAttribute("aria-pressed",String(os===v));s.append(b)});
-    return[H("使う端末を選んでね"),s,btn("btn line","この端末の手順を見る",()=>{trail=trail.filter(x=>x!=="done"&&x!=="help"&&x!=="add");go("add")}),
-      end(el("p",null,"Xなどのアプリ内で開いているときは、Safariで開き直すと登録できることがあります。それでもだめなら、URLをコピーしてカレンダーの「照会」や「URLで追加」に貼ってね。"),btn("btn line","カレンダーのURLをコピー",()=>copy(httpUrl())))];
+    return[H("端末を選択"),s,btn("btn line","登録方法を表示",()=>{trail=trail.filter(x=>x!=="done"&&x!=="help"&&x!=="add");go("add")}),
+      end(el("p",null,"登録できない場合は、Safariで開き直してください。Xなどのアプリ内では登録できないことがあります。カレンダーのURLを、カレンダーアプリに直接入力することもできます。"),btn("btn line","カレンダーのURLをコピー",()=>copy(httpUrl())))];
   },
   info(){return[$("infoT").content.cloneNode(true)]}
 };

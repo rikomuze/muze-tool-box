@@ -9,7 +9,9 @@ export const FEEDS = {
 };
 export const MEMBERS = ["KAIRYU", "NAOYA", "RAN", "SEITO", "RYUKI", "TAKUTO", "HAYATO", "EIKI"];
 export const BOARD_URL = "https://rikomuze.github.io/muze-tool-box/deadline-board/";
-const DAY = 864e5, KEEP = 60 * DAY; // 終わった予定は60日分だけ残す
+const DAY = 864e5;
+/* きょうの0時（日本時間）。これより前に終わった予定は入れない */
+const todayStart = now => Math.floor((now + 9 * 3600e3) / DAY) * DAY - 9 * 3600e3;
 
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
 const toMs = s => s ? Date.parse(isDate(s) ? s + "T00:00:00+09:00" : s) : NaN;
@@ -35,7 +37,7 @@ function namedMembers(it) {
 }
 /* 出演者が未発表のあいだ、予定名の頭につける印 */
 const tbaMark = (it, ms, now) => it.membersTba === true && ms > now ? (namedMembers(it).length ? "【ほか出演者未発表】" : "【出演者未発表】") : "";
-const TBA_NOTE = "出演メンバーは、発表されしだい更新します。";
+const TBA_NOTE = "出演メンバーは未発表です。発表後に更新します。";
 
 /* 推しで選べるのは出演と見逃しだけ。応募・チケットは全員共通 */
 export const canPick = feed => feed !== "apply";
@@ -49,7 +51,7 @@ export const nameOfFeed = (feed, picked = []) => FEEDS[feed].name + (picked.leng
 
 function describe(it, extra) {
   const long = it.title && it.title !== nameOf(it) ? it.title : "";
-  return [it.membersTba === true ? TBA_NOTE : "", long, extra, it.note, "変わることがあるので、公式の案内も確認してね。", "締め切りボード（非公式）：" + BOARD_URL].filter(Boolean).join("\n");
+  return [it.membersTba === true ? TBA_NOTE : "", long, extra, it.note, "日時は変更されることがあります。公式の案内をご確認ください。", "締め切りボード（非公式）：" + BOARD_URL].filter(Boolean).join("\n");
 }
 function ev(it, kind, when, title, extra, end) {
   const ms = toMs(when), endMs = toMs(end);
@@ -79,7 +81,8 @@ export function buildEvents(feed, deadlines, appearances, picked = [], now = Dat
       }
     }
   }
-  return out.filter(e => e && e.ms > now - KEEP).sort((a, b) => a.ms - b.ms);
+  const from = todayStart(now);
+  return out.filter(e => e && (e.endMs || e.ms) >= from).sort((a, b) => a.ms - b.ms);
 }
 
 const esc = t => String(t || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
