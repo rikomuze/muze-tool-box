@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:09:28.078Z",
+  "updatedAt": "2026-12-22T13:14:31.000Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1303,15 +1303,14 @@
     },
     {
       "id": "app-20261223-muzeum-kannai",
-      "short": "MUZEUM館内放送（熊本）",
-      "title": "MUZEUM館内放送（熊本公演日・FC限定）",
+      "short": "MUZEUM館内放送（熊本／NAOYA・RAN）",
+      "title": "MUZEUM館内放送（熊本公演日・FC限定／NAOYA・RAN）",
       "media": "stream",
       "station": "MUZEUM（FC）",
       "start": "2026-12-23T14:35:00+09:00",
       "note": "FC限定ラジオ生放送。開始時刻は前後する場合あり。",
       "url": "https://service.bwithu.app/",
-      "source": "MUZEUM公式お知らせ",
-      "membersTba": true
+      "source": "MUZEUM公式お知らせ"
     }
   ]
 }
