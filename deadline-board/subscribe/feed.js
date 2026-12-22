@@ -7,6 +7,7 @@ export const FEEDS = {
   watch: { name: "MUZE 見逃し・配信の期限", color: "#a4c5af" },
   onair: { name: "MUZE 出演", color: "#bfaee3" }
 };
+export const MEMBERS = ["KAIRYU", "NAOYA", "RAN", "SEITO", "RYUKI", "TAKUTO", "HAYATO", "EIKI"];
 export const BOARD_URL = "https://rikomuze.github.io/muze-tool-box/deadline-board/";
 const DAY = 864e5, KEEP = 60 * DAY; // 終わった予定は60日分だけ残す
 
@@ -16,6 +17,27 @@ const nameOf = it => it.short || it.title || "(無題)";
 const FLOWS = ["lottery", "entry", "buy", "watch", "listen", "pay"];
 const flowOf = it => FLOWS.includes(it.flow) ? it.flow : ({ stream: "watch", payment: "pay", goods: "buy" }[it.category] || "lottery");
 const isWatch = it => ["watch", "listen"].includes(flowOf(it));
+
+/* だれの予定か。空の配列はグループ全体（だれを選んでも入る）
+   1. members があればそれを使う（["EIKI"] など。全員なら []）
+   2. （MAZZEL…）と書いてあれば全体。例：（MAZZEL／SP：RAN・SEITO）
+   3. short と title にある名前。どこにもなければ全体 */
+export function membersOf(it) {
+  if (Array.isArray(it.members)) return MEMBERS.filter(m => it.members.includes(m));
+  const s = (it.short || "") + " " + (it.title || "");
+  if (/[（(]MAZZEL/.test(s)) return [];
+  const words = s.match(/[A-Za-z]+/g) || [];
+  return MEMBERS.filter(m => words.includes(m));
+}
+/* 推しで選べるのは出演と見逃しだけ。応募・チケットは全員共通 */
+export const canPick = feed => feed !== "apply";
+/* 選んだ推しを名簿の順にそろえる。全員なら、選んでいないのと同じ */
+export function normalize(picked) {
+  const p = MEMBERS.filter(m => picked.includes(m));
+  return p.length === MEMBERS.length ? [] : p;
+}
+export const pathOf = (feed, picked = []) => "/" + [feed, ...(canPick(feed) ? normalize(picked) : [])].join("-").toLowerCase() + ".ics";
+export const nameOfFeed = (feed, picked = []) => FEEDS[feed].name + (picked.length ? "（" + picked.join("・") + "）" : "");
 
 function describe(it, extra) {
   const long = it.title && it.title !== nameOf(it) ? it.title : "";
@@ -30,8 +52,12 @@ function ev(it, kind, when, title, extra, end) {
 }
 
 /* 1つのカレンダーに入る予定を、日時順の配列で返す */
-export function buildEvents(feed, deadlines, appearances, now = Date.now()) {
+export function buildEvents(feed, deadlines, appearances, picked = [], now = Date.now()) {
   const out = [];
+  if (picked.length && canPick(feed)) {
+    const mine = it => { const m = membersOf(it); return !m.length || m.some(x => picked.includes(x)); };
+    deadlines = deadlines.filter(mine); appearances = appearances.filter(mine);
+  }
   if (feed === "onair") {
     for (const it of appearances) out.push(ev(it, "onair", it.start, nameOf(it), it.station, it.airEnd));
   } else {
@@ -63,10 +89,10 @@ function fold(line) { // 1行75バイト以内（RFC 5545）
   return out.join("\r\n");
 }
 
-export function buildIcs(feed, events, stampMs = Date.now()) {
-  const f = FEEDS[feed];
+export function buildIcs(feed, events, picked = [], stampMs = Date.now()) {
+  const f = FEEDS[feed], name = nameOfFeed(feed, picked);
   const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MUZE TOOL BOX//Subscribe Calendar//JA", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-    "NAME:" + esc(f.name), "X-WR-CALNAME:" + esc(f.name), "X-WR-TIMEZONE:Asia/Tokyo", "X-APPLE-CALENDAR-COLOR:" + f.color, "COLOR:" + ({ apply: "palevioletred", watch: "darkseagreen", onair: "mediumpurple" })[feed],
+    "NAME:" + esc(name), "X-WR-CALNAME:" + esc(name), "X-WR-TIMEZONE:Asia/Tokyo", "X-APPLE-CALENDAR-COLOR:" + f.color, "COLOR:" + ({ apply: "palevioletred", watch: "darkseagreen", onair: "mediumpurple" })[feed],
     "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"];
   for (const e of events) {
     L.push("BEGIN:VEVENT", "UID:" + e.uid + "@muze-calendar", "DTSTAMP:" + utc(stampMs), "SUMMARY:" + esc(e.title));

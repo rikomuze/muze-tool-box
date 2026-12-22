@@ -46,6 +46,11 @@ h2{font-family:var(--f-hand);font-size:20px;margin:32px 0 10px}
 .feed::before{content:"";position:absolute;top:-9px;left:16px;width:84px;height:18px;background:var(--tape);opacity:.88;transform:rotate(-1.5deg)}
 .feed h3{font-family:var(--f-hand);font-size:20px;line-height:1.4;margin:0}
 .feed .what{margin:2px 0 12px;font-size:15px}
+.pick{margin:0 0 12px;padding:0;border:0;min-width:0}.pick legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
+.pick div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pick button{min-height:44px;padding:0 2px;border:1px solid var(--pencil);background:var(--paper);font-family:var(--f-num);font-weight:600;font-size:13px}
+.pick button[aria-pressed=true]{background:var(--pencil);color:#fff}
+.pick p{margin:8px 0 0;font-size:15px}
 .next{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
 .next li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
 .next .d{font-family:var(--f-num);font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.55}
@@ -76,12 +81,14 @@ dt{font-weight:700;padding-top:14px}dd{margin:2px 0 0;padding-bottom:14px;border
 <div class="how" data-how="other" hidden><p>URLをコピーして、カレンダーの「URLで追加」「照会」などの欄に貼り付けてね。</p></div>
 
 <div id="feeds"></div>
+<template id="pickT"><fieldset class="pick"><legend>推しで選ぶ（複数OK）</legend><div></div><p></p></fieldset></template>
 
 <h2>知っておいてほしいこと</h2>
 <dl>
 <dt>すぐには反映されません</dt><dd>更新のタイミングはカレンダーアプリが決めます。数時間から1日以上かかることもあるので、急ぎの締め切りは<a href="../">ボード</a>も見てね。</dd>
 <dt>通知は付いていません</dt><dd>応募すると決めたものは、ボードで開いて「カレンダーに追加」を押すと、締め切り前の通知を付けられます。</dd>
 <dt>自分の記録は入りません</dt><dd>「応募した」「しない」などの記録や、自分で追加した締め切りは、ボードの中だけに残ります。</dd>
+<dt>推しを変えたいとき</dt><dd>選び直して、もう一度登録してね。前のカレンダーが残ると予定が二重に出るので、カレンダーアプリで消してください。</dd>
 <dt>やめたいとき</dt><dd>カレンダーアプリで「MUZE 応募・チケット」などのカレンダーを選んで、削除（照会をやめる）すれば全部消えます。</dd>
 </dl>
 <p class="foot">BMSG・MAZZEL公式とは関係のない非公式ファンメイドツールです。日時は公式の告知をもとにしていますが、変わることがあるので、応募や視聴の前に必ず公式ページを確認してね。</p>
@@ -89,11 +96,13 @@ dt{font-weight:700;padding-top:14px}dd{margin:2px 0 0;padding-bottom:14px;border
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script type="module">
-import {FEEDS,buildEvents} from "./feed.js";
+import {FEEDS,MEMBERS,buildEvents,canPick,normalize,pathOf} from "./feed.js?v=20261222-2";
 const HOST="muze-calendar.logical-bear-ishi.workers.dev";
 const INFO={apply:["応募・チケット","受付開始、締め切り、当落、入金期限","--berry"],watch:["見逃し・配信の期限","TVer・radiko・館内放送などの、見られる最終日時","--mint"],onair:["出演","テレビ、ラジオ、配信の時間","--lav"]};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const urlOf=k=>`https://${HOST}/${k}.ics`;
+const KEY="muze-calendar:oshi";
+let picked=[];try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(v))picked=MEMBERS.filter(m=>v.includes(m))}catch(e){}
+const urlOf=k=>`https://${HOST}${pathOf(k,picked)}`;
 let os=/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)?"ios":"google",timer;
 function toast(t){const b=document.getElementById("toast");b.textContent=t;b.hidden=false;clearTimeout(timer);timer=setTimeout(()=>b.hidden=true,3500)}
 async function copy(k){
@@ -106,12 +115,19 @@ for(const k of Object.keys(FEEDS)){
   const next=el("ul","next");next.hidden=true;
   const a=el("a","btn"),b=el("button","btn","URLをコピー"),s=el("button","sub","うまくいかないときはURLをコピー");
   b.type=s.type="button";b.onclick=s.onclick=()=>copy(k);
-  c.append(el("h3",null,name),el("p","what",what),next,a,b,s);document.getElementById("feeds").append(c);cards[k]={next,a,b,s};
+  let pick=null;
+  if(canPick(k)){pick=document.getElementById("pickT").content.cloneNode(true).firstElementChild;
+    MEMBERS.forEach(m=>{const x=el("button",null,m);x.type="button";x.dataset.m=m;x.onclick=()=>{
+      picked=picked.includes(m)?picked.filter(n=>n!==m):MEMBERS.filter(n=>n===m||picked.includes(n));
+      try{localStorage.setItem(KEY,JSON.stringify(picked))}catch(e){}paint();preview()};pick.querySelector("div").append(x)})}
+  c.append(el("h3",null,name),el("p","what",what));if(pick)c.append(pick);c.append(next,a,b,s);document.getElementById("feeds").append(c);cards[k]={next,a,b,s,pick};
 }
 function paint(){
   document.querySelectorAll("[data-os]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.os===os)));
   document.querySelectorAll("[data-how]").forEach(h=>h.hidden=h.dataset.how!==os);
-  for(const k in cards){const {a,b,s}=cards[k],w=`webcal://${HOST}/${k}.ics`;
+  for(const k in cards){const {a,b,s,pick}=cards[k],w=`webcal://${HOST}${pathOf(k,picked)}`;
+    if(pick){pick.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(picked.includes(x.dataset.m))));
+      const p=normalize(picked);pick.querySelector("p").textContent=p.length?p.join("・")+"の予定と、グループ全体の予定が入ります。":"選ばないと、全員分が入ります。"}
     a.hidden=s.hidden=os==="other";b.hidden=os!=="other";
     a.textContent=os==="ios"?"カレンダーに登録":"Googleカレンダーに登録";
     a.href=os==="ios"?w:"https://calendar.google.com/calendar/r?cid="+encodeURIComponent(w);
@@ -122,10 +138,13 @@ document.querySelectorAll("[data-os]").forEach(b=>b.onclick=()=>{os=b.dataset.os
 const fmt=e=>{const t=new Date(e.ms+9*3600e3),p=n=>String(n).padStart(2,"0");return`${t.getUTCMonth()+1}/${t.getUTCDate()}(${"日月火水木金土"[t.getUTCDay()]})`+(e.allDay?"":` ${p(t.getUTCHours())}:${p(t.getUTCMinutes())}`)};
 // これから入る予定の見本。読めなくても登録はできるので、失敗したら出さないだけ
 const get=f=>fetch("../"+f,{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>j.items);
-Promise.all([get("deadlines.json"),get("appearances.json")]).then(([d,o])=>{
-  for(const k in cards){const list=buildEvents(k,d,o).filter(e=>e.ms>Date.now()).slice(0,3);
+let data=null;
+function preview(){
+  if(!data)return;
+  for(const k in cards){const list=buildEvents(k,data[0],data[1],normalize(picked)).filter(e=>e.ms>Date.now()).slice(0,3);cards[k].next.textContent="";
     list.forEach(e=>{const li=el("li");li.append(el("span","d",fmt(e)),el("span",null,e.title));cards[k].next.append(li)});cards[k].next.hidden=!list.length}
-}).catch(()=>{});
+}
+Promise.all([get("deadlines.json"),get("appearances.json")]).then(v=>{data=v;preview()}).catch(()=>{});
 </script>
 </body>
 </html>
