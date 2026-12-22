@@ -25,7 +25,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Montserrat:wght@500;600;700&display=swap">
 <style>
 /* 流れ：はじめてのガイド（初回だけ）→ 1 カレンダー → 2 メンバー → 3 放送の種類（出演だけ）→ 登録。1画面で決めることは1つ
-   文言：見出しとボタンは名詞、説明は「です・ます」で短く。話しかける口調は使わない */
+   文言：何をすると何が起きるかを「です・ます」の文で書く（例：登録後、予定は自動で更新されます）。
+   操作は「〜を選んでください」「〜をタップ」。名詞だけで止めた説明や、話しかける口調（〜してね）は使わない
+   ガイドは白い画面と「使い方ガイド」、登録はベージュの画面と「カレンダー登録」「STEP」で区別する */
 :root{color-scheme:light;--desk:#f1ebe1;--paper:#fff;--pencil:#40382f;--faded:#6f6456;--line:rgba(64,56,47,.2);
 --berry:#e27a94;--mint:#a4c5af;--lav:#bfaee3;--lav-ink:#5b4a8a;--ease-out:cubic-bezier(.23,1,.32,1);
 --f-hand:"Klee One","Zen Kaku Gothic New","Hiragino Sans",sans-serif;--f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;--f-num:"Montserrat","Helvetica Neue",Arial,sans-serif}
@@ -36,15 +38,17 @@ button,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highli
 button{user-select:none;-webkit-user-select:none;cursor:pointer}
 :focus-visible{outline:3px solid var(--lav-ink);outline-offset:2px}h1:focus{outline:none}
 .wrap{max-width:520px;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top,0px)) 16px calc(14px + env(safe-area-inset-bottom,0px))}
-.top{display:flex;justify-content:space-between;gap:12px}
+.guide-on body{background:var(--paper)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;margin:0 -16px;padding:0 16px;border-bottom:1px solid var(--line)}
+.top>:nth-child(1),.top>:nth-child(2){grid-column:1;grid-row:1;justify-self:start}.top>b{grid-column:2;grid-row:1;font-size:16px}.top>:nth-child(4),.top>:nth-child(5){grid-column:3;grid-row:1;justify-self:end}
+.top a,.top .txt{text-decoration:none!important;white-space:nowrap}
 .top a,.txt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:0;background:none;padding:0;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
-.step{margin:6px 0 0}
-.step b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-.step div{display:flex;gap:5px;margin-top:6px}
-.step i{flex:1;height:5px;background:var(--line)}.step i.on{background:var(--c,var(--pencil))}
+.step{display:flex;align-items:center;gap:12px;margin:14px 0 0}
+.step b{flex:none;background:var(--pencil);color:#fff;font:700 13px/1 var(--f-num);letter-spacing:.04em;padding:7px 10px}
+.step div{flex:1;display:flex;gap:5px}.step i{flex:1;height:5px;background:var(--line)}.step i.on{background:var(--pencil)}
 #view{flex:1;display:flex;flex-direction:column}
 h1 span{display:inline-block}
-h1{font-family:var(--f-hand);font-size:27px;line-height:1.4;letter-spacing:-.01em;margin:14px 0 2px}
+h1{font-family:var(--f-hand);font-size:24px;line-height:1.45;letter-spacing:-.01em;margin:14px 0 2px}
 #view>p{margin:0 0 14px;font-size:15px}
 .end{margin-top:auto;padding-top:16px}.end p{margin:0 0 10px;font-size:15px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:8px 12px;border:1px solid var(--pencil);background:var(--pencil);color:#fff;font-weight:700;text-decoration:none;transition:transform 160ms var(--ease-out)}
@@ -68,34 +72,37 @@ h1{font-family:var(--f-hand);font-size:27px;line-height:1.4;letter-spacing:-.01e
 .kind b{font-size:17px}.kind em{font:600 14px var(--f-num);font-variant-numeric:tabular-nums}
 .pickb[aria-pressed=true]{background:var(--pencil);color:#fff}
 
-.sum{margin:8px 0 14px;background:var(--paper);border-top:5px solid var(--c)}
-.sum div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
-.sum dt{font-size:14px;padding:0}.sum dd{margin:0;padding:0;border:0;font-weight:700}
+.sum{margin:12px 0 16px;background:var(--paper);border-top:5px solid var(--c)}
+.sum button{display:grid;grid-template-columns:auto minmax(0,1fr) 10px;gap:12px;align-items:center;width:100%;min-height:48px;padding:8px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.sum span{font-size:15px}.sum b{text-align:right}.sum i{font-style:normal}
 h2{font-size:15px;margin:0 0 4px}
 .next{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .next li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.45}
 .next .d{font:600 13px/1.55 var(--f-num);font-variant-numeric:tabular-nums}
 ol{margin:0;padding-left:1.4em;font-size:15px}
+.case{background:var(--paper);padding:14px 16px;margin:12px 0 0}.case h2{font-size:16px;margin:0 0 4px}.case p{margin:0 0 10px;font-size:15px}.case p:last-child{margin:0}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--pencil);background:var(--paper);margin:8px 0 14px}
 .seg button{border:0;background:none;min-height:48px;padding:2px;font-size:15px;font-weight:500}.seg button+button{border-left:1px solid var(--pencil)}
 .seg button[aria-pressed=true]{background:var(--pencil);color:#fff}
 .help{margin:8px 0 18px;background:var(--paper);padding:2px 16px}
 .help dt{font-weight:700;padding-top:12px}.help dd{margin:2px 0 0;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:15px}.help dd:last-child{border:0}
 
-/* ガイドの図 */
-.fig{background:var(--paper);box-shadow:0 3px 10px rgba(64,56,47,.12);padding:14px;margin:12px 0 4px;min-height:270px;display:flex;flex-direction:column;justify-content:center}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.cal span{min-height:58px;padding:3px 2px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:600 12px var(--f-num);font-variant-numeric:tabular-nums}
+/* ガイドの図：スマホの画面に見立てる */
+.fig{margin:14px auto 0;width:100%;max-width:330px}
+.phone{border:3px solid var(--pencil);border-bottom:0;border-radius:26px 26px 0 0;padding:12px 12px 16px;background:var(--desk);min-height:286px;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+.phone h3{margin:2px 0 10px;text-align:center;font-size:14px}
+.fig small.cap{display:block;text-align:right;font-size:12px;margin-top:2px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--paper);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal span{min-height:54px;padding:3px 2px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:600 12px var(--f-num);font-variant-numeric:tabular-nums}
 .cal span.h{min-height:0;text-align:center;font:500 12px var(--f-body)}
 .cal i{display:block;height:7px;margin-top:3px;background:var(--c)}
-.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px}.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:5px;background:var(--c);vertical-align:-1px}
-.row{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}.row>i{align-self:stretch;background:var(--c)}
-.row b{display:block;font-size:15px;line-height:1.4}.row small{font:600 13px var(--f-num)}.row s{opacity:.6;margin-right:6px}
-.tag{border:1px solid var(--pencil);font-size:13px;font-weight:700;padding:2px 8px}
-.set{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.set:last-child{border:0}
-.set div{display:flex;flex-wrap:wrap;gap:6px}.set span span{white-space:nowrap}
-.chip{border:1px solid var(--pencil);padding:4px 9px;font-size:13px;font-weight:700}.chip.on{background:var(--pencil);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:13px}.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:5px;background:var(--c);vertical-align:-1px}
+.row{display:grid;grid-template-columns:5px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;margin-bottom:8px;background:var(--paper)}
+.row>i{align-self:stretch;background:var(--c)}.row b{display:block;font-size:15px;line-height:1.4}.row small{font-size:13px}.row s{opacity:.6}
+.tag{border:1px solid var(--pencil);font-size:12px;font-weight:700;padding:2px 7px;white-space:nowrap}
+.set{padding:10px 12px;margin-bottom:8px;background:var(--paper)}.set>span{display:block;font-size:13px;margin-bottom:6px}
+.set div{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--pencil);padding:3px 9px;font-size:13px;font-weight:700}.chip.on{background:var(--pencil);color:#fff}
 .dots{display:flex;justify-content:center;gap:8px;margin-bottom:14px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--pencil)}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--pencil);color:#fff;padding:12px 18px;font-size:15px}
 @media (min-width:700px){.wrap{min-height:min(100svh,760px)}}
@@ -104,30 +111,30 @@ ol{margin:0;padding-left:1.4em;font-size:15px}
 </head>
 <body>
 <div class="wrap">
-<nav class="top"><a href="../" id="home">← 締め切りボード</a><button type="button" class="txt" id="backB" hidden>← 戻る</button><button type="button" class="txt" id="helpB">ヘルプ</button><button type="button" class="txt" id="skipB" hidden>スキップ</button></nav>
-<div class="step" id="step" hidden><b></b><div aria-hidden="true"></div></div>
+<nav class="top"><a href="../" id="home">‹ ボード</a><button type="button" class="txt" id="backB" hidden>‹ 戻る</button><b id="mode"></b><button type="button" class="txt" id="helpB">ヘルプ</button><button type="button" class="txt" id="skipB" hidden>スキップ</button></nav>
+<div class="step" id="step" role="group" hidden><b></b><div aria-hidden="true"></div></div>
 <main id="view"></main>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <template id="helpT"><dl class="help">
-<dt>登録される予定</dt><dd>今日以降の予定だけが登録されます。終わった予定は、翌日以降の更新で削除されます。</dd>
-<dt>通知</dt><dd>通知はありません。通知が必要な場合は、締め切りボードで締め切りを開き、「カレンダーに追加」を使用してください。</dd>
-<dt>更新</dt><dd>予定の追加や変更は自動で反映されます。更新の間隔はカレンダーアプリによって異なり、1日以上かかることがあります。</dd>
-<dt>出演者が未発表の予定</dt><dd>【出演者未発表】と表示し、すべてのメンバーのカレンダーに登録します。発表後、出演しないメンバーのカレンダーからは削除されます。</dd>
-<dt>放送の種類</dt><dd>放送局によって、地上波・BS・CSに分けています。WOWOWはBS、MTV・エムオン!・フジテレビNEXTなどはCSに含まれます。</dd>
-<dt>メンバー・放送の種類の変更</dt><dd>登録済みのカレンダーを削除してから、もう一度登録してください。両方を残すと、同じ予定が2件表示されます。</dd>
-<dt>カレンダーの削除</dt><dd>カレンダーアプリで「MUZE 出演」などのカレンダーを選び、削除してください。登録した予定もすべて削除されます。</dd>
-<dt>締め切りボードの記録</dt><dd>「応募した」などの記録や、自分で追加した締め切りは登録されません。</dd></dl></template>
+<dt>過去の予定も登録されますか？</dt><dd>今日以降の予定だけが登録されます。終わった予定は、次の日以降に自動で消えます。</dd>
+<dt>予定はいつ更新されますか？</dt><dd>更新のタイミングは、お使いのカレンダーアプリによって異なります。反映までに1日以上かかる場合があります。</dd>
+<dt>通知は届きますか？</dt><dd>通知は届きません。締め切り前に通知を受け取りたい場合は、締め切りボードでその締め切りを開き、「カレンダーに追加」をタップしてください。</dd>
+<dt>「出演者未発表」とは何ですか？</dt><dd>出演するメンバーがまだ発表されていない予定です。発表されるまでは、どのメンバーを選んでいても表示されます。選んだメンバーが出演しない場合は、発表後に自動で消えます。</dd>
+<dt>BSとCSはどう分かれていますか？</dt><dd>WOWOWはBS、MTV・エムオン!・フジテレビNEXTなどはCSに入ります。</dd>
+<dt>メンバーや放送の種類を変更できますか？</dt><dd>登録したカレンダーを削除してから、もう一度登録してください。削除しないと、同じ予定が2つ表示されます。</dd>
+<dt>登録をやめるには？</dt><dd>カレンダーアプリで「MUZE 出演」などのカレンダーを削除すると、登録した予定がすべて消えます。</dd>
+<dt>締め切りボードの記録も反映されますか？</dt><dd>「応募した」などの記録や、自分で追加した締め切りは反映されません。</dd></dl></template>
 <template id="choiceT">
-<button type="button" class="choice" data-k="apply" style="--c:var(--berry)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 11h28v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z"/><path d="M22 12v3M22 18v3M22 24v3"/></svg></span><span class="tx"><b>応募・チケット</b><span class="w">受付開始・締め切り・当落・入金</span></span><span class="go" aria-hidden="true">›</span></button>
-<button type="button" class="choice" data-k="onair" style="--c:var(--lav)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="12" width="28" height="18" rx="2"/><path d="M12 5l6 7 6-7"/></svg></span><span class="tx"><b>出演</b><span class="w">テレビ・ラジオ・配信</span></span><span class="go" aria-hidden="true">›</span></button>
-<button type="button" class="choice" data-k="watch" style="--c:var(--mint)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 4h20M8 32h20M10 4c0 8 16 9 16 14S10 24 10 32M26 4c0 8-16 9-16 14s16 6 16 14"/></svg></span><span class="tx"><b>見逃し</b><span class="w">TVer・radikoなどの視聴期限</span></span><span class="go" aria-hidden="true">›</span></button>
+<button type="button" class="choice" data-k="apply" style="--c:var(--berry)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 11h28v5a3 3 0 0 0 0 6v5H4v-5a3 3 0 0 0 0-6z"/><path d="M22 12v3M22 18v3M22 24v3"/></svg></span><span class="tx"><b>応募・チケット</b><span class="w">受付開始、締め切り、当落など</span></span><span class="go" aria-hidden="true">›</span></button>
+<button type="button" class="choice" data-k="onair" style="--c:var(--lav)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="12" width="28" height="18" rx="2"/><path d="M12 5l6 7 6-7"/></svg></span><span class="tx"><b>出演</b><span class="w">テレビ、ラジオ、配信の日時</span></span><span class="go" aria-hidden="true">›</span></button>
+<button type="button" class="choice" data-k="watch" style="--c:var(--mint)"><span class="ic"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 4h20M8 32h20M10 4c0 8 16 9 16 14S10 24 10 32M26 4c0 8-16 9-16 14s16 6 16 14"/></svg></span><span class="tx"><b>見逃し配信</b><span class="w">TVerやradikoなどの視聴期限</span></span><span class="go" aria-hidden="true">›</span></button>
 </template>
 
 <script type="module">
 import {MEMBERS,KINDS,buildEvents,normalize,pathOf,nameOfFeed} from "./feed.js?v=20261222-5";
 const HOST="muze-calendar.logical-bear-ishi.workers.dev",PAGE="https://rikomuze.github.io/muze-tool-box/deadline-board/subscribe/";
-const NAME={apply:"応募・チケット",onair:"出演",watch:"見逃し"},COLOR={apply:"--berry",onair:"--lav",watch:"--mint"};
+const NAME={apply:"応募・チケット",onair:"出演",watch:"見逃し配信"},COLOR={apply:"--berry",onair:"--lav",watch:"--mint"};
 const KIND_EX={GROUND:"日本テレビ・TBSなど",BS:"WOWOWなど",CS:"MTV・エムオン!など",RADIO:"FM・AM・radiko",STREAM:"YouTube・FOD・MUZEUM"};
 /* 登録までの順番。1つ目は共通 */
 const FLOW={apply:["type","add"],watch:["type","who","add"],onair:["type","who","kind","add"]};
@@ -160,67 +167,64 @@ function picker(cls,allLabel,items,get,set,draw){
   items.forEach(m=>{const b=btn("pickb","",()=>{let v=get().includes(m)?get().filter(n=>n!==m):items.filter(n=>n===m||get().includes(n));if(v.length===items.length)v=[];set(v);paint()});b.dataset.m=m;b.append(...draw(m));g.append(b)});
   paint();return g;
 }
-/* ガイド1の図：今週から3週間の実際の予定 */
+/* 図1は今週から3週間の実際の予定。図2と図3は例 */
+const phone=(t,cap,...x)=>{const f=el("div","fig"),p=el("div","phone");p.append(el("h3",null,t),...x);f.append(p,el("small","cap",cap));return f};
+const html=x=>{const t=document.createElement("template");t.innerHTML=x;return t.content};
 function calFig(){
-  const f=el("div","fig"),c=el("div","cal"),D=864e5,t0=Math.floor((Date.now()+324e5)/D)*D,s=t0-new Date(t0).getUTCDay()*D,on={};
+  const c=el("div","cal"),D=864e5,t0=Math.floor((Date.now()+324e5)/D)*D,s=t0-new Date(t0).getUTCDay()*D,on={};
   for(const k in COLOR)for(const e of coming(k,[])){const d=Math.floor((e.ms+324e5)/D)*D;(on[d]??=new Set).add(k)}
   [..."日月火水木金土"].forEach(w=>c.append(el("span","h",w)));
   for(let i=0;i<21;i++){const d=s+i*D,x=el("span",null,new Date(d).getUTCDate());for(const k in COLOR)if(on[d]&&on[d].has(k)){const b=el("i");b.style.setProperty("--c",`var(${COLOR[k]})`);x.append(b)}c.append(x)}
   const key=el("div","key");for(const k in NAME){const q=el("span",null,NAME[k]);q.style.setProperty("--c",`var(${COLOR[k]})`);key.append(q)}
-  f.append(c,key);return f;
+  return phone("カレンダー","※画像はイメージです",c,key);
 }
-function newsFig(){
-  const f=el("div","fig");
-  f.innerHTML='<div class="row" style="--c:var(--berry)"><i></i><div><b>ライブ先行 受付開始</b><small>1/8 18:00</small></div><span class="tag">追加</span></div><div class="row" style="--c:var(--lav)"><i></i><div><b>ラジオ生放送</b><small><s>20:00</s>21:00</small></div><span class="tag">変更</span></div><div class="row" style="--c:var(--mint)"><i></i><div><b>見逃し配信 視聴期限</b><small>1/12 23:59</small></div><span class="tag">追加</span></div>';
-  return f;
-}
-function setFig(){
-  const f=el("div","fig");
-  f.innerHTML='<div class="set"><span>カレンダー</span><div><span class="chip">応募・チケット</span><span class="chip on">出演</span><span class="chip">見逃し</span></div></div><div class="set"><span>メンバー</span><div><span class="chip">KAIRYU</span><span class="chip on">EIKI</span><span class="chip">RAN</span><span class="chip">…</span></div></div><div class="set"><span>放送の種類</span><div><span class="chip on">地上波</span><span class="chip">BS</span><span class="chip">CS</span><span class="chip on">ラジオ</span><span class="chip">配信</span></div></div>';
-  return f;
-}
+const setFig=()=>phone("選ぶ項目の例","※画像はイメージです",html('<div class="set"><span>登録する予定</span><div><span class="chip">応募・チケット</span><span class="chip on">出演</span><span class="chip">見逃し配信</span></div></div><div class="set"><span>メンバー</span><div><span class="chip">KAIRYU</span><span class="chip">NAOYA</span><span class="chip">RAN</span><span class="chip on">EIKI</span></div></div><div class="set"><span>放送の種類</span><div><span class="chip on">地上波</span><span class="chip">BS</span><span class="chip">CS</span><span class="chip on">ラジオ</span><span class="chip">配信</span></div></div>'));
+const newsFig=()=>phone("登録したあとのカレンダー","※画像はイメージです。予定は例です",html('<div class="row" style="--c:var(--lav)"><i></i><div><b>音楽番組に出演</b><small>1月8日 19:00</small></div><span class="tag">新しく追加</span></div><div class="row" style="--c:var(--lav)"><i></i><div><b>ラジオに出演</b><small>1月10日 <s>20:00</s> → 21:00</small></div><span class="tag">時間変更</span></div><div class="row" style="--c:var(--berry)"><i></i><div><b>ライブ先行 締め切り</b><small>1月12日 23:59</small></div><span class="tag">新しく追加</span></div>'));
 function guide(i,title,text,fig){
   const d=el("div","dots");d.setAttribute("role","img");d.setAttribute("aria-label",`ガイド ${i}/3`);[1,2,3].forEach(n=>d.append(el("i",n===i?"on":"")));
-  const out=[H(...[].concat(title)),P(text),fig,end(d,btn("btn",i<3?"次へ":"登録をはじめる",()=>i<3?go("guide"+(i+1)):startUse()))];
+  const out=[H(...[].concat(title)),P(text),fig,end(d,btn("btn",i<3?"次へ":"カレンダー登録へ進む",()=>i<3?go("guide"+(i+1)):startUse()))];
   return out;
 }
 function startUse(){save("muze-calendar:guide",1);go("type")}
 
 const VIEW={
-  guide1:()=>guide(1,["MAZZELの予定を","カレンダーに表示"],"応募の締め切り、出演、見逃しの視聴期限を、スマートフォンのカレンダーで確認できます。",calFig()),
-  guide2:()=>guide(2,"予定は自動で更新","登録は1回だけです。新しい予定や時間の変更は、自動で反映されます。",newsFig()),
-  guide3:()=>guide(3,"必要な予定だけを登録","カレンダー、メンバー、放送の種類を選んで登録できます。",setFig()),
+  guide1:()=>guide(1,["MAZZELの予定を、","スマホのカレンダーで","見られます"],"チケットの応募、テレビやラジオの出演、見逃し配信の期限を登録できます。",calFig()),
+  guide2:()=>guide(2,"見たい予定だけを選べます","好きなメンバーや、地上波・ラジオなどの放送の種類で絞り込めます。",setFig()),
+  guide3:()=>guide(3,["登録後、予定は","自動で更新されます"],"新しい出演が決まったり、時間が変わったりすると、カレンダーにも反映されます。",newsFig()),
   type(){
     const t=$("choiceT").content.cloneNode(true);t.querySelectorAll("button").forEach(b=>b.onclick=()=>go(FLOW[b.dataset.k][1],b.dataset.k));
-    const f=el("p","foot","BMSG・MAZZEL公式とは関係のない非公式ツールです。日時は変更されることがあります。公式の案内をご確認ください。　");f.append(link("","MUZE TOOL BOX","https://rikomuze.github.io/muze-tool-box/"));
-    const e=end(f);return[H("カレンダーを選択"),P("複数登録する場合は、1つずつ登録します。"),t,e];
+    const f=el("p","foot","BMSG・MAZZEL公式とは関係のない非公式ツールです。日時は変更されることがあります。必ず公式の案内をご確認ください。　");f.append(link("","MUZE TOOL BOX","https://rikomuze.github.io/muze-tool-box/"));
+    const e=end(f);return[H("登録する予定を選んでください"),P("ほかの予定も、あとから登録できます。"),t,e];
   },
-  who:()=>[H("メンバーを選択"),P("複数選択できます。グループ全体の予定は常に含まれます。"),
+  who:()=>[H("メンバーを選んでください"),P("複数選べます。MAZZEL全員の予定は、どのメンバーを選んでも登録されます。"),
     picker("mem","全員",MEMBERS,()=>who,v=>{who=v;save("muze-calendar:oshi",v)},m=>[m]),end(btn("btn","次へ",after))],
-  kind:()=>[H("放送の種類を選択"),P("複数選択できます。件数は今後の予定です。"),
+  kind:()=>[H("放送の種類を選んでください"),P("複数選べます。右側は、これからの予定の件数です。"),
     picker("kind","すべて",Object.keys(KINDS),()=>kind,v=>{kind=v;save("muze-calendar:kind",v)},m=>[el("b",null,KINDS[m]),el("span",null,KIND_EX[m]),el("em",null,data?coming("onair",[...who,m]).length+"件":"")]),end(btn("btn","次へ",after))],
   add(){
-    const list=coming(now.k,sel()),d=el("dl","sum"),r=(a,b)=>{const x=el("div");x.append(el("dt",null,a),el("dd",null,b));d.append(x)};
-    r("カレンダー",NAME[now.k]);if(now.k!=="apply")r("メンバー",who.length?who.join("・"):"全員");if(now.k==="onair")r("放送の種類",kind.length?kind.map(k=>KINDS[k]).join("・"):"すべて");
-    const out=[H("内容の確認"),d];
-    if(list.length){const ul=el("ul","next");list.slice(0,now.k==="onair"?2:3).forEach(e=>{const li=el("li");li.append(el("span","d",fmt(e)),el("span",null,e.title));ul.append(li)});out.push(el("h2",null,`今後の予定（${list.length}件）`),ul)}
-    else if(data)out.push(P("現在、該当する予定はありません。予定が追加されると、カレンダーに表示されます。"));
+    const list=coming(now.k,sel()),d=el("div","sum"),r=(a,b,v)=>{const x=btn("","",()=>go(v));x.append(el("span",null,a),el("b",null,b),el("i",null,"›"));d.append(x)};
+    r("登録する予定",NAME[now.k],"type");if(now.k!=="apply")r("メンバー",who.length?who.join("・"):"全員","who");if(now.k==="onair")r("放送の種類",kind.length?kind.map(k=>KINDS[k]).join("・"):"すべて","kind");
+    const out=[H("この内容で登録しますか？"),d];
+    if(list.length){const ul=el("ul","next");list.slice(0,now.k==="onair"?2:3).forEach(e=>{const li=el("li");li.append(el("span","d",fmt(e)),el("span",null,e.title));ul.append(li)});out.push(el("h2",null,`これからの予定（${list.length}件）`),ul)}
+    else if(data)out.push(P("今のところ、当てはまる予定はありません。新しい予定が決まると、カレンダーに表示されます。"));
     const reg=(x,h,blank)=>{const a=link("btn",x,h);if(blank){a.target="_blank";a.rel="noopener"}a.addEventListener("click",()=>setTimeout(()=>{if(now.v==="add")go("done")},900));return a};
-    const other=btn("txt","ほかの端末で登録",()=>go("device"));
-    if(os==="apple")out.push(end(P("次の画面で「照会」または「追加」を選択してください。"),reg("カレンダーに登録",calUrl()),other));
-    else if(os==="pc")out.push(end(P("次の画面で「追加」を選択してください。スマートフォンのGoogleカレンダーにも表示されます。"),reg("Googleカレンダーに登録","https://calendar.google.com/calendar/r?cid="+encodeURIComponent(calUrl()),true),other));
-    else out.push(end(P("登録にはパソコンが必要です。パソコンのブラウザでこのページを開き、同じ内容で登録してください。スマートフォンのGoogleカレンダーにも表示されます。"),btn("btn","ページのURLをコピー",()=>copy(PAGE)),other));
+    const other=btn("txt","登録できないときは",()=>go("device"));
+    if(os==="apple")out.push(end(P("確認画面が開いたら、「照会」または「追加」をタップしてください。"),reg("カレンダーに登録",calUrl()),other));
+    else if(os==="pc")out.push(end(P("確認画面が開いたら、「追加」をクリックしてください。スマホのGoogleカレンダーにも表示されます。"),reg("Googleカレンダーに登録","https://calendar.google.com/calendar/r?cid="+encodeURIComponent(calUrl()),true),other));
+    else out.push(end(P("Androidでは、パソコンからの登録が必要です。パソコンでこのページを開いて登録すると、スマホのGoogleカレンダーにも表示されます。"),btn("btn","ページのURLをコピー",()=>copy(PAGE)),other));
     return out;
   },
-  done:()=>[H("登録の確認"),P(`カレンダーアプリに「${nameOfFeed(now.k,sel())}」が表示されていれば完了です。予定の表示には時間がかかることがあります。`),
-    end(btn("btn","ほかのカレンダーを登録",()=>go("type")),btn("txt","登録できない場合",()=>go("device")))],
+  done:()=>[H("カレンダーアプリを","確認してください"),P(`「${nameOfFeed(now.k,sel())}」というカレンダーが追加されていれば、登録は完了です。予定が表示されるまで、時間がかかる場合があります。`),
+    end(btn("btn","ほかの予定も登録する",()=>go("type")),btn("txt","登録できないときは",()=>go("device")))],
   device(){
     const s=el("div","seg");s.setAttribute("role","group");s.setAttribute("aria-label","端末");
     [["apple","iPhone・Mac"],["android","Android"],["pc","パソコン"]].forEach(([v,x])=>{const b=btn("",x,()=>{os=v;s.querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",String(q===b)))});b.setAttribute("aria-pressed",String(os===v));s.append(b)});
-    return[H("登録する端末"),s,btn("btn line","登録方法を表示",()=>go("add")),
-      end(P("登録できない場合は、Safariで開き直してください。Xなどのアプリ内では登録できないことがあります。カレンダーのURLを、カレンダーアプリに直接入力することもできます。"),btn("btn line","カレンダーのURLをコピー",()=>copy(httpUrl())))];
+    const box=(h,t,...x)=>{const d=el("section","case");d.append(el("h2",null,h),P(t),...x);return d};
+    return[H("登録できないときは"),
+      box("XやLINEから開いている場合","SafariやChromeで開き直すと、登録できる場合があります。",btn("btn line","ページのURLをコピー",()=>copy(PAGE))),
+      box("ほかの端末で登録する場合","お使いの端末を選ぶと、登録方法が切り替わります。",s,btn("btn line","登録方法を見る",()=>go("add"))),
+      box("URLを入力して登録する場合","カレンダーアプリの「照会」や「URLで追加」に貼り付けてください。",btn("btn line","カレンダーのURLをコピー",()=>copy(httpUrl())))];
   },
-  help:()=>[H("ヘルプ"),$("helpT").content.cloneNode(true),end(btn("btn line","使い方ガイドを表示",()=>go("guide1")))]
+  help:()=>[H("ヘルプ"),$("helpT").content.cloneNode(true),end(btn("btn line","使い方ガイドを見る",()=>go("guide1")))]
 };
 
 /* 進むときは右から、戻るときは左から */
@@ -229,8 +233,9 @@ function render(dir){
   document.documentElement.style.setProperty("--c",k&&v!=="type"?`var(${COLOR[k]})`:"var(--pencil)");
   view.replaceChildren(...VIEW[v]());
   st.hidden=i<0;
-  if(i>=0){st.querySelector("b").textContent=v==="type"?"ステップ 1":`ステップ ${i+1}／${flow.length}`;const n=v==="type"?4:flow.length;st.querySelector("div").replaceChildren(...Array.from({length:n},(_,q)=>el("i",q<=i?"on":"")))}
+  if(i>=0){st.querySelector("b").textContent="STEP"+(i+1);st.setAttribute("aria-label",v==="type"?"ステップ1":`ステップ${i+1}、全${flow.length}ステップ`);const n=v==="type"?4:flow.length;st.querySelector("div").replaceChildren(...Array.from({length:n},(_,q)=>el("i",q<=i?"on":"")))}
   $("home").hidden=now.n>0;$("backB").hidden=!now.n;$("skipB").hidden=!g;$("helpB").hidden=g||v==="help";
+  document.documentElement.classList.toggle("guide-on",g);$("mode").textContent=g?"使い方ガイド":v==="help"?"":"カレンダー登録";
   if(dir){scrollTo(0,0);view.querySelector("h1").focus({preventScroll:true});
     view.animate(calm.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`translateX(${dir*28}px)`},{opacity:1,transform:"none"}],{duration:240,easing:"cubic-bezier(.23,1,.32,1)"})}
 }
