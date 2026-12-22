@@ -1,0 +1,81 @@
+/* 購読カレンダーの中身を作る共通部品
+   登録ページ（index.html）と配信用Worker（cloudflare/muze-calendar.js）の両方がこのファイルを使う。
+   データは deadlines.json / appearances.json をそのまま読む。ここには予定を書かない。
+   変更したら Worker も更新する（手順は cloudflare/muze-calendar.js の先頭）。 */
+export const FEEDS = {
+  apply: { name: "MUZE 応募・チケット", color: "#e27a94" },
+  watch: { name: "MUZE 見逃し・配信の期限", color: "#a4c5af" },
+  onair: { name: "MUZE 出演", color: "#bfaee3" }
+};
+export const BOARD_URL = "https://rikomuze.github.io/muze-tool-box/deadline-board/";
+const DAY = 864e5, KEEP = 60 * DAY; // 終わった予定は60日分だけ残す
+
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
+const toMs = s => s ? Date.parse(isDate(s) ? s + "T00:00:00+09:00" : s) : NaN;
+const nameOf = it => it.short || it.title || "(無題)";
+const FLOWS = ["lottery", "entry", "buy", "watch", "listen", "pay"];
+const flowOf = it => FLOWS.includes(it.flow) ? it.flow : ({ stream: "watch", payment: "pay", goods: "buy" }[it.category] || "lottery");
+const isWatch = it => ["watch", "listen"].includes(flowOf(it));
+
+function describe(it, extra) {
+  const long = it.title && it.title !== nameOf(it) ? it.title : "";
+  return [long, extra, it.note, "変わることがあるので、公式の案内も確認してね。", "締め切りボード（非公式）：" + BOARD_URL].filter(Boolean).join("\n");
+}
+function ev(it, kind, when, title, extra, end) {
+  const ms = toMs(when), endMs = toMs(end);
+  if (Number.isNaN(ms)) return null;
+  const url = /^https?:\/\/\S+$/.test(it.url || "") ? it.url : "";
+  return { uid: String(it.id).replace(/[^\w.-]/g, "") + "-" + kind, kind, title, allDay: isDate(when), ms,
+    endMs: endMs > ms ? endMs : null, desc: describe(it, extra), url };
+}
+
+/* 1つのカレンダーに入る予定を、日時順の配列で返す */
+export function buildEvents(feed, deadlines, appearances, now = Date.now()) {
+  const out = [];
+  if (feed === "onair") {
+    for (const it of appearances) out.push(ev(it, "onair", it.start, nameOf(it), it.station, it.airEnd));
+  } else {
+    for (const it of deadlines) {
+      if (isWatch(it) !== (feed === "watch")) continue;
+      const n = nameOf(it);
+      out.push(ev(it, "end", it.end, "〆 " + n, it.endsOnSellout ? "売り切れると、この日より前に終わることがあります。" : ""));
+      if (feed === "apply") {
+        out.push(ev(it, "start", it.start, (flowOf(it) === "pay" ? "入金開始 " : "受付開始 ") + n));
+        out.push(ev(it, "result", it.resultAt, "当落 " + n, it.resultNote ? "当落：" + it.resultNote : ""));
+      }
+    }
+  }
+  return out.filter(e => e && e.ms > now - KEEP).sort((a, b) => a.ms - b.ms);
+}
+
+const esc = t => String(t || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+const utc = ms => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const ymd = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, "");
+const enc = new TextEncoder();
+function fold(line) { // 1行75バイト以内（RFC 5545）
+  const out = []; let cur = "", n = 0;
+  for (const ch of line) {
+    const b = enc.encode(ch).length;
+    if (n + b > 73) { out.push(cur); cur = " "; n = 1; }
+    cur += ch; n += b;
+  }
+  out.push(cur);
+  return out.join("\r\n");
+}
+
+export function buildIcs(feed, events, stampMs = Date.now()) {
+  const f = FEEDS[feed];
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//MUZE TOOL BOX//Subscribe Calendar//JA", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "NAME:" + esc(f.name), "X-WR-CALNAME:" + esc(f.name), "X-WR-TIMEZONE:Asia/Tokyo", "X-APPLE-CALENDAR-COLOR:" + f.color, "COLOR:" + ({ apply: "palevioletred", watch: "darkseagreen", onair: "mediumpurple" })[feed],
+    "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"];
+  for (const e of events) {
+    L.push("BEGIN:VEVENT", "UID:" + e.uid + "@muze-calendar", "DTSTAMP:" + utc(stampMs), "SUMMARY:" + esc(e.title));
+    if (e.allDay) L.push("DTSTART;VALUE=DATE:" + ymd(e.ms), "DTEND;VALUE=DATE:" + ymd(e.ms + DAY));
+    else L.push("DTSTART:" + utc(e.ms), "DTEND:" + utc(e.endMs || e.ms));
+    L.push("DESCRIPTION:" + esc(e.desc));
+    if (e.url) L.push("URL:" + e.url);
+    L.push("TRANSP:TRANSPARENT", "END:VEVENT"); // 「予定あり」にはしない
+  }
+  L.push("END:VCALENDAR");
+  return L.map(fold).join("\r\n") + "\r\n";
+}
