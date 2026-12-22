@@ -180,6 +180,22 @@ body:has(.frame-wrap,dialog[open]){overflow:hidden}
 
 <style id="muze-touch-default">/* Disable accidental double-tap zoom while preserving scrolling and pinch zoom. Explicit gesture rules take precedence. */
 :where(html,body,button,a,input,select,textarea,label,dialog,[role="button"],[onclick]){touch-action:manipulation}
+.sky h1 button{padding:0;min-height:44px;letter-spacing:inherit}
+.daily .message strong{font-weight:700;color:var(--green)}
+.agenda-action{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--rule);padding-right:12px;gap:4px}
+.agenda-head+.agenda-action,.agenda-action .agenda-item{border-top:0}
+.agenda-action .agenda-item{grid-template-columns:52px minmax(0,1fr);padding-right:4px}
+.agenda-action .agenda-item:after{display:none}
+.dl-state.quick{min-width:72px;min-height:44px;background:#eef3ec;color:var(--green);border-color:#97aa9d;font:600 12px/1.4 var(--sans);padding:8px 9px;border-radius:6px}
+.dl-state.quick:active{background:var(--green);color:white}
+.start-date,.sales summary{display:block;font-size:12px;color:var(--green);font-weight:400}
+.sales summary{cursor:pointer;padding:11px 0 11px 70px;min-height:44px}
+.sales summary:after{content:" ＋"}.sales[open] summary:after{content:" −"}
+.sales summary::-webkit-details-marker{display:none}
+.sales[open]{background:#eaece4}
+.dl-sheet p{white-space:pre-line}
+.dl-toast{gap:8px}.dl-toast button{flex:none}
+@media(max-width:365px){.agenda-action{padding-right:8px}.agenda-action .agenda-item{grid-template-columns:44px minmax(0,1fr)}.agenda-action .clock{font-size:13px}.dl-state.quick{min-width:62px;padding-inline:5px}.sales summary{padding-left:55px}}
 </style>
 </head>
 <body><div class="shell">
@@ -191,15 +207,23 @@ body:has(.frame-wrap,dialog[open]){overflow:hidden}
 <script>
 "use strict";
 const localPreview=!!document.querySelector('meta[name="muze-local-preview"]');
-const storageHelp=localPreview?"試用版の保存先は公開版と別です。MUZE KEYは使えません。":"同じ保存先の記録は、KEYなしでも表示されます。";
+const storageHelp=localPreview?"試用版の保存先は公開版と別です。MUZE KEYは使えません。":"このブラウザに保存した記録は、KEYなしで表示できます。";
 const standalone=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+function recordNote(t){
+ try{
+  const linked=read("muze-link-v1:"+t);
+  if(linked.error)return "設定を確認";
+  if(!linked.value)return "端末のみ";
+  return window.MuzeRecords?.statusFor?.(t)||"同期設定済み";
+ }catch{return "設定を確認"}
+}
 function syncLink(t){
  if(localPreview)return "";
  const text=t==="town"?"LITTLE TOWN":"締め切り";
- return '<a class="linkbtn" style="display:block;min-height:44px;padding:10px 0" href="./sync.html?tool='+t+'">'+text+'の同期を設定 › <small data-sync-note="'+t+'"></small></a>';
+ return '<a class="linkbtn" style="display:block;min-height:44px;padding:10px 0" href="./sync.html?tool='+t+'">'+text+'の同期を設定 › <small data-sync-note="'+t+'" role="status">'+esc(recordNote(t))+'</small></a>';
 }
 const recordsLink='<a class="linkbtn" href="./records.html">保存先と記録の件数を確認</a>';
-const iosHelp=(standalone?"ホーム画面から開いています。Safariや別のアイコンの記録は見えない場合があります。":"iPhoneのホーム画面から使っていた場合は、元のアイコンから記録を確認してください。")+"締め切りと街は、それぞれ「同期を設定」で同じKEYを指定できます。";
+const iosHelp=(standalone?"ホーム画面から開いています。Safariや別のアイコンの記録は見えない場合があります。":"iPhoneのホーム画面から使っていた場合は、元のアイコンから記録を確認してください。")+"別の保存先と共有するには、締め切りと街のそれぞれで、元の保存先と同じKEYを設定してください。";
 const BASE=new URL("../",location.href);
 const PAGES={home:"",deadline:"deadline-board/",exchange:"exchange-log/",day:"muze-day/",town:"little-town/"};
 const ICONS={home:'<path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/>',deadline:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M7 2v6m10-6v6M3 10h18m-13 5h3m3 0h3"/>',exchange:'<path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/>',day:'<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 6v2m0 3v2m0 3v2"/>',town:'<path d="M2 20h20M4 20V11l5-5 5 5v9m0-8 4-4 4 4v8M7 20v-5h4v5M18 15v2"/>',settings:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};
@@ -264,16 +288,17 @@ function deadlinePhase(r,now=Date.now()){
  if(st==="skip"||dec==="no")return "skip";
  if(st==="won")return "won";
  if(st==="applied"&&lot)return "waiting";
+ if(r.saleClosed||r.endsOnSellout&&stamp(r.eventDate,true)<now||stamp(r.end,true)<now)return "expired";
  if(dec==="yes")return "todo";
- if(stamp(r.end,true)<now)return "expired";
  return "unset";
 }
 const phaseLabel={unset:"未定",todo:"やる",done:"完了",skip:"しない",closed:"間に合わず",expired:"期限切れ",waiting:"応募済・当落待ち",won:"当選・要確認",resultdone:"当落確認済"};
 
 function deadlineWords(r){
  const flow=deadlineFlow(r),t=[r.short,r.title,r.url,r.media,r.station].filter(Boolean).join(" ");
+ if(r.id==="muzeum-foyer-photo-save-20261224")return {yes:"保存する",did:"保存した",no:"しない",media:false};
  if(r.id==="touch-dl-campaign-reward-download-20261130")return {yes:"DLする",did:"DLした",no:"しない",media:false};
- if(flow==="listen"||flow==="watch"&&/聴き逃し|聴取|ラジオ|radiko|館内放送|音声配信|らじる|ポッドキャスト|podcast|media:radio/i.test(t)||flow==="watch"&&r.media==="radio")return {yes:"聴く",did:"聴いた",media:true};
+ if(flow==="listen"||flow==="watch"&&/聴き逃し|聴取|ラジコ|ラジオ|radiko|館内放送|音声配信|らじる|ポッドキャスト|podcast|media:radio/i.test(t)||flow==="watch"&&r.media==="radio")return {yes:"聴く",did:"聴いた",media:true};
  if(flow==="watch")return {yes:"見る",did:"見た",media:true};
  if(flow==="pay"||flow==="buy"&&(r.parentId||/入金|支払/.test(t)))return {yes:"払う",did:"払った",no:"払わない",media:false};
  if(flow==="lottery"||flow==="entry"||flow==="buy"&&r.category==="ticket"&&/先行/.test(t))return {yes:"応募する",did:"応募した",no:"応募しない",media:false};
@@ -292,20 +317,22 @@ function deadlineRows(s){
  const st=s.deadline.value&&typeof s.deadline.value==="object"?s.deadline.value:{};
  const rows=arr(catalog).map(c=>({...c,...(st.state&&Object.hasOwn(st.state,c.id)?st.state[c.id]:{})})).concat(arr(st.custom).map(c=>({...c,_custom:true})));
  return rows.filter(r=>typeof r.id==="string"&&(!r.parentId||rows.some(p=>p.id===r.parentId&&(r.parentVisibility==="participated"?["applied","won","paid","watched"].includes(p.status):["won","paid"].includes(p.status))))).map(r=>{
+ // 単体版で親の入金を記録済みなら、子の支払いを再度求めない。
+ if(r.parentId&&r.parentVisibility!=="participated"&&rows.some(p=>p.id===r.parentId&&p.status==="paid"))r={...r,status:"paid"};
  const phase=deadlinePhase(r),at=["waiting","resultdone"].includes(phase)?r.resultAt:phase==="won"?r.paymentEnd||r.resultAt||r.end:r.end;
  return {...r,phase,at:at||"",kind:phase==="waiting"?"当落":phase==="won"?"当選・要確認":"締め切り",waiting:["todo","waiting","won"].includes(phase)};
  }).sort((a,b)=>(stamp(a.at,true)||Infinity)-(stamp(b.at,true)||Infinity));
 }
 function deadlineVisible(r,f,now=Date.now()){
- const archived=["done","resultdone","closed","expired"].includes(r.phase)||r.phase==="skip"&&stamp(r.end,true)<now;
+ const archived=["done","resultdone","closed","expired"].includes(r.phase)||r.phase==="skip"&&(stamp(r.end,true)<now||r.saleClosed||r.endsOnSellout&&stamp(r.eventDate,true)<now);
  if(f==="done")return archived;
  if(archived)return false;
- if(r.phase==="skip"&&Number.isFinite(stamp(r.end,true))&&stamp(r.end,true)<now)return false;
+ if(r.phase==="skip")return f==="skip";
  if(f==="mine")return ["todo","waiting","won"].includes(r.phase);
- if(f==="skip")return r.phase==="skip";
+ if(f==="skip")return false;
  if(f==="unset")return r.phase==="unset";
 
- return ["todo","waiting","won"].includes(r.phase)||!Number.isFinite(stamp(r.at,true))||stamp(r.at,true)>=now;
+ return ["todo","waiting","won","unset"].includes(r.phase);
 }
 function deadlineAttention(r,now=Date.now()){
  return r.phase==="waiting"&&Number.isFinite(stamp(r.resultAt))&&stamp(r.resultAt)<=now?"当落を確認":r.phase==="won"?"当選・要確認":r.phase==="todo"&&stamp(r.end,true)<now?"期限超過・未記録":"";
@@ -314,13 +341,16 @@ function deadlineOptions(r,now=Date.now()){
  const flow=deadlineFlow(r),p=deadlinePhase(r,now),lot=flow==="lottery",passed=Number.isFinite(stamp(r.resultAt))&&now>=stamp(r.resultAt),w=deadlineWords(r);
  const doneStatus=lot?"applied":flow==="watch"||flow==="listen"?"watched":"paid";
  const opt=(label,status,decision)=>({label,patch:{status,decision}});
- if(p==="waiting")return [...(passed?[opt("当落を確認した","lost","yes"),opt("当選した","won","yes")]:[]),opt("応募前に戻す","todo","yes")];
+ if(p==="waiting")return [...(passed||!Number.isFinite(stamp(r.resultAt))?[opt("当落を確認した","lost","yes"),opt("当選した","won","yes")]:[]),opt("応募前に戻す","todo","yes")];
  if(p==="won")return [opt("入金した・完了","paid","yes"),opt("当落待ちに戻す","applied","yes")];
  if(p==="resultdone")return [opt("当落待ちに戻す","applied","yes")];
  if(p==="done")return [lot?opt("当選に戻す","won","yes"):opt("未完了に戻す","todo","yes")];
  if(p==="closed")return [opt("未完了に戻す","todo","yes")];
  if(p==="skip")return [opt(w.yes,"todo","yes"),opt("未定に戻す","todo","")];
- return [...(p!=="todo"?[opt(w.yes,"todo","yes")]:[]),opt(w.did,doneStatus,"yes"),opt(w.no||(w.yes==="聴く"?"聴かない":"見ない"),"skip","no"),...(p==="todo"&&stamp(r.end,true)<now?[opt("間に合わなかった","skip","yes")]:[]),...(p==="todo"?[opt("未定に戻す","todo","")]:[])];
+ const finish=opt(w.did,doneStatus,"yes");
+ if(p==="expired")return [finish,...(r.decision==="yes"?[opt("間に合わなかった","skip","yes")]:[])];
+ const plan=p==="todo"?[opt("未定に戻す","todo","")]:[opt(w.yes,"todo","yes"),...(w.media?[]:[opt(w.no,"skip","no")])];
+ return stamp(r.start)>now?plan:[finish,...plan];
 }
 function applyDeadlinePatch(store,rows,id,patch){
  const row=rows.find(r=>r.id===id);if(!row)throw Error("項目が見つかりません。");
@@ -328,16 +358,23 @@ function applyDeadlinePatch(store,rows,id,patch){
  if(rows.filter(x=>x.id===id).length!==1)throw Error("同じIDの締め切りが複数あります。上書きしていません。");
  const custom=store.custom.find(x=>x.id===id);
  if(custom)Object.assign(custom,patch);else store.state[id]={...(store.state[id]||{}),...patch};
- if(row.parentId&&patch.status==="paid")store.state[row.parentId]={...(store.state[row.parentId]||{}),status:"paid"};
+ if(row.parentId&&row.parentVisibility!=="participated"&&(patch.status==="paid"||row.status==="paid"&&patch.status==="todo")){
+  store.state[row.parentId]={...(store.state[row.parentId]||{}),status:patch.status==="paid"?"paid":"won"};
+ }
+ if(deadlineFlow(row)==="lottery"&&row.status==="paid"&&patch.status==="won"){
+  for(const child of rows.filter(c=>c.parentId===id&&c.parentVisibility!=="participated"&&c.status==="paid")){
+   store.state[child.id]={...(store.state[child.id]||{}),status:"todo",decision:"yes"};
+  }
+ }
  return store;
 }
 
 let deadlineUndoTimer=0,deadlineUndoData=null;
-function deadlineUndoNotice(prior,after){
+function deadlineUndoNotice(prior,after,label=""){
  clearTimeout(deadlineUndoTimer);document.querySelector("#deadline-undo")?.remove();
  deadlineUndoData={prior,after};
  const n=document.createElement("div");n.id="deadline-undo";n.className="dl-toast";n.setAttribute("role","status");
- n.innerHTML='<span>記録しました</span><button type="button" data-dl-undo>もどす</button>';document.body.append(n);
+ n.innerHTML='<span>'+(label?"「"+esc(label)+"」で記録しました":"記録を更新しました")+'</span><button type="button" data-dl-undo>もどす</button>';document.body.append(n);
  deadlineUndoTimer=setTimeout(()=>{n.remove();deadlineUndoData=null},8500);
 }
 function undoDeadline(){
@@ -354,21 +391,32 @@ let selectedDeadlineId="";
 function openDeadlineAction(id){
  const r=deadlineRows(snapshot()).find(x=>x.id===id);if(!r)return;
  selectedDeadlineId=id;const dialog=document.querySelector("#deadline-action"),url=safeUrl(r.url);dialog.dataset.signature=JSON.stringify([r.id,r.status||"todo",r.decision||"",r.phase,deadlineOptions(r)]);
- dialog.innerHTML='<div class="dl-sheet"><div class="dl-sheet-top"><span class="eyebrow">'+esc(md(r.at))+'　'+esc(time(r.at))+'</span><button type="button" data-dl-close aria-label="閉じる">×</button></div><h2 id="deadline-action-title">'+esc(r.title||r.short||"無題")+'</h2>'+(r.note?'<p class="note">'+esc(r.note)+'</p>':"")+(r.resultAt||r.resultNote?'<p class="note">当落 '+esc([r.resultAt&&md(r.resultAt),time(r.resultAt),r.resultNote].filter(Boolean).join(" "))+'</p>':"")+(r._custom?'<button class="linkbtn" data-custom="'+esc(id)+'">編集・削除</button>':"")+'<p class="note">現在：' +esc(deadlineLabel(r,r.phase))+'</p>'+deadlineOptions(r).map((o,i)=>'<button type="button" class="outline" data-dl-choice="'+i+'">'+esc(o.label)+'</button>').join("")+(url?'<a class="linkbtn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">公式・配信リンク ↗</a>':'')+'</div>';
+ dialog.innerHTML='<div class="dl-sheet"><div class="dl-sheet-top"><span class="eyebrow">'+esc(md(r.at))+'　'+esc(clockText(r.at))+'</span><button type="button" data-dl-close aria-label="閉じる">×</button></div><h2 id="deadline-action-title">'+esc(r.title||r.short||"無題")+'</h2>'+(r.start?'<p class="note">開始　'+esc(md(r.start)+" "+clockText(r.start))+'</p>':"")+(r.note?'<p class="note">'+esc(r.note)+'</p>':"")+(r.resultAt||r.resultNote?'<p class="note">当落 '+esc([r.resultAt&&md(r.resultAt),clockText(r.resultAt),r.resultNote].filter(Boolean).join(" "))+'</p>':"")+(r._custom?'<button class="linkbtn" data-custom="'+esc(id)+'">編集・削除</button>':"")+'<p class="note">現在：' +esc(deadlineLabel(r,r.phase))+'</p>'+deadlineOptions(r).map((o,i)=>'<button type="button" class="outline" data-dl-choice="'+i+'">'+esc(o.label)+'</button>').join("")+(url?'<a class="linkbtn" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">公式・配信リンク ↗</a>':'')+'</div>';
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
 }
-function saveDeadlineChoice(index){
+function quickChoice(r){
+ if(!r||!["todo","unset"].includes(r.phase)||stamp(r.start)>Date.now())return null;
+ return deadlineOptions(r).find(o=>["watched","paid","applied"].includes(o.patch.status))||null;
+}
+function quickButton(r){
+ const choice=quickChoice(r);
+ if(!choice)return "";
+ return '<button type="button" class="dl-state quick" data-quick="'+esc(r.id)+'" data-check="'+esc(JSON.stringify([r.phase,r.start,r.end,choice]))+'" aria-label="'+esc((r.short||r.title||"項目")+"："+choice.label)+'">'+esc(choice.label)+'</button>';
+}
+function saveDeadlineChoice(index,quick=null){
  try{
  const before=read(DEADLINE_KEY);
  if(before.error||before.value!==null&&!validDeadline(before.value))throw Error("既存の個人データを安全に読み取れません。変更していません。");
- const rows=deadlineRows({deadline:before}),r=rows.find(x=>x.id===selectedDeadlineId),choice=r&&deadlineOptions(r)[index];if(!choice)throw Error("状態が変わりました。もう一度選んでください。");
+ const rows=deadlineRows({deadline:before}),id=quick?quick.dataset.quick:selectedDeadlineId,r=rows.find(x=>x.id===id);
  const dialog=document.querySelector("#deadline-action");
- if(dialog.dataset.signature!==undefined&&dialog.dataset.signature!==JSON.stringify([r.id,r.status||"todo",r.decision||"",r.phase,deadlineOptions(r)]))throw Error("別の画面で状態が変わりました。もう一度選んでください。");
+ const choice=r&&(quick?quickChoice(r):deadlineOptions(r)[index]);
+ if(!choice||(quick?quick.dataset.check!==JSON.stringify([r.phase,r.start,r.end,choice]):dialog.dataset.signature!==JSON.stringify([r.id,r.status||"todo",r.decision||"",r.phase,deadlineOptions(r)])))throw Error("状態が変わりました。もう一度確認してください。");
  const store=before.value||{state:{},custom:[]};
  const prior=JSON.stringify(store),next=applyDeadlinePatch(store,rows,r.id,choice.patch),raw=JSON.stringify(next);
  localStorage.setItem(DEADLINE_KEY,raw);window.dispatchEvent(new CustomEvent("muze-record-saved",{detail:"deadline"}));if(localStorage.getItem(DEADLINE_KEY)!==raw)throw Error("保存を確認できませんでした。");
- dialog.close();render();deadlineUndoNotice(prior,raw);
- }catch(e){alert(e.message||"保存できませんでした。");openDeadlineAction(selectedDeadlineId)}
+ if(!quick)dialog.close();
+ render();deadlineUndoNotice(prior,raw,choice.label);
+ }catch(e){alert(e.message||"保存できませんでした。");if(quick)render();else openDeadlineAction(selectedDeadlineId)}
 }
 const exchangeDone=r=>["交換完了","受取完了","譲渡完了"].includes(r.status);
 const dayRows=s=>arr(s.day.value?.days).filter(d=>typeof d.date==="string"&&Number.isFinite(stamp(d.date))).sort((a,b)=>a.date.localeCompare(b.date));
@@ -380,7 +428,17 @@ const section=(en,title,view,body)=>'<section class="section"><div class="eyebro
 const title=(en,jp,sub)=>'<div class="page-title"><div class="eyebrow">'+jp+'</div><h1>'+en+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>';
 const openBtn=(k,t)=>'<button class="solid" data-open="'+k+'">'+t+'　→</button>';
 const tabs=opts=>'<div class="tabs" role="group" aria-label="表示切替">'+opts.map(([k,l])=>'<button data-filter="'+k+'" class="'+(filter===k?'active':'')+'" aria-pressed="'+(filter===k)+'">'+l+'</button>').join("")+'</div>';
-function dRec(r){const p=r.phase||deadlinePhase(r),attention=deadlineAttention(r),done=["done","resultdone","closed","skip"].includes(p),isResult=["waiting","resultdone"].includes(p);return '<div class="dl-row'+(done?' is-done':'')+'"><div class="dl-date"><b>'+esc(md(r.at))+'</b><small>'+esc((isResult?"当落 ":"")+(time(r.at)||""))+'</small></div><button type="button" class="dl-name" data-dl-id="'+esc(r.id)+'">'+esc(r.short||r.title||"無題")+(attention?'<small class="dl-attention">'+esc(attention)+'</small>':"")+'</button><button type="button" class="dl-state '+p+'" data-dl-id="'+esc(r.id)+'" aria-label="'+esc((r.short||r.title||"項目")+"："+deadlineLabel(r,p)+"、状態を変更")+'">'+(p==="done"||p==="resultdone"?"✓ ":"")+esc(deadlineLabel(r,p))+' <span aria-hidden="true">›</span></button></div>'}
+function clockText(value){return time(value)==="終日"?"時刻未定":time(value)}
+function dRec(r){
+ const p=r.phase,attention=deadlineAttention(r),done=["done","resultdone","closed","skip","expired"].includes(p);
+ const future=stamp(r.start)>Date.now()&&["todo","unset"].includes(p);
+ const label=future?(filter==="unset"?"未定":"開始前"):deadlineLabel(r,p);
+ const dateLabel=(["waiting","resultdone"].includes(p)?"当落 ":"")+(r.endsOnSellout&&!r.end?"完売まで":clockText(r.at));
+ const fast=active==="deadline"&&["all","mine","calendar"].includes(filter)?quickButton(r):"";
+ const name=r.short||r.title||"無題";
+ const state='<button type="button" class="dl-state '+p+'" data-dl-id="'+esc(r.id)+'" aria-label="'+esc(name+"："+label+"、状態を変更")+'">'+esc(label)+' ›</button>';
+ return '<div class="dl-row'+(done?' is-done':'')+'"><div class="dl-date"><b>'+esc(md(r.at))+'</b><small>'+esc(dateLabel)+'</small></div><button type="button" class="dl-name" data-dl-id="'+esc(r.id)+'">'+esc(name)+(future?'<small class="start-date">'+esc(md(r.start)+" "+clockText(r.start)+" 開始")+'</small>':"")+(attention?'<small class="dl-attention">'+esc(attention)+'</small>':"")+'</button>'+(fast||state)+'</div>';
+}
 
 function loadNote(){return fetchError?'<div class="notice error">一部または全部の共通情報を取得できませんでした。取得済みの情報と端末内の追加項目を表示しています。<button class="linkbtn" data-retry>再取得</button></div>':loading?empty("共通情報を読み込み中…"):""}
 function upcomingAir(){return arr(appearances).filter(a=>Number.isFinite(stamp(a.start))&&((Number.isFinite(stamp(a.airEnd))?stamp(a.airEnd):stamp(a.start))>Date.now())).sort((a,b)=>stamp(a.start)-stamp(b.start))}
@@ -422,6 +480,26 @@ function townSky(){
  </svg>`;
 }
 let comingOpen=false;
+// 一覧では同じ公演の直近の受付を優先する。個別に選んだ予定と当落は折りたたまない。
+function groupSales(rows,now=Date.now()){
+ const chosen=new Map(),extra=new Map();
+ const key=r=>r.saleGroup&&!r._custom&&r.phase==="unset"?r.saleGroup:null;
+ function rank(r){
+  const start=stamp(r.start),end=stamp(r.end,true);
+  return start>now?[1,start,end||Infinity]:[0,end||Infinity,-start||0];
+ }
+ for(const row of rows){
+  const group=key(row);if(!group)continue;
+  const prev=chosen.get(group),a=rank(row),b=prev&&rank(prev);
+  if(!prev||a[0]<b[0]||a[0]===b[0]&&(a[1]<b[1]||a[1]===b[1]&&a[2]<b[2]))chosen.set(group,row);
+ }
+ const list=rows.filter(r=>{
+  const group=key(r);if(!group||chosen.get(group)===r)return true;
+  if(!extra.has(group))extra.set(group,[]);
+  extra.get(group).push(r);return false;
+ });
+ return {list,extra};
+}
 function dailyData(s){
  const date=today(),local=localDay(),now=Date.now(),todayItems=[],soon=[];
  const activeTrades=arr(s.exchange.value).filter(r=>!exchangeDone(r));
@@ -446,15 +524,16 @@ function dailyData(s){
     add({kind:"plan",at:stamp(d.date+"T"+t+":00+09:00"),clock:t,name:l,meta:"MUZE DAY ・ "+(d.title||"予定"),action:'data-open="day" data-plan="'+esc(d.id)+'"'});
   }
  }
- const deadlines=deadlineRows(s);
+ const deadlines=groupSales(deadlineRows(s),now).list;
  for(const r of deadlines){
   if(!r.waiting&&r.phase!=="unset")continue;
+  if(r.phase==="won"&&deadlines.some(x=>x.parentId===r.id&&x.parentVisibility!=="participated"&&["todo","unset"].includes(x.phase)))continue;
   const at=stamp(r.at,true),day=jstDate(at),attention=deadlineAttention(r,now);
-  if(!day&&!r.waiting)continue;
+  if(!day&&!attention)continue;
   const future=day>date&&!attention;
   const when=day&&day!==date?dayLabel(day):"";
-  const tag=r.phase==="waiting"?"当落":r.phase==="won"?"当選":r.phase==="unset"?"未定":"締切";
-  add({kind:"due",at:at||Infinity,urgent:!!attention,clock:when||time(r.at)||"未定",sub:when?time(r.at):"",name:r.short||r.title||"締め切り",meta:attention||tag+" ・ "+(tag==="未定"?"参加を決める":deadlineLabel(r)),action:'data-dl-id="'+esc(r.id)+'"',tag,attention},future);
+  const tag=deadlineFlow(r)==="pay"||r.parentId&&r.parentVisibility!=="participated"?"入金":r.phase==="waiting"?"当落":r.phase==="won"?"当選":r.phase==="unset"?"未定":"締切";
+  add({kind:"due",at:at||Infinity,urgent:!!attention,row:r,clock:when||clockText(r.at)||"未定",sub:when?clockText(r.at):"",name:r.short||r.title||"締め切り",meta:attention||(tag==="入金"?"入金期限":r.phase==="waiting"?"当落発表":stamp(r.start)>now?"開始前":r.phase==="unset"?"締切 ・ 未定":"締切"),action:'data-dl-id="'+esc(r.id)+'"',tag,attention},future);
  }
  for(const r of activeTrades){
   if(exchangeStatus(r)==="発送済"||!r.dueDate||!Number.isFinite(stamp(r.dueDate))||linked.has(r.id))continue;
@@ -475,23 +554,24 @@ function dailyData(s){
 }
 function nearestDeadlineNote(rows,now){
  // deadlineRows は日時順。当落発表や入金期限のない当選を締め切りとして扱わない。
- const upcoming=rows.filter(r=>(r.phase==="todo"||r.phase==="unset"||r.phase==="won"&&r.paymentEnd)&&stamp(r.at,true)>=now);
+ const upcoming=rows.filter(r=>!(stamp(r.start)>now)&&(r.phase==="todo"||r.phase==="unset"||r.phase==="won"&&r.paymentEnd)&&stamp(r.at,true)>=now);
  if(!upcoming.length)return "";
  const first=upcoming[0],at=stamp(first.at,true),date=jstDate(at);
  const same=upcoming.filter(r=>stamp(r.at,true)===at);
  const row=same.find(r=>r.phase!=="unset")||first;
  const title=String(row.short||row.title||"").trim()||"名称未設定";
- const label="「"+title+"」"+(row.phase==="won"?"の入金":"")+(same.length>1?"ほか"+(same.length-1)+"件":"");
+ const label="「"+title+"」"+(row.phase==="won"?"の入金":"");
  const day=date===jstDate(now)?"今日":date===jstDate(now+86400000)?"明日":md(row.at);
  const clock=time(row.at);
- return label+"の締め切りは"+day+(clock==="終日"?"":" "+clock)+"だよ。";
+ const when=day+(clock==="終日"?"（時刻未定）":" "+clock);
+ return same.length>1?when+"締め切りの予定が"+same.length+"件あるよ。":label+"の締め切りは"+when+"だよ。";
 }
 function dailyNote(s,data){
  const {todayItems:items,tasks,pending}=data;
  const short=name=>Array.from(String(name||"")).length<=20?"「"+name+"」":"";
  const day=items.find(x=>x.kind==="day"),due=items.filter(x=>x.kind==="due"),air=items.filter(x=>x.kind==="air"),trade=items.filter(x=>x.kind==="trade");
  const notes=[];
- if(data.nextDeadline)notes.push(data.nextDeadline);
+ if(data.nextDeadline&&(!air.length||due.length))notes.push(data.nextDeadline);
  const reminder=due.find(x=>x.tag==="当選"?!data.nextDeadline:x.attention||x.tag==="当落"&&x.clock!=="未定");
  if(reminder){
   const name=short(reminder.name);
@@ -508,6 +588,7 @@ function dailyNote(s,data){
   else if(name)notes.push(first.clock+"から"+name+"があるよ。");
   else notes.push("次の出演は"+first.clock+"からだよ。");
  }
+ if(data.nextDeadline&&!notes.includes(data.nextDeadline))notes.push(data.nextDeadline);
  if(pending.length)notes.push(pending.length===1&&short(pending[0].name)?short(pending[0].name)+(notes.length?"も":"を")+"忘れずにね。":"街のタスクはあと"+pending.length+"つだよ。");
  if(!notes.length&&tasks.length)notes.push("今日の街のタスクは全部できたね。");
  if(!notes.length&&data.soon.length){
@@ -519,7 +600,9 @@ function dailyNote(s,data){
  return notes.slice(0,2).join(" ")||"今日は予定が入っていないよ。";
 }
 function agendaRow(item){
- return '<button class="agenda-item'+(item.urgent?' urgent':'')+'" '+item.action+'><span class="clock'+(/[^0-9:/]/.test(item.clock)?' word':'')+'">'+esc(item.clock)+(item.sub?'<em>'+esc(item.sub)+'</em>':"")+'</span><span><strong>'+esc(item.name)+'</strong><small>'+esc(item.meta)+'</small></span></button>';
+ const quick=item.row?quickButton(item.row):"";
+ const button='<button class="agenda-item'+(item.urgent?' urgent':'')+'" '+item.action+'><span class="clock'+(/[^0-9:/]/.test(item.clock)?' word':'')+'">'+esc(item.clock)+(item.sub?'<em>'+esc(item.sub)+'</em>':"")+'</span><span><strong>'+esc(item.name)+'</strong><small>'+esc(item.meta)+'</small></span></button>';
+ return quick?'<div class="agenda-action">'+button+quick+'</div>':button;
 }
 function home(s){
  const data=dailyData(s),info=avatarInfo(s),next=data.days[0],hour=new Date(Date.now()+32400000).getUTCHours();
@@ -527,15 +610,16 @@ function home(s){
  const weekday=["SUN","MON","TUE","WED","THU","FRI","SAT"][new Date(today()).getUTCDay()];
  const list=data.todayItems.map(agendaRow).join("");
  const soon=data.soon.slice(0,5);
- const intro='<div class="postcard '+tone+'"><div class="sky">'+townSky()+'<h1>'+md(today()).replace("/",".")+'<small>'+weekday+'</small></h1><button class="buddy" data-go="town" aria-label="'+esc(info.name)+'の街へ"><img alt="" src="'+esc(info.src)+'"></button></div><div class="message"><b>'+esc(info.name)+' より</b><p>'+esc(dailyNote(s,data))+'</p></div></div>';
+ const intro='<div class="postcard '+tone+'"><div class="sky">'+townSky()+'<h1><button data-calendar aria-label="今日のカレンダーを開く">'+md(today()).replace("/",".")+'<small>'+weekday+'</small></button></h1><button class="buddy" data-go="town" aria-label="'+esc(info.name)+'の街へ"><img alt="" src="'+esc(info.src)+'"></button></div><div class="message"><b>'+esc(info.name)+' より</b><p>'+esc(dailyNote(s,data)).replace(/^[^。]*。/,line=>/締め切り|当落|放送中|出演/.test(line)?'<strong>'+line+'</strong>':line)+'</p></div></div>';
  const later=soon.length?'<details class="coming" '+(comingOpen?'open':'')+'><summary>近日の予定<span>'+esc(soon[0].clock)+'から '+soon.length+'件</span></summary>'+soon.map(agendaRow).join("")+'</details>':"";
  const agenda='<section class="agenda"><div class="agenda-head"><h2>今日の予定</h2><button data-calendar>'+icon("deadline")+'カレンダー</button></div>'+(fetchError?loadNote():"")+(list||'<p class="blank">'+(loading?"予定を確認中…":fetchError?"共通情報を再取得してください。":"今日の予定はここまでです。")+'</p>')+later+'</section>';
  const total=data.tasks.length,left=data.pending.length;
- const tools=[["deadline","締め切り","要確認 "+data.todayItems.filter(x=>x.kind==="due").length+"件"],["air","出演情報",data.air.length?stamp(data.air[0].start)<=Date.now()?"放送中":"次は "+md(data.air[0].start)+" "+time(data.air[0].start):"出演一覧"],["exchange","交換ログ","対応中 "+data.activeTrades.length+"件"],["town","LITTLE TOWN",total?(total-left)+" / "+total+" 完了":"街を開く"]];
+ const dueCount=data.todayItems.filter(x=>x.kind==="due").length;
+ const tools=[["deadline","締め切り",dueCount?"要確認 "+dueCount+"件":"一覧を見る"],["air","出演情報",data.air.length?stamp(data.air[0].start)<=Date.now()?"放送中":"次は "+md(data.air[0].start)+" "+time(data.air[0].start):"出演一覧"],["exchange","交換ログ","対応中 "+data.activeTrades.length+"件"],["town","LITTLE TOWN",total?(total-left)+" / "+total+" 完了":"街を開く"]];
  const grid='<div class="tools-head"><h2>ツール</h2><button data-custom>＋ 締め切りを追加</button></div><div class="tools">'+tools.map(([k,name,label])=>'<button data-go="'+k+'">'+(k==="air"?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 7a7 7 0 0 0 0 10M16 7a7 7 0 0 1 0 10M5 4a11 11 0 0 0 0 16M19 4a11 11 0 0 1 0 16"/></svg>':icon(k))+'<span><b>'+name+'</b><small>'+esc(label)+'</small></span></button>').join("")+'</div>';
  let h='<div class="daily">'+intro+agenda+grid;
  h+='<div class="feature"><button data-open="day" '+(next?'data-book="'+esc(next.id)+'"':'data-create')+'><div class="eyebrow">NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?[md(next.date),next.venue,"しおりを見る ›"].filter(Boolean).join(" ・ "):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
- return h+setupHomeLink()+'<div class="footer">'+(localPreview?"試用版・このブラウザにのみ保存・同期なし<br>":"")+'非公式ファンメイドツール ・ 開発プレビュー v0.16</div></div>';
+ return h+setupHomeLink()+'<div class="footer">'+(localPreview?"試用版・このブラウザにのみ保存・同期なし<br>":"")+'非公式ファンメイドツール ・ 開発プレビュー v0.17</div></div>';
 }
 main.addEventListener("toggle",e=>{if(e.target.matches(".coming")&&e.target.isConnected)comingOpen=e.target.open},true);
 // 月の一覧は公開情報と端末の記録から組み立てる。日付の境界はボードと同じ日本時間。
@@ -582,7 +666,7 @@ function airDetail(id){
  const a=arr(appearances).find(item=>item.id===id);if(!a)return;
  const sheet=document.querySelector("#deadline-action");
  const links=[[a.url,"番組・配信ページ"],[a.xUrl,"公式ポスト"]].map(([href,label])=>safeUrl(href)?'<a class="outline" target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(href))+'">'+label+' ↗</a>':"").join("");
- sheet.innerHTML='<div class="dl-sheet"><div class="dl-sheet-top"><span class="eyebrow">ON AIR</span><button data-dl-close aria-label="閉じる">×</button></div><h2 id="deadline-action-title">'+esc(a.title||a.short)+'</h2><p>'+esc([airTime(a),a.station].filter(Boolean).join(" ・ "))+'</p>'+(a.note?'<p>'+esc(a.note)+'</p>':"")+links+(a.source?'<p class="note">出典　'+esc(a.source)+'</p>':"")+'</div>';
+ sheet.innerHTML='<div class="dl-sheet"><div class="dl-sheet-top"><span class="eyebrow">ON AIR</span><button data-dl-close aria-label="閉じる">×</button></div><h2 id="deadline-action-title">'+esc(a.title||a.short)+'</h2><p>'+esc([airTime(a),a.station].filter(Boolean).join(" ・ "))+'</p>'+(a.note?'<p>'+esc(a.note)+'</p>':"")+links+'</div>';
  sheet.showModal();sheet.scrollTop=0;
 }
 function airTime(a){
@@ -604,8 +688,14 @@ function deadline(s){
  if(calendar)return header+calendarView(d)+more;
  const nav=tabs([["all","すべて"],["mine","やること"],["unset","未定"],["skip","しない"],["air","出演"],["done","終了"]]);
  const visible=d.filter(r=>deadlineVisible(r,filter));
+ const {list,extra}=filter==="all"?groupSales(visible):{list:visible,extra:new Map()};
+ const draw=r=>{
+  const others=r.phase==="unset"&&!r._custom&&extra.get(r.saleGroup);
+  if(!others)return dRec(r);
+  return dRec(r)+'<details class="sales" data-group="'+esc(r.saleGroup)+'"><summary>同じ公演のほかの受付（'+others.length+'件）</summary>'+others.map(dRec).join("")+'</details>';
+ };
  if(filter==="done")visible.reverse();
- const body=filter==="air"?upcomingAir().map(aRec).join("")||empty("出演情報はありません。"):visible.map(dRec).join("")||empty("該当する締め切りはありません。");
+ const body=filter==="air"?upcomingAir().map(aRec).join("")||empty("出演情報はありません。"):list.map(draw).join("")||empty("該当する締め切りはありません。");
  return header+nav+body+more;
 }
 
@@ -724,7 +814,7 @@ function cloudSummary(){
  const rows=[];
  if(keyRead())rows.push("交換ログ　"+(exSyncText||"未確認"));
  if(dayReport)rows.push("MUZE DAY　"+dayReport);
- return rows.length?'<div class="note" role="status">'+rows.map(esc).join("<br>")+'</div><button class="outline" data-check-cloud>最新の記録を確認</button>':"";
+ return rows.length||active==="settings"&&!setupDialog.open?'<div class="note" role="status">'+rows.map(esc).join("<br>")+'</div><button class="outline" data-check-cloud>最新の記録を確認</button>':"";
 }
 function syncDays(force=false){
  if(localPreview||frame||setupFrame)return;
@@ -770,6 +860,7 @@ function syncDays(force=false){
 }
 function checkCloud(){
  if(frame||setupFrame||localPreview)return;
+ window.MuzeRecords?.refresh?.();
  if(keyRead())syncExchange();
  syncDays(true);
  if(active==="settings")render();
@@ -974,8 +1065,10 @@ function render(){
  const s=snapshot();paintFriend(s);
  if(frame)return;
  if(active==="exchange"&&document.activeElement?.id==="ex-search"){repaintExchangeList();document.querySelector(".ex-total b").textContent=arr(s.exchange.value).filter(r=>!exchangeDone(r)).length;return}
+ const opened=new Set([...main.querySelectorAll("details.sales[open]")].map(el=>el.dataset.group));
  const views={home,deadline,exchange,day,town,settings};
  main.innerHTML=(Object.values(s).some(x=>x?.error)?'<div class="notice error">一部の端末データを読み取れません。上書きは行いません。</div>':'')+views[active](s);
+ for(const el of main.querySelectorAll("details.sales"))if(opened.has(el.dataset.group))el.open=true;
 }
 // 履歴には画面と位置のみを保存し、KEYや入力内容は入れない。
 let listY=0,embeddedChanged=false;
@@ -1136,8 +1229,8 @@ function initNavigation(){
 
 async function refresh(){
  if(loading)return;
- loading=true;fetchError=false;
- if(!frame&&["home","deadline"].includes(active))render();
+ loading=true;
+ if(!frame&&["home","deadline"].includes(active)&&(!catalog||!appearances))render();
  const paths=["deadline-board/deadlines.json","deadline-board/appearances.json"];
  const results=await Promise.allSettled(paths.map(async path=>{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
@@ -1299,7 +1392,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(document.querySelector("#ex-key-value").value!==keyRead())alert("入力したKEYで同期するには「このKEYで同期」を押してください。");
  else if(!keyRead())alert("以前のKEYを入力するか、新しいKEYを発行してください。");
  else{exD().close();checkCloud()}
- }else if(b.hasAttribute("data-ex-full-edit"))paintExEditor();else if(b.hasAttribute("data-ex-complete-id"))openExchangeRecord(b.dataset.exCompleteId,"complete");else if(b.hasAttribute("data-ex-save-complete")){if(confirm("変更を保存し、完了タブに移しますか？")){saveExDraft(null,false,true)}}else if(b.hasAttribute("data-ex-save"))saveExDraft();else if(b.hasAttribute("data-ex-delete")){if(confirm("この取引記録を削除しますか？"))saveExDraft(null,true)}else if(b.hasAttribute("data-ex-status"))saveExDraft(b.dataset.exStatus);else if(b.dataset.exAddItem){const items=exDraft[b.dataset.exAddItem+"Items"],last=items.at(-1);items.push({type:last?.type||exTypes[0],series:last?.series||exSeries[0]});paintExEditor();exD().querySelector('[data-ex-side="'+b.dataset.exAddItem+'"][data-ex-index="'+(items.length-1)+'"]')?.scrollIntoView({block:"center"})}else if(b.dataset.exRemove){exDraft[b.dataset.exRemove+"Items"].splice(Number(b.dataset.exIndex),1);paintExEditor()}else if(b.hasAttribute("data-ex-new"))openExchangeRecord("","new");else if(b.hasAttribute("data-ex-edit"))openExchangeRecord(b.dataset.exEdit,b.dataset.exMode);else if(b.hasAttribute("data-dl-undo"))undoDeadline();else if(b.dataset.dlId)openDeadlineAction(b.dataset.dlId);else if(b.hasAttribute("data-dl-choice"))saveDeadlineChoice(Number(b.dataset.dlChoice));else if(b.hasAttribute("data-dl-close"))closeDeadline();else if(b.hasAttribute("data-setup-start"))startSetup(false);else if(b.hasAttribute("data-setup-reset"))startSetup(true);else if(b.dataset.townPick)document.getElementById(b.dataset.townPick)?.click();else if(b.hasAttribute("data-town-export"))exportTown();else if(b.hasAttribute("data-town-refresh")){render();if(setupDialog.open&&!setupFrame)paintSetup();}else if(b.dataset.go)go(b.dataset.go);else if(b.hasAttribute("data-custom"))editDeadline(b.dataset.custom);
+ }else if(b.hasAttribute("data-ex-full-edit"))paintExEditor();else if(b.hasAttribute("data-ex-complete-id"))openExchangeRecord(b.dataset.exCompleteId,"complete");else if(b.hasAttribute("data-ex-save-complete")){if(confirm("変更を保存し、完了タブに移しますか？")){saveExDraft(null,false,true)}}else if(b.hasAttribute("data-ex-save"))saveExDraft();else if(b.hasAttribute("data-ex-delete")){if(confirm("この取引記録を削除しますか？"))saveExDraft(null,true)}else if(b.hasAttribute("data-ex-status"))saveExDraft(b.dataset.exStatus);else if(b.dataset.exAddItem){const items=exDraft[b.dataset.exAddItem+"Items"],last=items.at(-1);items.push({type:last?.type||exTypes[0],series:last?.series||exSeries[0]});paintExEditor();exD().querySelector('[data-ex-side="'+b.dataset.exAddItem+'"][data-ex-index="'+(items.length-1)+'"]')?.scrollIntoView({block:"center"})}else if(b.dataset.exRemove){exDraft[b.dataset.exRemove+"Items"].splice(Number(b.dataset.exIndex),1);paintExEditor()}else if(b.hasAttribute("data-ex-new"))openExchangeRecord("","new");else if(b.hasAttribute("data-ex-edit"))openExchangeRecord(b.dataset.exEdit,b.dataset.exMode);else if(b.hasAttribute("data-dl-undo"))undoDeadline();else if(b.dataset.quick)saveDeadlineChoice(0,b);else if(b.dataset.dlId)openDeadlineAction(b.dataset.dlId);else if(b.hasAttribute("data-dl-choice"))saveDeadlineChoice(Number(b.dataset.dlChoice));else if(b.hasAttribute("data-dl-close"))closeDeadline();else if(b.hasAttribute("data-setup-start"))startSetup(false);else if(b.hasAttribute("data-setup-reset"))startSetup(true);else if(b.dataset.townPick)document.getElementById(b.dataset.townPick)?.click();else if(b.hasAttribute("data-town-export"))exportTown();else if(b.hasAttribute("data-town-refresh")){render();if(setupDialog.open&&!setupFrame)paintSetup();}else if(b.dataset.go)go(b.dataset.go);else if(b.hasAttribute("data-custom"))editDeadline(b.dataset.custom);
  else if(b.hasAttribute("data-calendar")){go("deadline");calendarDate=today();filter="calendar";render();history.replaceState(viewState(),"")}
  else if(b.dataset.date||b.dataset.month)selectCalendar(b);
  else if(b.dataset.air)airDetail(b.dataset.air);
@@ -1317,7 +1410,7 @@ window.addEventListener("storage",e=>{
  if(setupDialog.open&&!setupFrame&&!exD().open)paintSetup();
  if(!e.key||e.key==="muze_tool_box_key_v1"||e.key==="muze_day_link_v1")checkCloud();
 });
-window.addEventListener("pageshow",e=>{if(e.persisted)checkCloud();if(!frame)render();if(setupDialog.open&&!setupFrame)paintSetup()});
+window.addEventListener("pageshow",e=>{if(e.persisted)checkCloud();if(e.persisted&&!frame)refresh();else if(!frame)render();if(setupDialog.open&&!setupFrame)paintSetup()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!frame){if(["day","town","exchange","settings"].includes(active)&&!exD().open&&!main.querySelector("details[open]"))render();
  if(setupDialog.open&&!setupFrame&&!exD().open&&!setupDialog.querySelector("details[open]"))paintSetup();
  refresh();checkCloud()}});
@@ -1478,14 +1571,16 @@ function paintPhotos(){
 }
 
 initNavigation();refresh();
-let lastDay=localDay(),lastCloudPoll=Date.now();
+let lastDay=today(),lastCloudPoll=Date.now(),lastPublicPoll=Date.now();
 setInterval(()=>{
  if(document.hidden||frame||document.querySelector("dialog[open]"))return;
- const changed=lastDay!==localDay();lastDay=localDay();
- if(changed)refresh();
+ const changed=lastDay!==today();lastDay=today();
+ if(changed||["home","deadline"].includes(active)&&Date.now()-lastPublicPoll>=300000){
+  lastPublicPoll=Date.now();refresh();
+ }
  if(["home","day","exchange"].includes(active)&&!localPreview&&Date.now()-lastCloudPoll>=120000){lastCloudPoll=Date.now();checkCloud()}
- if(changed||["home","deadline"].includes(active))render()
+ if((changed||["home","deadline"].includes(active))&&!loading)render()
 },30000);
 const onboarding=setupState();if(!onboarding.done&&!onboarding.later)startSetup();if(keyRead())syncExchange();if(!["home","day"].includes(active))syncDays();
 </script>
-<script src="./record-sync.js?v=1" data-watch="all" defer></script></body></html>
+<script src="./record-sync.js?v=2" data-watch="all" defer></script></body></html>
