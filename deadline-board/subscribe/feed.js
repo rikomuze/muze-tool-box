@@ -103,7 +103,7 @@ export function buildEvents(feed, deadlines, appearances, picked = [], now = Dat
     }
   }
   const from = todayStart(now);
-  return out.filter(e => e && (e.endMs || e.ms) >= from).sort((a, b) => a.ms - b.ms);
+  return out.filter(e => e && (e.endMs ? e.endMs > from : e.ms >= from)).sort((a, b) => a.ms - b.ms);
 }
 
 const esc = t => String(t || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
