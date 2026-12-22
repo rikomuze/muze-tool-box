@@ -121,6 +121,7 @@ ol{margin:0;padding-left:1.4em;font-size:15px}
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <template id="helpT"><dl class="help">
+<dt>「照会カレンダーを追加」とは何ですか？</dt><dd>カレンダーを登録するための、iPhoneの画面です。URLは入力済みなので、そのまま「検索」をタップし、次の画面で追加してください。iPhoneの種類によっては、「照会」と書かれた確認画面が開く場合があります。</dd>
 <dt>過去の予定も登録されますか？</dt><dd>今日以降の予定だけが登録されます。終わった予定は、次の日以降に自動で消えます。</dd>
 <dt>予定はいつ更新されますか？</dt><dd>更新のタイミングは、お使いのカレンダーアプリによって異なります。反映までに1日以上かかる場合があります。</dd>
 <dt>通知は鳴りますか？</dt><dd>鳴りません。締め切り前に通知がほしい場合は、締め切りボードでその締め切りを開き、「カレンダーに追加」をタップしてください。</dd>
@@ -216,7 +217,7 @@ const VIEW={
     else if(data)out.push(P("今のところ、当てはまる予定はありません。新しい予定が決まると、カレンダーに表示されます。"));
     const reg=(x,h,blank)=>{const a=link("btn",x,h);if(blank){a.target="_blank";a.rel="noopener"}a.addEventListener("click",()=>setTimeout(()=>{if(now.v==="add")go("done")},900));return a};
     const other=btn("txt","登録できないときは",()=>go("device"));
-    if(os==="apple")out.push(end(P("確認画面が開いたら、「照会」または「追加」をタップしてください。"),reg("カレンダーに登録",calUrl()),other));
+    if(os==="apple")out.push(end(P("「照会カレンダーを追加」の画面が開きます。URLは変えずに「検索」をタップし、次の画面で追加してください。"),reg("カレンダーに登録",calUrl()),other));
     else if(os==="pc")out.push(end(P("確認画面が開いたら、「追加」をクリックしてください。スマホのGoogleカレンダーにも表示されます。"),reg("Googleカレンダーに登録","https://calendar.google.com/calendar/r?cid="+encodeURIComponent(calUrl()),true),other));
     else out.push(end(P("Androidでは、パソコンからの登録が必要です。パソコンでこのページを開いて登録すると、スマホのGoogleカレンダーにも表示されます。"),btn("btn","ページのURLをコピー",()=>copy(PAGE)),other));
     return out;
