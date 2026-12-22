@@ -196,6 +196,25 @@ body:has(.frame-wrap,dialog[open]){overflow:hidden}
 .dl-sheet p{white-space:pre-line}
 .dl-toast{gap:8px}.dl-toast button{flex:none}
 @media(max-width:365px){.agenda-action{padding-right:8px}.agenda-action .agenda-item{grid-template-columns:44px minmax(0,1fr)}.agenda-action .clock{font-size:13px}.dl-state.quick{min-width:62px;padding-inline:5px}.sales summary{padding-left:55px}}
+.month-grid i.personal,.month-caption i.personal{background:#7761a0;transform:rotate(45deg)}
+.month-grid [aria-pressed=true] i.personal{background:#ecd7ff}
+.month-list{--rule:var(--line);--quiet:#595f54}
+.month-list .agenda-item{padding-inline:0}
+.month-caption{flex-wrap:wrap}
+.save-head,.save-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.save-head,.transfer-box{padding:18px 0 12px}
+.save-head h2,.transfer-box h2{margin:0;font:500 18px/1.5 var(--serif)}
+.save-head button{padding:0}
+.save-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,40%) 10px;padding:14px 0;gap:8px;border-top:1px solid var(--line);width:100%;text-align:left;text-decoration:none}
+.save-row strong{font-size:14px;font-weight:600}
+.save-row small,.save-state{font-size:12px;line-height:1.55;display:block;color:#5b6156}
+.save-state{text-align:right;color:var(--green)}
+a.save-row:after,button.save-row:after{content:"›";font-size:20px;color:var(--green)}
+.save-box{border-bottom:1px solid var(--line)}
+.transfer-box{border-top:1px solid var(--line);margin-top:18px}
+.transfer-box .solid{margin:12px 0 0}
+.transfer-box .linkbtn{display:block;min-height:44px}
+@media(max-width:365px){.save-row{grid-template-columns:minmax(0,1fr) minmax(65px,35%) 9px}.save-row small,.save-state{font-size:11px}.month-caption span{font-size:11px}}
 </style>
 </head>
 <body><div class="shell">
@@ -619,12 +638,12 @@ function home(s){
  const grid='<div class="tools-head"><h2>ツール</h2><button data-custom>＋ 締め切りを追加</button></div><div class="tools">'+tools.map(([k,name,label])=>'<button data-go="'+k+'">'+(k==="air"?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 7a7 7 0 0 0 0 10M16 7a7 7 0 0 1 0 10M5 4a11 11 0 0 0 0 16M19 4a11 11 0 0 1 0 16"/></svg>':icon(k))+'<span><b>'+name+'</b><small>'+esc(label)+'</small></span></button>').join("")+'</div>';
  let h='<div class="daily">'+intro+agenda+grid;
  h+='<div class="feature"><button data-open="day" '+(next?'data-book="'+esc(next.id)+'"':'data-create')+'><div class="eyebrow">NEXT MUZE DAY</div><h3>'+esc(next?.title||"次の現場を登録する")+'</h3><div class="meta">'+esc(next?[md(next.date),next.venue,"しおりを見る ›"].filter(Boolean).join(" ・ "):"予定・しおり・持ち物")+'</div></button><button class="right" data-go="day"><div class="big">'+(next?daysUntil(next.date):"—")+'<small> DAYS</small></div></button></div>';
- return h+setupHomeLink()+'<div class="footer">'+(localPreview?"試用版・このブラウザにのみ保存・同期なし<br>":"")+'非公式ファンメイドツール ・ 開発プレビュー v0.17</div></div>';
+ return h+setupHomeLink()+'<div class="footer">'+(localPreview?"試用版・このブラウザにのみ保存・同期なし<br>":"")+'非公式ファンメイドツール ・ 開発プレビュー v0.18</div></div>';
 }
 main.addEventListener("toggle",e=>{if(e.target.matches(".coming")&&e.target.isConnected)comingOpen=e.target.open},true);
 // 月の一覧は公開情報と端末の記録から組み立てる。日付の境界はボードと同じ日本時間。
 let calendarDate=today();
-function calendarView(rows){
+function calendarView(rows,s){
  const month=calendarDate.slice(0,7),first=new Date(month+"-01T00:00:00Z");
  const count=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
  const byDate=new Map();
@@ -637,17 +656,29 @@ function calendarView(rows){
   if(r.phase!=="skip")add(jstDate(stamp(r.at,true)),"deadline",r);
  }
  for(const a of arr(appearances))add(jstDate(stamp(a.start)),"air",a);
+ for(const d of dayRows(s))add(d.date,"day",d);
+ for(const trade of arr(s.exchange.value)){
+  if(!exchangeDone(trade)&&exchangeStatus(trade)!=="発送済"&&typeof trade.dueDate==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(trade.dueDate))add(trade.dueDate,"trade",trade);
+ }
  const head='<div class="month-head"><button data-month="-1" aria-label="前月">‹</button><strong>'+first.getUTCFullYear()+'年 '+(first.getUTCMonth()+1)+'月</strong><button class="linkbtn" data-month="0">今日</button><button data-month="1" aria-label="翌月">›</button></div>';
  let grid='<div class="month-grid">'+[..."日月火水木金土"].map(s=>'<span>'+s+'</span>').join("")+'<span></span>'.repeat(first.getUTCDay());
  for(let n=1;n<=count;n++){
   const date=month+"-"+String(n).padStart(2,"0"),items=byDate.get(date)||[];
-  const flags=[...new Set(items.map(item=>item.type))];
+  const flags=[...new Set(items.map(item=>["day","trade"].includes(item.type)?"personal":item.type))];
   grid+='<button data-date="'+date+'" aria-pressed="'+(calendarDate===date)+'" '+(today()===date?'aria-current="date"':'')+' aria-label="'+md(date)+'、'+items.length+'件">'+n+'<span>'+flags.map(type=>'<i class="'+type+'"></i>').join("")+'</span></button>';
  }
- const entries=(byDate.get(calendarDate)||[]).sort((a,b)=>stamp(a.row.at||a.row.start,true)-stamp(b.row.at||b.row.start,true));
- const items=entries.map(({type,row})=>type==="deadline"?dRec(row):aRec(row)).join("");
- return head+grid+'</div><div class="month-caption"><strong>'+md(calendarDate)+'</strong><span><i class="deadline"></i>締切・当落　<i class="air"></i>出演</span></div>'+(items||empty("この日の記録はありません。"))+
-  '<p class="note">「しない」を除き、終了した項目も表示します。日本時間での表示です。</p>';
+ const order=({type,row})=>type==="day"?-1:type==="trade"?0:stamp(row.at||row.start,true);
+ const entries=(byDate.get(calendarDate)||[]).sort((a,b)=>order(a)-order(b));
+ const items=entries.map(({type,row})=>{
+  if(type==="deadline")return dRec(row);
+  if(type==="air")return aRec(row);
+  if(type==="day")return agendaRow({clock:"現場",name:row.title||"MUZE DAY",meta:[row.venue,"しおりを見る"].filter(Boolean).join(" ・ "),action:row.id?'data-open="day" data-book="'+esc(row.id)+'"':'data-go="day"'});
+  const kind=row.method==="手渡し"?"手渡し":exchangeKind(row)==="買取"?"到着予定":"発送予定";
+  return agendaRow({clock:"交換",name:row.name||"相手未設定",meta:kind+" ・ "+exchangeStatus(row),action:row.id?'data-ex-edit="'+esc(row.id)+'" data-ex-mode="status"':'data-go="exchange"'});
+ }).join("");
+ const personal=[...byDate.values()].some(day=>day.some(x=>["day","trade"].includes(x.type)));
+ return head+grid+'</div><div class="month-caption"><strong>'+md(calendarDate)+'</strong><span><i class="deadline"></i>締切・当落　<i class="air"></i>出演'+(personal?'　<i class="personal"></i>現場・交換':'')+'</span></div><div class="month-list">'+(items||empty("この日の予定はありません。"))+'</div>'+
+  '<p class="note">「しない」を除き、終了した締め切りも表示します。日本時間での表示です。</p>';
 }
 function selectCalendar(button){
  const shift=Number(button.dataset.month);
@@ -683,9 +714,9 @@ function aRec(a){
 function deadline(s){
  const d=deadlineRows(s).sort((a,b)=>Number(!!deadlineAttention(b))-Number(!!deadlineAttention(a)));
  const calendar=filter==="calendar";
- const header='<div class="dl-heading"><h1>締め切り</h1><button class="linkbtn" data-custom>＋ 追加</button><button class="linkbtn" data-filter="'+(calendar?"all":"calendar")+'">'+(calendar?"一覧へ":"カレンダー")+'</button></div>'+loadNote();
+ const header='<div class="dl-heading"><h1>'+(calendar?"カレンダー":"締め切り")+'</h1><button class="linkbtn" data-custom>＋ 追加</button><button class="linkbtn" data-filter="'+(calendar?"all":"calendar")+'">'+(calendar?"一覧へ":"カレンダー")+'</button></div>'+loadNote();
  const more='<button class="linkbtn" data-open="deadline">詳細ボード・カレンダー書き出し ›</button>';
- if(calendar)return header+calendarView(d)+more;
+ if(calendar)return header+calendarView(d,s)+more;
  const nav=tabs([["all","すべて"],["mine","やること"],["unset","未定"],["skip","しない"],["air","出演"],["done","終了"]]);
  const visible=d.filter(r=>deadlineVisible(r,filter));
  const {list,extra}=filter==="all"?groupSales(visible):{list:visible,extra:new Map()};
@@ -814,7 +845,7 @@ function cloudSummary(){
  const rows=[];
  if(keyRead())rows.push("交換ログ　"+(exSyncText||"未確認"));
  if(dayReport)rows.push("MUZE DAY　"+dayReport);
- return rows.length||active==="settings"&&!setupDialog.open?'<div class="note" role="status">'+rows.map(esc).join("<br>")+'</div><button class="outline" data-check-cloud>最新の記録を確認</button>':"";
+ return rows.length?'<div class="note" role="status">'+rows.map(esc).join("<br>")+'</div><button class="outline" data-check-cloud>最新の記録を確認</button>':"";
 }
 function syncDays(force=false){
  if(localPreview||frame||setupFrame)return;
@@ -851,7 +882,7 @@ function syncDays(force=false){
    if(request===dayRequest){
     dayRequest=null;
     if(!frame&&!setupFrame){
-     if(["home","day","settings"].includes(active))render();
+     if(["home","day","settings"].includes(active)||active==="deadline"&&filter==="calendar")render();
      if(setupDialog.open&&!exD().open)paintSetup();
     }
    }
@@ -879,7 +910,7 @@ async function syncExchange(){
  if(exBusy){exAgain=true;return}
  const k=keyRead();if(!k){exSyncText="MUZE KEY未設定・端末内のみ";paintExSync();return}
  exBusy=true;exSyncText="同期中…";paintExSync();
- try{const x=await MUZEExchangeStore.sync(k);if(keyRead()!==k){exAgain=true;return}if(x.state==="ok")checkedKeys.add(k);exSyncText=x.state==="ok"?"クラウド同期済み":"端末に保存済み・再同期が必要";if(active==="exchange"&&!frame){render()}else if(active==="home"&&!frame)render()}
+ try{const x=await MUZEExchangeStore.sync(k);if(keyRead()!==k){exAgain=true;return}if(x.state==="ok")checkedKeys.add(k);exSyncText=x.state==="ok"?"クラウド同期済み":"端末に保存済み・再同期が必要";if(active==="exchange"&&!frame){render()}else if((active==="home"||active==="deadline"&&filter==="calendar")&&!frame)render()}
  catch(e){checkedKeys.delete(k);exSyncText="端末の記録を保持・同期できませんでした";if(keyRead()!==k)exAgain=true}
  finally{exBusy=false;paintExSync();if(active==="settings"&&!frame)render();if(setupDialog.open&&!setupFrame&&!exD().open)paintSetup();if(exAgain){exAgain=false;syncExchange()}}
 }
@@ -1044,9 +1075,29 @@ function day(s){
 function town(s){const tasks=townTasks(s);return title("Little Town","LITTLE TOWN","")+(tasks.length?openBtn("town","街を開く・タスクを管理"):'<button class="solid" data-open="town" data-new-task>最初のタスクを作る　→</button><button class="linkbtn" data-open="town">街を開く</button>')+section("TODAY","今日のタスク","",tasks.map(t=>'<div class="record"><div class="task-mark">'+(townDone(s,t)?"✓":"○")+'</div><div class="detail"><strong>'+esc(t.name||"タスク")+'</strong><div class="meta">'+(townDone(s,t)?"DONE":"NOT YET")+'</div></div>'+(townDone(s,t)?"":'<button class="dl-state todo" data-open="town" data-task="'+esc(t.id)+'">できた！</button>')+'</div>' ).join("")||empty("タスクは未登録です。"))+'<div class="section"><div class="eyebrow">MY RECORD</div><div class="date">'+arr(s.town.value?.log).length+' <small style="font:12px var(--sans)">records</small></div><p class="note">街やアバターの編集は「街を開く」から。</p></div><details class="deadline-transfer" '+(!tasks.length?'open':'')+'><summary>街の引き継ぎ・バックアップ</summary>'+townTransferUI(s,"town-page-import")+'</details>'}
 function settings(s){
  const info=setupInfo(s),dayKey=read("muze_day_link_v1").value?.key;
- return title("Settings","設定","")+'<div class="notice">'+esc(storageHelp)+' '+esc(iosHelp)+'<br>'+recordsLink+syncLink('deadline')+syncLink('town')+'</div>'+'<button class="outline" data-setup-start>引き継ぎを確認・再開</button><button class="outline" data-setup-reset>最初からやり直す</button>'+Object.entries(info).map(([id,v])=>'<div class="settings-row"><span>'+LABELS[id]+'</span><span>'+esc(v)+'</span></div>').join("")+
- (localPreview?"":'<div class="settings-row"><span>交換ログのKEY</span><span>'+(s.key?"設定済み":"未設定")+'</span></div><div class="settings-row"><span>MUZE DAYのKEY</span><span>'+(dayKey?(dayKey===s.key?"交換ログと共通":"個別に設定済み"):s.key?"交換ログと共通":"未設定")+'</span></div><p class="note">同期済みの記録は各ツールで使ったKEYで復元できます。交換の写真は保存した端末に残ります。</p>'+cloudSummary()+'<button class="outline" data-ex-key>交換ログのKEYを確認</button><button class="outline" data-open="day">予定の編集・同期</button>')+
- ' <button class="outline" data-export>締め切りの個人データを書き出す</button><details class="deadline-transfer"><summary>締め切りの記録を取り込む</summary><p class="note">旧ボードの一番下にある「記録を書き出す」で保存したJSONを選んでください。重複する項目は上書きしません。</p><button class="outline" data-import>JSONファイルを選ぶ</button><input id="deadline-import" type="file" accept=".json,application/json" hidden></details>'+townTransferUI(s,'town-settings-import')+(localPreview?"":'<a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a>')}
+ const names={deadline:"締め切り",exchange:"交換ログ",day:"MUZE DAY",town:"LITTLE TOWN"};
+ function item(id){
+  const record=id==="deadline"||id==="town";
+  const label=record?recordNote(id):id==="exchange"?(s.key?exSyncText||"KEY設定済み":"端末のみ"):
+   (dayKey||s.key?[dayKey&&dayKey!==s.key?"個別のKEY":"交換ログと共通のKEY",dayReport].filter(Boolean).join(" ・ "):"端末のみ");
+  const copy='<span><strong>'+names[id]+'</strong><small>'+esc(info[id])+'</small></span>';
+  if(localPreview)return '<div class="save-row">'+copy+'</div>';
+  const status='<span class="save-state" role="status" '+(record?'data-sync-note="'+id+'"':'')+'>'+esc(label)+'</span>';
+  const tag=record?"a":"button";
+  const attrs=record?'href="./sync.html?tool='+id+'"':id==="day"?'data-open="day"':'data-ex-key';
+  return '<'+tag+' class="save-row" '+attrs+'>'+copy+status+'</'+tag+'>';
+ }
+ const linked=!localPreview&&(s.key||dayKey||["deadline","town"].some(id=>read("muze-link-v1:"+id).value));
+ return '<div class="dl-heading"><h1>設定</h1></div><div class="save-box"><div class="save-head"><h2>保存と同期</h2>'+
+  (linked?'<button class="linkbtn" data-check-cloud>最新の記録を確認</button>':"")+'</div>'+
+  Object.keys(names).map(item).join("")+'</div>'+
+  (localPreview?'<p class="note">'+esc(storageHelp)+'</p>':'<p class="note">各項目から同期を設定できます。交換の写真は、保存した端末にだけ残ります。</p>')+
+  '<section class="transfer-box"><h2>データの引き継ぎ</h2><p class="note">'+esc(iosHelp)+'</p>'+recordsLink+
+  '<button class="solid" data-setup-start>引き継ぎを確認・再開</button><button class="linkbtn" data-setup-reset>引き継ぎの説明を最初から見る</button></section>'+
+  '<details class="deadline-transfer" data-keep="backup"><summary>バックアップの保存・取り込み</summary><button class="outline" data-export>締め切りの記録を書き出す</button>'+
+  '<p class="note">締め切りのJSONから、重複しない記録だけ取り込みます。</p><button class="outline" data-import>締め切りの記録を取り込む</button><input id="deadline-import" type="file" accept=".json,application/json" hidden>'+
+  townTransferUI(s,"town-settings-import")+'</details>'+(localPreview?"":'<a class="outline" href="'+esc(BASE.href)+'">従来のMUZE TOOL BOXへ</a>');
+}
 
 function avatarInfo(s){
  const v=s.town.value;
@@ -1065,10 +1116,12 @@ function render(){
  const s=snapshot();paintFriend(s);
  if(frame)return;
  if(active==="exchange"&&document.activeElement?.id==="ex-search"){repaintExchangeList();document.querySelector(".ex-total b").textContent=arr(s.exchange.value).filter(r=>!exchangeDone(r)).length;return}
+ const backupOpen=!!main.querySelector("details[data-keep][open]");
  const opened=new Set([...main.querySelectorAll("details.sales[open]")].map(el=>el.dataset.group));
  const views={home,deadline,exchange,day,town,settings};
  main.innerHTML=(Object.values(s).some(x=>x?.error)?'<div class="notice error">一部の端末データを読み取れません。上書きは行いません。</div>':'')+views[active](s);
  for(const el of main.querySelectorAll("details.sales"))if(opened.has(el.dataset.group))el.open=true;
+ if(backupOpen)main.querySelector("details[data-keep]")?.setAttribute("open","");
 }
 // 履歴には画面と位置のみを保存し、KEYや入力内容は入れない。
 let listY=0,embeddedChanged=false;
@@ -1077,7 +1130,7 @@ function showView(k,tab="all",y=0){
  if(k!==active)document.querySelector("#deadline-undo")?.remove();
  frame=false;active=k;filter=tab;render();window.scrollTo(0,y);
  if(k==="exchange")syncExchange();
- if(k==="day"||k==="home")syncDays();
+ if(k==="day"||k==="home"||k==="deadline"&&tab==="calendar")syncDays();
 }
 function go(k){
  if(frame&&!canLeaveFrame())return;
@@ -1393,13 +1446,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(!keyRead())alert("以前のKEYを入力するか、新しいKEYを発行してください。");
  else{exD().close();checkCloud()}
  }else if(b.hasAttribute("data-ex-full-edit"))paintExEditor();else if(b.hasAttribute("data-ex-complete-id"))openExchangeRecord(b.dataset.exCompleteId,"complete");else if(b.hasAttribute("data-ex-save-complete")){if(confirm("変更を保存し、完了タブに移しますか？")){saveExDraft(null,false,true)}}else if(b.hasAttribute("data-ex-save"))saveExDraft();else if(b.hasAttribute("data-ex-delete")){if(confirm("この取引記録を削除しますか？"))saveExDraft(null,true)}else if(b.hasAttribute("data-ex-status"))saveExDraft(b.dataset.exStatus);else if(b.dataset.exAddItem){const items=exDraft[b.dataset.exAddItem+"Items"],last=items.at(-1);items.push({type:last?.type||exTypes[0],series:last?.series||exSeries[0]});paintExEditor();exD().querySelector('[data-ex-side="'+b.dataset.exAddItem+'"][data-ex-index="'+(items.length-1)+'"]')?.scrollIntoView({block:"center"})}else if(b.dataset.exRemove){exDraft[b.dataset.exRemove+"Items"].splice(Number(b.dataset.exIndex),1);paintExEditor()}else if(b.hasAttribute("data-ex-new"))openExchangeRecord("","new");else if(b.hasAttribute("data-ex-edit"))openExchangeRecord(b.dataset.exEdit,b.dataset.exMode);else if(b.hasAttribute("data-dl-undo"))undoDeadline();else if(b.dataset.quick)saveDeadlineChoice(0,b);else if(b.dataset.dlId)openDeadlineAction(b.dataset.dlId);else if(b.hasAttribute("data-dl-choice"))saveDeadlineChoice(Number(b.dataset.dlChoice));else if(b.hasAttribute("data-dl-close"))closeDeadline();else if(b.hasAttribute("data-setup-start"))startSetup(false);else if(b.hasAttribute("data-setup-reset"))startSetup(true);else if(b.dataset.townPick)document.getElementById(b.dataset.townPick)?.click();else if(b.hasAttribute("data-town-export"))exportTown();else if(b.hasAttribute("data-town-refresh")){render();if(setupDialog.open&&!setupFrame)paintSetup();}else if(b.dataset.go)go(b.dataset.go);else if(b.hasAttribute("data-custom"))editDeadline(b.dataset.custom);
- else if(b.hasAttribute("data-calendar")){go("deadline");calendarDate=today();filter="calendar";render();history.replaceState(viewState(),"")}
+ else if(b.hasAttribute("data-calendar")){go("deadline");calendarDate=today();filter="calendar";render();syncDays();history.replaceState(viewState(),"")}
  else if(b.dataset.date||b.dataset.month)selectCalendar(b);
  else if(b.dataset.air)airDetail(b.dataset.air);
  else if(b.dataset.open)openExisting(b.dataset.open,b.dataset);
  else if(b.hasAttribute("data-close"))closeFrame();
 
- else if(b.dataset.filter){filter=b.dataset.filter;render();history.replaceState(viewState(),"")}else if(b.hasAttribute("data-retry"))refresh();else if(b.hasAttribute("data-export"))exportDeadline();else if(b.hasAttribute("data-import"))document.querySelector("#deadline-import")?.click()});
+ else if(b.dataset.filter){filter=b.dataset.filter;render();if(filter==="calendar")syncDays();history.replaceState(viewState(),"")}else if(b.hasAttribute("data-retry"))refresh();else if(b.hasAttribute("data-export"))exportDeadline();else if(b.hasAttribute("data-import"))document.querySelector("#deadline-import")?.click()});
 document.addEventListener("input",e=>{if(e.target.id==="ex-key-value")document.querySelector("#key-feedback").textContent="";else if(e.target.id==="ex-search"){exchangeQuery=e.target.value;repaintExchangeList()}else if(e.target.dataset.exValue&&e.target.tagName!=="SELECT")exFormInput(e.target)});
 document.addEventListener("change",e=>{if(e.target.hasAttribute("data-event-preset")&&e.target.value){
  exDraft.event=e.target.value;exD().querySelector('[data-ex-value="event"]').value=exDraft.event;
@@ -1578,7 +1631,7 @@ setInterval(()=>{
  if(changed||["home","deadline"].includes(active)&&Date.now()-lastPublicPoll>=300000){
   lastPublicPoll=Date.now();refresh();
  }
- if(["home","day","exchange"].includes(active)&&!localPreview&&Date.now()-lastCloudPoll>=120000){lastCloudPoll=Date.now();checkCloud()}
+ if((["home","day","exchange"].includes(active)||active==="deadline"&&filter==="calendar")&&!localPreview&&Date.now()-lastCloudPoll>=120000){lastCloudPoll=Date.now();checkCloud()}
  if((changed||["home","deadline"].includes(active))&&!loading)render()
 },30000);
 const onboarding=setupState();if(!onboarding.done&&!onboarding.later)startSetup();if(keyRead())syncExchange();if(!["home","day"].includes(active))syncDays();
