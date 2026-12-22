@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T14:56:05.909Z",
+  "updatedAt": "2026-12-22T15:10:09.091Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1264,7 +1264,7 @@
       "station": "FOD",
       "start": "2026-12-25T12:00:00+09:00",
       "url": "https://fod.fujitv.co.jp/title/71ch",
-      "note": "MAZZEL全員が出演。KAIRYU・RANのミッション。",
+      "note": "MAZZEL全員が出演。KAIRYU・RAN、RYUKI・EIKIのミッション。",
       "source": "MAZZEL公式週間スケジュール・FOD公式"
     },
     {
@@ -1291,15 +1291,14 @@
     },
     {
       "id": "app-20261223-seito-birthday-live",
-      "short": "SEITO BIRTHDAY 生配信",
-      "title": "MUZEUM SEITO BIRTHDAY 生配信",
+      "short": "SEITO BIRTHDAY 生配信（SEITO・RYUKI）",
+      "title": "MUZEUM SEITO BIRTHDAY 生配信（SEITO・RYUKI）",
       "media": "stream",
       "station": "MUZEUM（FC）",
       "start": "2026-12-23T15:10:00+09:00",
       "note": "MUZEUM会員限定生配信。",
       "url": "https://service.bwithu.app/",
-      "source": "MAZZEL公式X・MUZEUM公式お知らせ",
-      "membersTba": true
+      "source": "MUZEUM公式視聴用告知"
     },
     {
       "id": "app-20261223-muzeum-kannai",
