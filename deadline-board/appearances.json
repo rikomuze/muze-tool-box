@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T15:22:51.526Z",
+  "updatedAt": "2026-12-22T19:54:34.000Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -892,6 +892,7 @@
       "media": "tv",
       "station": "テレビ朝日",
       "start": "2026-12-25T16:30:00+09:00",
+      "airEnd": "2026-12-25T23:10:00+09:00",
       "end": "2026-12-25T23:10:00+09:00",
       "url": "https://www.tv-asahi.co.jp/music/superlive2026/",
       "note": "MAZZELは「Touch」を披露。番組放送は16:30〜23:10。",
@@ -1068,6 +1069,7 @@
       "media": "tv",
       "station": "ミュージック・ジャパンTV",
       "start": "2027-01-06T00:30:00+09:00",
+      "airEnd": "2027-01-06T01:00:00+09:00",
       "url": "https://www.mjtv.jp/encore2026_shosai/",
       "note": "1/5(火)深夜24:30から。「Vivid」「So Strawberry」などのミュージックビデオ特集。",
       "source": "ミュージック・ジャパンTV公式"
@@ -1171,6 +1173,7 @@
       "media": "tv",
       "station": "日本テレビ系",
       "start": "2026-12-28T17:30:00+09:00",
+      "airEnd": "2026-12-28T22:54:00+09:00",
       "url": "https://www.ntv.co.jp/music-award/",
       "note": "番組放送は17:30〜22:54。\nマイケル・ジャクソンSPではRAN・SEITO・RYUKI・TAKUTOがTravis Japan、BE:FIRSTの選抜メンバーと共演。",
       "source": "日本テレビ 番組公式"
@@ -1182,6 +1185,7 @@
       "media": "tv",
       "station": "テレ東系",
       "start": "2027-01-03T23:45:00+09:00",
+      "airEnd": "2027-01-04T01:15:00+09:00",
       "url": "https://www.tv-tokyo.co.jp/melodix_premium/sp2027/",
       "note": "MAZZELは「Touch」を披露。番組放送は1/3(日)23:45〜翌1:15。",
       "source": "テレ東・番組公式X",
@@ -1241,6 +1245,7 @@
       "media": "tv",
       "station": "MUSIC ON! TV（エムオン!）",
       "start": "2026-12-26T20:30:00+09:00",
+      "airEnd": "2026-12-26T22:00:00+09:00",
       "url": "https://www.m-on.jp/program/detail/hits-on-drama-2026/",
       "note": "番組は20:30〜22:00。『再生のウズメ』主題歌、MAZZEL「Touch」のミュージックビデオを放送。",
       "source": "MUSIC ON! TV公式"
@@ -1252,6 +1257,7 @@
       "media": "tv",
       "station": "MUSIC ON! TV（エムオン!）",
       "start": "2027-01-01T22:30:00+09:00",
+      "airEnd": "2027-01-02T00:00:00+09:00",
       "url": "https://www.m-on.jp/program/detail/hits-on-drama-2026/",
       "note": "番組は22:30〜24:00。『再生のウズメ』主題歌、MAZZEL「Touch」のミュージックビデオを放送。",
       "source": "MUSIC ON! TV公式"
@@ -1274,6 +1280,7 @@
       "media": "tv",
       "station": "MTV JAPAN",
       "start": "2026-12-25T16:00:00+09:00",
+      "airEnd": "2026-12-25T16:30:00+09:00",
       "url": "https://www.skyperfectv.co.jp/program/detail/?uid=i36641936",
       "note": "授賞式の舞台裏を紹介。番組放送は16:00〜16:30。",
       "source": "MAZZEL公式週間スケジュール・スカパー！番組表"
@@ -1285,6 +1292,7 @@
       "media": "tv",
       "station": "TBS系",
       "start": "2026-12-31T23:45:00+09:00",
+      "airEnd": "2027-01-01T05:00:00+09:00",
       "url": "https://www.tbs.co.jp/cdtv_livelive/",
       "note": "番組は12/31(木)23:45〜翌5:00。",
       "source": "TBS番組公式・MAZZEL公式"

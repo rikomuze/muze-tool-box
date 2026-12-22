@@ -96,6 +96,7 @@ function check(file, it, i, items) {
     if (!app && it.start && it.end && msEnd(it.end) <= ms(it.start)) B(`終わり（${jst(it.end)}）が始まり（${jst(it.start)}）より前です`);
     if (app && it.airEnd && it.start && msEnd(it.airEnd) <= ms(it.start)) B(`放送の終わり（${jst(it.airEnd)}）が始まり（${jst(it.start)}）より前です。日をまたぐ番組は翌日の日付にしてください`);
     else if (app && it.airEnd && it.start && !isDay(it.airEnd) && ms(it.airEnd) - ms(it.start) > 12 * 3600e3) A("放送時間が12時間より長くなっています");
+    if (app && !it.airEnd && ["tv", "radio"].includes(it.media) && ms(it.start) > now) A("放送の終わり（airEnd）がありません。番組ページで確認できれば入れてください");
     if (!app && it.resultAt && it.end && msEnd(it.resultAt) < ms(it.end)) A(`当落（${jst(it.resultAt)}）が締め切り（${jst(it.end)}）より前です`);
     if (last(it) > now + 400 * DAY) A(`1年以上先の日付です（${jst(it.end || it.start)}）。年の間違いではないですか`);
     const d = app && it.start && String(it.id).match(/^app-(\d{4})(\d{2})(\d{2})-/);
