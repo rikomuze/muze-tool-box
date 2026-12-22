@@ -993,7 +993,16 @@ function digest(air,due){
  add(other,n=>n+"は今日が締切だよ。");
  const terrestrial=air.filter(a=>channel(a)==="地上波");
  add(terrestrial,n=>"今日は地上波の"+n+"に出演！",true);
- add(air.filter(a=>!terrestrial.includes(a)),n=>"今日は"+n+(terrestrial.length?"もあるよ。":"があるよ。"));
+ const extra=air.filter(a=>!terrestrial.includes(a));
+ const satellite=extra.filter(a=>["BS","CS"].includes(channel(a)));
+ const main=extra.filter(a=>!satellite.includes(a));
+ const compact=main.filter(a=>channel(a)==="配信").length>=2||main.length>=3;
+ if(compact&&satellite.length){
+  add(main,n=>"今日は"+n+(terrestrial.length?"もあるよ。":"があるよ。"));
+  lines.push({text:"ほかにもBS・CS放送があるよ。",strong:false});
+ }else{
+  add(extra,n=>"今日は"+n+(terrestrial.length?"もあるよ。":"があるよ。"));
+ }
  return lines
 }
 function renderShows(){
