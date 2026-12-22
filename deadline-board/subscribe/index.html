@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Montserrat:wght@500;600;700&display=swap">
 <style>
-/* 流れ：はじめてのガイド（初回だけ）→ 1 カレンダー → 2 メンバー → 3 放送の種類（出演だけ）→ 登録。1画面で決めることは1つ
+/* 流れ：はじめてのガイド（初回だけ）→ 1 カレンダー → 2 メンバー → 3 放送の種類（出演だけ）→ 内容の確認 → 登録のしかた（このあと開く画面の見本）。1画面で決めることは1つ
    文言：何をすると何が起きるかを「です・ます」の文で書く（例：登録後、予定は自動で更新されます）。
    操作は「〜を選んでください」「〜をタップ」。名詞だけで止めた説明や、話しかける口調（〜してね）は使わない
    ガイドは白い画面と「使い方ガイド」、登録はベージュの画面と「カレンダー登録」「STEP」で区別する */
@@ -107,6 +107,15 @@ ol{margin:0;padding-left:1.4em;font-size:15px}
 .notes{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
 .notes li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
 .notes b{display:block;font-size:17px;line-height:1.45;margin-bottom:2px}
+/* このあと開くiPhoneの画面の見本 */
+.ios{width:100%;max-width:330px;margin:14px auto 0;border:3px solid var(--pencil);border-bottom:0;border-radius:26px 26px 0 0;padding:16px 16px 26px;background:#f2f2f7;color:#111;font-family:-apple-system,"Hiragino Sans","Zen Kaku Gothic New",sans-serif;-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent)}
+.ios h2{font-size:16px;text-align:center;margin:0 0 14px}
+.ios small{display:block;font-size:13px;font-weight:700;color:#6d6d72;margin:0 0 4px 10px}
+.ios .f{background:#fff;border-radius:22px;padding:11px 16px;font-size:14px;white-space:nowrap;overflow:hidden;direction:rtl;text-align:left}
+.ios .q{background:#fff;border-radius:22px;padding:11px;text-align:center;font-size:16px;font-weight:700;margin-top:10px;outline:4px solid var(--berry);outline-offset:3px}
+.ios .n{font-size:13px;margin:4px 0 0 10px}.ios .up{text-align:center;font-size:15px;font-weight:700;color:#a8445f;margin:10px 0 0}
+.todo{list-style:none;counter-reset:n;margin:16px 0 0;padding:0}.todo li{counter-increment:n;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;font-size:17px;font-weight:700;line-height:1.4}
+.todo li::before{content:counter(n);width:28px;height:28px;display:grid;place-items:center;background:var(--pencil);color:#fff;font:700 14px var(--f-num)}
 .dots{display:flex;justify-content:center;gap:8px;margin-bottom:14px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--pencil)}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--pencil);color:#fff;padding:12px 18px;font-size:15px}
 @media (min-width:700px){.wrap{min-height:min(100svh,760px)}}
@@ -143,7 +152,7 @@ const HOST="muze-calendar.logical-bear-ishi.workers.dev",PAGE="https://rikomuze.
 const NAME={apply:"応募・チケット",onair:"出演",watch:"見逃し配信"},COLOR={apply:"--berry",onair:"--lav",watch:"--mint"};
 const KIND_EX={GROUND:"日本テレビ・TBSなど",BS:"WOWOWなど",CS:"MTV・エムオン!など",RADIO:"FM・AM・radiko",STREAM:"YouTube・FOD・MUZEUM"};
 /* 登録までの順番。1つ目は共通 */
-const FLOW={apply:["type","add"],watch:["type","who","add"],onair:["type","who","kind","add"]};
+const FLOW={apply:["type","add","how"],watch:["type","who","add","how"],onair:["type","who","kind","add","how"]};
 const $=id=>document.getElementById(id),view=$("view"),calm=matchMedia("(prefers-reduced-motion:reduce)");
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const btn=(c,x,f)=>{const b=el("button",c,x);b.type="button";b.onclick=f;return b};
@@ -154,6 +163,7 @@ let who=read("muze-calendar:oshi",MEMBERS),kind=read("muze-calendar:kind",Object
 let seen=false;try{seen=!!(localStorage.getItem("muze-calendar:guide-v2"))}catch(e){}
 const ua=navigator.userAgent;
 let os=/iP(hone|ad|od)|Macintosh/.test(ua)?"apple":/Android/.test(ua)?"android":"pc";
+const iphone=/iP(hone|ad|od)/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
 let now={v:seen?"type":"guide1",k:"",n:0},data=null,timer;
 
 const sel=()=>normalize([...who,...kind],now.k);
@@ -215,12 +225,20 @@ const VIEW={
     const out=[H("この内容で登録しますか？"),d];
     if(list.length){const ul=el("ul","next");list.slice(0,2).forEach(e=>{const li=el("li");li.append(el("span","d",fmt(e)),el("span",null,e.title));ul.append(li)});out.push(el("h2",null,`これからの予定（${list.length}件）`),ul)}
     else if(data)out.push(P("今のところ、当てはまる予定はありません。新しい予定が決まると、カレンダーに表示されます。"));
-    const reg=(x,h,blank)=>{const a=link("btn",x,h);if(blank){a.target="_blank";a.rel="noopener"}a.addEventListener("click",()=>setTimeout(()=>{if(now.v==="add")go("done")},900));return a};
-    const other=btn("txt","登録できないときは",()=>go("device"));
-    if(os==="apple")out.push(end(P("「照会カレンダーを追加」の画面が開きます。URLは変えずに「検索」をタップし、次の画面で追加してください。"),reg("カレンダーに登録",calUrl()),other));
-    else if(os==="pc")out.push(end(P("確認画面が開いたら、「追加」をクリックしてください。スマホのGoogleカレンダーにも表示されます。"),reg("Googleカレンダーに登録","https://calendar.google.com/calendar/r?cid="+encodeURIComponent(calUrl()),true),other));
-    else out.push(end(P("Androidでは、パソコンからの登録が必要です。パソコンでこのページを開いて登録すると、スマホのGoogleカレンダーにも表示されます。"),btn("btn","ページのURLをコピー",()=>copy(PAGE)),other));
+    out.push(end(btn("btn","次へ",after)));
     return out;
+  },
+  /* 登録のしかた。端末ごとに、このあと開く画面で何を押すかだけを見せる */
+  how(){
+    const reg=(x,h,blank)=>{const a=link("btn",x,h);if(blank){a.target="_blank";a.rel="noopener"}a.addEventListener("click",()=>setTimeout(()=>{if(now.v==="how")go("done")},900));return a};
+    const other=btn("txt","登録できないときは",()=>go("device")),todo=(...x)=>{const o=el("ol","todo");x.forEach(t=>o.append(el("li",null,t)));return o};
+    if(os==="android")return[H("パソコンで登録してください"),P("Androidのスマホからは登録できません。"),todo("パソコンでこのページを開く","同じ内容を選んで登録する","スマホのGoogleカレンダーで確認する"),end(btn("btn","ページのURLをコピー",()=>copy(PAGE)),other)];
+    if(os==="pc")return[H("次の画面で「追加」を","クリックしてください"),P("登録すると、スマホのGoogleカレンダーにも表示されます。"),end(reg("Googleカレンダーを開く","https://calendar.google.com/calendar/r?cid="+encodeURIComponent(calUrl()),true),other)];
+    if(!iphone)return[H("次の画面で「照会」を","クリックしてください"),P("Macのカレンダーアプリが開きます。URLは変えないでください。"),end(reg("カレンダーアプリを開く",calUrl()),other)];
+    const m=el("div","ios");m.setAttribute("role","img");m.setAttribute("aria-label","このあと開くiPhoneの画面の見本。入力済みのURLの下にある「検索」をタップします");
+    const f=el("div","f");f.append(el("bdi",null,HOST+pathOf(now.k,sel())));
+    m.append(el("h2",null,"照会カレンダーを追加"),el("small",null,"照会URL"),f,el("p","n","入力済みです。変えないでください"),el("div","q","検索"),el("p","up","↑ ここをタップ"));
+    return[H("次の画面で「検索」を","タップしてください"),m,end(P("「検索」のあとに開く画面でカレンダーを追加すると、登録できます。"),reg("カレンダーアプリを開く",calUrl()),other)];
   },
   done:()=>[H("カレンダーアプリを","確認してください"),P(`「${nameOfFeed(now.k,sel())}」というカレンダーが追加されていれば、登録は完了です。予定が表示されるまで、時間がかかる場合があります。`),
     end(btn("btn","ほかの予定も登録する",()=>go("type")),btn("txt","登録できないときは",()=>go("device")))],
@@ -230,7 +248,7 @@ const VIEW={
     const box=(h,t,...x)=>{const d=el("section","case");d.append(el("h2",null,h),P(t),...x);return d};
     return[H("登録できないときは"),
       box("XやLINEから開いている場合","SafariやChromeで開き直すと、登録できる場合があります。",btn("btn line","ページのURLをコピー",()=>copy(PAGE))),
-      box("ほかの端末で登録する場合","お使いの端末を選ぶと、登録方法が切り替わります。",s,btn("btn line","登録方法を見る",()=>go("add"))),
+      box("ほかの端末で登録する場合","お使いの端末を選ぶと、登録方法が切り替わります。",s,btn("btn line","登録方法を見る",()=>go("how"))),
       box("URLを入力して登録する場合","カレンダーアプリの「照会」や「URLで追加」に貼り付けてください。",btn("btn line","カレンダーのURLをコピー",()=>copy(httpUrl())))];
   },
   help:()=>[H("ヘルプ"),$("helpT").content.cloneNode(true),end(btn("btn line","使い方ガイドを見る",()=>go("guide1")))]
@@ -242,7 +260,7 @@ function render(dir){
   document.documentElement.style.setProperty("--c",k&&v!=="type"?`var(${COLOR[k]})`:"var(--pencil)");
   view.replaceChildren(...VIEW[v]());
   st.hidden=i<0;
-  if(i>=0){st.querySelector("b").textContent="STEP"+(i+1);st.setAttribute("aria-label",v==="type"?"ステップ1":`ステップ${i+1}、全${flow.length}ステップ`);const n=v==="type"?4:flow.length;st.querySelector("div").replaceChildren(...Array.from({length:n},(_,q)=>el("i",q<=i?"on":"")))}
+  if(i>=0){st.querySelector("b").textContent="STEP"+(i+1);st.setAttribute("aria-label",v==="type"?"ステップ1":`ステップ${i+1}、全${flow.length}ステップ`);const n=v==="type"?5:flow.length;st.querySelector("div").replaceChildren(...Array.from({length:n},(_,q)=>el("i",q<=i?"on":"")))}
   $("home").hidden=now.n>0;$("backB").hidden=!now.n;$("skipB").hidden=!g||v==="guide4";$("helpB").hidden=g||v==="help";
   document.documentElement.classList.toggle("guide-on",g);$("mode").textContent=g?"使い方ガイド":v==="help"?"":"カレンダー登録";
   if(dir){scrollTo(0,0);view.querySelector("h1").focus({preventScroll:true});
