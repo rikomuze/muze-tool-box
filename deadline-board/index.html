@@ -344,7 +344,13 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
 .channel{font-size:11px;display:inline-flex;align-items:center;gap:3px;font-weight:700;color:#326c62;white-space:nowrap}
 .channel[data-kind="地上波"]{color:#a73857}.channel[data-kind="ラジオ"]{color:#735199}.channel[data-kind="CS"]{color:#275e99}.channel[data-kind="BS"]{color:#845020}
 .cal{box-shadow:none}.cal-head{border:0}.cal-head .today-b{border:none;color:var(--berryInk);font-size:14px}
-.cal .day{min-height:42px}.day.hasDue:after{content:"";width:14px;height:2px;background:var(--berryInk)}.cal .day.sel .dn{background:var(--berryInk);box-shadow:none}
+.cal .day{min-height:46px}.cal .day.sel .dn{background:var(--berryInk);box-shadow:none}
+.cal-markers{display:flex;justify-content:center;gap:4px;height:3px}
+.cal-mark{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--berryInk)}
+.cal-mark.air{background:#307564}.cal .legend .cal-mark{flex:none}
+.cal-air-row{background:var(--paper);border-radius:8px;padding:10px 8px!important;border:1px solid var(--line)!important;grid-template-columns:50px minmax(0,1fr) auto 8px}
+.cal-air-row .tm b{color:#307564}
+@media(max-width:350px){.cal-air-row{grid-template-columns:44px minmax(0,1fr) 8px}.cal-air-row .channel{grid-column:2!important;grid-row:2!important}.cal-air-row .chev{grid-column:3!important;grid-row:1/3!important}}
 #timeline{min-width:0;max-width:100%}.gDates{display:block;margin:18px 0 5px}.gNote{font-size:12px;color:var(--faded);margin:0 0 12px}
 .scrollGrid{overflow:auto;max-height:68vh;--title:clamp(114px,36vw,176px);overscroll-behavior-x:contain}
 .gRow{display:grid;grid-template-columns:var(--title) repeat(var(--days),minmax(24px,1fr));min-width:calc(var(--title) + var(--days)*24px);width:100%;text-align:left;border:0;background:var(--desk);padding:0;font:inherit;color:var(--pencil);border-bottom:1px solid #e8ded7;--fill:#f3c4cf;--cap:#b73960}
@@ -445,7 +451,8 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
           <button class="today-b" id="todayBtn" type="button">今日</button>
           <button class="nav" id="nextM" type="button" aria-label="次の月">›</button>
         </div>
-                <div class="grid" id="calGrid"></div>
+        <div class="legend" aria-label="カレンダーの凡例"><span><i class="cal-mark" aria-hidden="true"></i>締切・当落</span><span><i class="cal-mark air" aria-hidden="true"></i>出演</span></div>
+        <div class="grid" id="calGrid"></div>
       </div>
       <div class="daylist" id="dayList"></div>
     </div>
@@ -867,6 +874,10 @@ function renderCal(all){
     if(!isNaN(ts(it.end)))add(dayKey(ts(it.end)),{it,kind:"end",ms:ts(it.end),cls});
     if(isLot(it)&&it.resultAt&&!isNaN(ts(it.resultAt))&&(i.ph==="go"||i.sub==="lost"||i.sub==="fin"))add(dayKey(ts(it.resultAt)),{it,kind:"result",ms:ts(it.resultAt),cls:(i.ph==="done"?"d-off":"d-wait")+" d-result"});
   });
+  appearances.forEach(a=>{
+    const ms=ts(a.start);
+    if(Number.isFinite(ms))add(dayKey(ms),{it:a,kind:"air",ms});
+  });
   for(const a of map.values())a.sort((x,y)=>x.ms-y.ms);
   const t=$("calTitle");t.textContent=`${calY}.${calM}`;t.append(el("small",null,"月"));
   const g=$("calGrid");g.textContent="";
@@ -878,15 +889,28 @@ function renderCal(all){
     const b=el("button","day");b.type="button";
     if(j.m!==calM)b.classList.add("out");if(j.wi===0)b.classList.add("sun");if(j.wi===6)b.classList.add("sat");
     if(k===todayK)b.classList.add("today");if(k===selDay)b.classList.add("sel");
-    b.setAttribute("aria-label",`${j.m}月${j.d}日 ${evs.length?evs.length+"件":"なし"}`);
-    b.append(el("span","dn",String(j.d)));if(evs.length)b.classList.add("hasDue");
+    const airCount=evs.filter(e=>e.kind==="air").length,dueCount=evs.length-airCount;
+    b.setAttribute("aria-label",`${j.m}月${j.d}日 ${evs.length?`締切・当落 ${dueCount}件、出演 ${airCount}件`:"予定なし"}`);
+    b.append(el("span","dn",String(j.d)));
+    const markers=el("span","cal-markers");markers.setAttribute("aria-hidden","true");
+    if(dueCount)markers.append(el("i","cal-mark"));
+    if(airCount)markers.append(el("i","cal-mark air"));
+    b.append(markers);
     b.onclick=()=>{selDay=k;render()};g.append(b);
   }
   const dl=$("dayList");dl.textContent="";const sj=jst(ts(selDay));
   dl.append(el("h3",null,`${sj.m}/${sj.d}（${sj.w}）${selDay===todayK?" 今日":""}`));
   const evs=map.get(selDay)||[];
   if(!evs.length)dl.append(el("div","empty","この日はなにもないよ"));
-  evs.forEach(e=>dl.append(card(e.it,e.kind)));
+  evs.forEach(e=>dl.append(e.kind==="air"?calendarAirRow(e.it):card(e.it,e.kind)));
+  if(loaded&&!gotAir)dl.append(el("p","src","出演情報を読み込めませんでした。再読み込みしてください。"));
+}
+function calendarAirRow(a){
+  const b=el("button","arow cal-air-row");b.type="button";
+  b.setAttribute("aria-label","出演 "+(a.short||a.title)+" の詳細");
+  const tm=el("span","tm");tm.append(el("small",null,"出演"),el("b",null,isD(a.start)?"未定":hm(ts(a.start))));
+  const tx=el("span","tx");tx.append(el("b",null,a.short||a.title),el("span",null,a.station||""));
+  b.append(tm,tx,badge(a),el("span","chev","›"));b.onclick=()=>openApp(a);return b;
 }
 
 /* chrome */
