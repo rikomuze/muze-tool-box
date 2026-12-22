@@ -159,7 +159,19 @@ if(!mode||document.querySelector('meta[name="muze-local-preview"]'))return;
 const tools=mode==="all"?Object.keys(slots):[mode];
 const active=new Set(),timers={},again=new Set();
 const ready=()=>!document.hidden&&!document.querySelector("dialog[open],.modal:not([hidden]),iframe,#editDecor[aria-pressed='true']")&&!document.activeElement?.matches("input,textarea,select,[contenteditable=true]");
+const notes=Object.create(null);
+if(mode==="all"){
+ window.MuzeRecords.statusFor=t=>notes[t]||"";
+ window.MuzeRecords.refresh=refresh;
+ window.addEventListener("muze-record-saved",e=>{
+  const t=e.detail;if(tools.includes(t))try{if(link(t))status(t,"端末に保存・同期待ち")}catch{}
+ });
+ window.addEventListener("storage",e=>{
+  for(const t of tools)if(!e.key||e.key===config(t)||e.key===slots[t])status(t,"");
+ });
+}
 function status(t,msg){
+ notes[t]=msg;
  document.querySelectorAll('[data-sync-note="'+t+'"]').forEach(el=>el.textContent=msg);
 }
 async function run(t){
@@ -172,15 +184,19 @@ async function run(t){
  }
  active.add(t);
  try{
-  const s=link(t);if(!s)return;
+  const s=link(t);if(!s){if(mode==="all")status(t,"端末のみ");return}
+   if(mode==="all")status(t,"確認中…");
   const p=await inspect(t,s.key);
   if(!p.base||["empty","conflict"].includes(p.action)){status(t,"記録の比較が必要です");return}
-  if(p.action==="receive"&&!ready())return;
+  if(p.action==="receive"&&!ready()){
+    if(mode==="all"){status(t,"編集中のため保留");timers[t]=setTimeout(()=>run(t),8000)}
+    return;
+   }
   if(p.action!=="same"&&await apply(p,p.action,true,()=>ready()||p.action==="send"&&sending())){
    if(mode==="town"){location.reload();return}
    window.dispatchEvent(new StorageEvent("storage",{key:slots[t],newValue:get(slots[t]),storageArea:localStorage}));
   }
-  status(t,"同期済み");
+  status(t,mode==="all"?"同期済み "+new Date().toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}):"同期済み");
  }catch(e){status(t,"同期を再確認してください")}
  finally{active.delete(t);if(again.delete(t))schedule(t)}
 }
