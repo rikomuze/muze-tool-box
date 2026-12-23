@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T19:54:34.000Z",
+  "updatedAt": "2026-12-23T04:30:23.201Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1198,9 +1198,9 @@
       "media": "stream",
       "station": "MAZZEL公式YouTube",
       "start": "2026-12-23T17:50:00+09:00",
-      "url": "https://www.youtube.com/@MAZZEL_official",
+      "url": "https://www.youtube.com/watch?v=bgBp9_f85zs",
       "note": "17:50頃から、熊本公演の一部をYouTubeで生配信。",
-      "source": "MAZZEL公式YouTube「まぜべやクリスマスパーティー2026」"
+      "source": "MAZZEL公式YouTube（当該配信）"
     },
     {
       "id": "app-20261223-mimi-jisyushitsu-kairyu",
