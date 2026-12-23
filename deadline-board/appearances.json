@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T04:30:23.201Z",
+  "updatedAt": "2026-12-23T13:20:19.797Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1329,6 +1329,16 @@
       "url": "https://aosho-movie.jp/news/?p=310",
       "note": "Netflix・U-NEXT・Huluで見放題配信開始。",
       "source": "映画『アオショー！』公式X"
+    },
+    {
+      "id": "app-20261224-round12-dance-performance",
+      "short": "Round12 ダンスパフォーマンス動画",
+      "title": "MAZZEL「Round12」ダンスパフォーマンス動画 YouTubeプレミア公開",
+      "media": "stream",
+      "station": "MAZZEL公式YouTube",
+      "start": "2026-12-24T21:00:00+09:00",
+      "url": "https://youtu.be/V1GT8pbx2eE",
+      "source": "MAZZEL公式X"
     }
   ]
 }
