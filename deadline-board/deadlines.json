@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T21:44:11.677Z",
+  "updatedAt": "2026-12-23T06:06:01.962Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -893,6 +893,18 @@
       "url": "https://tver.jp/episodes/epul6ds9io",
       "note": "12/22(火)深夜放送。",
       "source": "TVer当該回ページ"
+    },
+    {
+      "id": "therapy-game-20261223-tver",
+      "short": "セラピーゲーム TVer配信（NAOYA）",
+      "title": "ドラマ「セラピーゲーム」（NAOYA）TVer期間限定配信期限",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "start": "2026-12-23",
+      "end": "2027-01-31",
+      "url": "https://tver.jp/series/sryxepp8li",
+      "source": "ドラマ＆舞台公式X・TVer"
     }
   ]
 }
