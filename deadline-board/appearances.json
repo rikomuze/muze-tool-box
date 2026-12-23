@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:20:19.797Z",
+  "updatedAt": "2026-12-23T22:20:32.505Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1168,15 +1168,14 @@
     },
     {
       "id": "app-20261228-ntv-music-award-2026",
-      "short": "今年イチバン聴いた歌（MAZZEL／SP：RAN・SEITO・RYUKI・TAKUTO）",
-      "title": "日テレ系「発表！今年イチバン聴いた歌 ～年間ミュージックアワード2026～」（MAZZEL／SP：RAN・SEITO・RYUKI・TAKUTO）",
+      "short": "今年イチバン聴いた歌 18時台（MAZZEL）",
+      "title": "日テレ系「発表！今年イチバン聴いた歌 ～年間ミュージックアワード2026～」18時台（MAZZEL）",
       "media": "tv",
       "station": "日本テレビ系",
-      "start": "2026-12-28T17:30:00+09:00",
-      "airEnd": "2026-12-28T22:54:00+09:00",
+      "start": "2026-12-28T18:00:00+09:00",
       "url": "https://www.ntv.co.jp/music-award/",
-      "note": "番組放送は17:30〜22:54。\nマイケル・ジャクソンSPではRAN・SEITO・RYUKI・TAKUTOがTravis Japan、BE:FIRSTの選抜メンバーと共演。",
-      "source": "日本テレビ 番組公式"
+      "note": "MAZZELの出演は18時台。番組放送は17:30〜22:54。",
+      "source": "日本テレビ 番組公式タイムテーブル"
     },
     {
       "id": "app-20270103-premier-melodix-sp-2027",
@@ -1339,6 +1338,18 @@
       "start": "2026-12-24T21:00:00+09:00",
       "url": "https://youtu.be/V1GT8pbx2eE",
       "source": "MAZZEL公式X"
+    },
+    {
+      "id": "app-20261228-ntv-music-award-2026-mj-sp",
+      "short": "今年イチバン聴いた歌 19時台 マイケル・ジャクソンSP（RAN・SEITO・RYUKI・TAKUTO）",
+      "title": "日テレ系「今年イチバン聴いた歌2026」マイケル・ジャクソンSPステージ（RAN・SEITO・RYUKI・TAKUTO）",
+      "media": "tv",
+      "station": "日本テレビ系",
+      "start": "2026-12-28T19:00:00+09:00",
+      "url": "https://www.ntv.co.jp/music-award/",
+      "note": "19時台の特別企画。Travis Japan・BE:FIRSTの選抜メンバーと共演。\n19時台に3組のオールラインナップも予定。\n番組全体は17:30〜22:54。",
+      "source": "日本テレビ 番組公式・マイナビニュース",
+      "officialUrl": "https://www.ntv.co.jp/music-award/"
     }
   ]
 }
