@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T04:01:12.087Z",
+  "updatedAt": "2026-12-24T08:52:38.714Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -919,6 +919,30 @@
       "officialUrl": "https://mazzel.tokyo/news/5835/",
       "note": "7,700円（税込）。数量限定・完売次第終了。1人3点まで。\n2027年3月下旬発送予定。",
       "source": "MAZZEL公式"
+    },
+    {
+      "id": "muzeum-radio-20261223-archive",
+      "short": "MUZEUM館内放送 アーカイブ（NAOYA・RAN）",
+      "title": "12/23 熊本 MUZEUM館内放送（NAOYA・RAN）アーカイブ配信期限",
+      "flow": "listen",
+      "category": "stream",
+      "tag": "MUZEUM",
+      "addedAt": "2026-12-24T17:51:52+09:00",
+      "end": "2026-12-30T23:59:00+09:00",
+      "note": "MUZEUM会員限定。",
+      "source": "MUZEUM公式アーカイブ案内"
+    },
+    {
+      "id": "muzeum-seito-birthday-20261223-archive",
+      "short": "SEITO BIRTHDAY アーカイブ（SEITO・RYUKI）",
+      "title": "12/23 MUZEUM SEITO BIRTHDAY 生配信（SEITO・RYUKI）アーカイブ配信期限",
+      "flow": "watch",
+      "category": "stream",
+      "tag": "MUZEUM",
+      "addedAt": "2026-12-24T17:51:52+09:00",
+      "end": "2026-12-30T23:59:00+09:00",
+      "note": "MUZEUM会員限定。",
+      "source": "MUZEUM公式アーカイブ案内"
     }
   ]
 }
