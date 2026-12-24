@@ -56,7 +56,6 @@ p{margin:0 0 12px}.s{font-size:14px;color:var(--sub)}
 .r{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}.r b,.r span:last-child{font-family:var(--num);font-weight:600;white-space:nowrap}.r i{font-style:normal;color:var(--sub);margin-left:6px}
 .r.t{border:0;border-top:2.5px solid var(--ink);margin-top:-1px;padding-bottom:0;align-items:baseline;font-weight:700}.r.t b{font-size:33px;font-weight:800;line-height:1.2}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;margin-bottom:10px}.seg button{border:0;background:none;min-height:50px;font-weight:700;font-size:15px;padding:4px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
-.sp{display:flex;justify-content:space-between;align-items:center;gap:12px}.sp strong{font:800 25px/1.2 var(--num)}.sp small{display:block;font-size:13px;color:var(--sub)}
 .note{background:#fff;border-left:5px solid var(--n,#e27a94);padding:12px 14px;margin:0 0 12px;font-size:15px}
 .go{display:flex;justify-content:space-between;text-align:left;align-items:center}
 dialog{border:2.5px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;padding:0;width:min(100%,560px);max-width:none;max-height:86dvh;margin:auto auto 0;color:inherit;background:#fff}
@@ -93,11 +92,13 @@ const BOX = [
 const $ = i => document.getElementById(i), yen = n => "¥" + n.toLocaleString("ja-JP");
 const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const B = (c, x, f) => { const b = E("button", c, x); b.type = "button"; b.onclick = f; return b; };
-let S = { q: {}, split: false, w: 1 }, view = "pick";
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.q) { BOX.forEach(b => S.q[b.id] = Math.min(MAX, Math.max(0, s.q[b.id] | 0))); S.split = !!s.split; S.w = Math.min(20, Math.max(1, s.w | 0)); } } catch (e) {}
+let S = { q: {}, split: false }, view = "pick";
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.q) { BOX.forEach(b => S.q[b.id] = Math.min(MAX, Math.max(0, s.q[b.id] | 0))); S.split = !!s.split; } } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const chosen = () => BOX.filter(b => S.q[b.id] > 0);
 function sum() { const l = chosen(), n = l.reduce((a, b) => a + S.q[b.id], 0), goods = l.reduce((a, b) => a + b.p * S.q[b.id], 0), orders = !l.length ? 0 : S.split ? l.length : 1; return { l, n, goods, orders, ship: orders * SHIP, all: goods + orders * SHIP }; }
+/* 届くカード類の枚数 */
+const cards = t => ["フォトカード", "ポストカード", "ステッカー"].map((n, i) => [n, t.l.reduce((a, b) => a + b.card[i] * S.q[b.id], 0)]).filter(x => x[1]);
 /* 今が、販売の前・期間中・終わったあとのどれか */
 const phase = b => { const t = Date.now(); return t < Date.parse(START) ? 0 : t <= Date.parse(b.end) ? 1 : 2; };
 const period = b => phase(b) === 2 ? b.after : phase(b) === 1 ? `${b.until}まで販売中` : `12/26(土) 12:00〜${b.until}`;
@@ -131,8 +132,7 @@ function result() {
   if (t.l.length > 1) { o.push(E("h2", null, "注文のしかた")); const g = E("div", "seg"); [["まとめて注文", false], ["グループごとに注文", true]].forEach(([n, v]) => { const b = B("", n, () => { S.split = v; save(); draw(); }); b.setAttribute("aria-pressed", S.split === v); g.append(b); }); o.push(g, E("p", "s", S.split ? `送料が${t.orders}回分かかります。まとめるより${yen((t.orders - 1) * SHIP)}高くなります。` : "送料は、1回の注文につき770円です。")); }
   const mz = t.l.find(b => b.id === "mz"); if (mz && phase(mz) < 2) o.push(E("p", "note", "MAZZELだけ数量限定で、締め切りも12/31(木)と早めです。"));
   o.push(E("p", "note", "すぐ届くほかのグッズと一緒に注文すると、全部が3月下旬以降の発送になります。"));
-  o.push(E("h2", null, "届くカード類")); const k = E("div", "rc"); [["フォトカード", 0], ["ポストカード", 1], ["ステッカー", 2]].forEach(([n, i]) => { const c = t.l.reduce((a, b) => a + b.card[i] * S.q[b.id], 0); if (!c) return; const r = E("div", "r"); r.append(E("span", null, n), E("b", null, c + "枚")); k.append(r); }); k.lastChild.style.border = 0; k.style.paddingBottom = "6px"; o.push(k);
-  o.push(E("h2", null, "友だちと分けるとき")); const sp = E("div", "rc sp"), l = E("div"); l.append(E("small", null, S.w > 1 ? `${S.w}人で分けると、1人あたり` : "分ける人数を選んでください")); if (S.w > 1) { l.append(E("strong", null, yen(Math.ceil(t.all / S.w)))); if (t.all % S.w) l.append(E("small", null, "1円未満は切り上げています")); } sp.style.padding = "14px 16px"; sp.append(l, step(S.w, 20, v => { S.w = v; save(); draw(); }, "人数", 1)); o.push(sp);
+  o.push(E("h2", null, "届くカード類")); const k = E("div", "rc"); cards(t).forEach(([n, c]) => { const r = E("div", "r"); r.append(E("span", null, n), E("b", null, c + "枚")); k.append(r); }); k.lastChild.style.border = 0; k.style.paddingBottom = "6px"; o.push(k);
   o.push(B("main", "画像にする", image), E("h2", null, "公式の販売ページ")); t.l.forEach(b => { const a = E("a", "sec go"); a.href = SHOP + b.url; a.target = "_blank"; a.rel = "noopener"; a.append(E("span", null, b.n), E("span", "s", phase(b) === 2 ? "期間は終わりました" : b.until + "まで")); o.push(a); });
   const f = E("footer"); f.append(E("p", "s", "非公式ファンメイドです。BMSG公式とは関係ありません。")); o.push(f); return o;
 }
@@ -140,13 +140,15 @@ function result() {
 async function image(e) {
   const btn = e.currentTarget; btn.disabled = true; btn.textContent = "作っています…"; await new Promise(r => setTimeout(r, 30));
   await Promise.race([new Promise(r => setTimeout(r, 1500)), Promise.all([document.fonts.load('800 60px Montserrat', "¥1"), document.fonts.load('700 40px "Zen Kaku Gothic New"', "合計送料")]).catch(() => {})]);
-  const t = sum(), W = 1080, H = 454 + t.l.length * 104 + (S.w > 1 ? 88 : 14), c = E("canvas"), x = c.getContext("2d"), I = "#1b1a24", J = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif', N = "Montserrat," + J; c.width = W; c.height = H;
+  const t = sum(), W = 1080, K = cards(t), H = 668 + t.l.length * 104, c = E("canvas"), x = c.getContext("2d"), I = "#1b1a24", J = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif', N = "Montserrat," + J; c.width = W; c.height = H;
   const T = (s, a, y, f, al = "left", col = I) => { x.font = f; x.textAlign = al; x.fillStyle = col; x.fillText(s, a, y); };
   x.fillStyle = "#f1ebe1"; x.fillRect(0, 0, W, H); T("Moment Box 2027", 60, 112, `800 62px ${N}`); T("買うものメモ", W - 60, 110, `700 34px ${J}`, "right", "#676270");
   x.fillStyle = I; x.fillRect(66, 158, W - 120, H - 236); x.fillStyle = "#fff"; x.fillRect(56, 148, W - 120, H - 236); x.strokeStyle = I; x.lineWidth = 5; x.strokeRect(56, 148, W - 120, H - 236);
   let y = 148; t.l.forEach(b => { x.fillStyle = b.c; x.fillRect(59, y + 3, 26, 101); T(b.n, 116, y + 68, `800 42px ${N}`); T("×" + S.q[b.id], 560, y + 67, `600 38px ${N}`, "center", "#676270"); T(yen(b.p * S.q[b.id]), W - 100, y + 68, `600 42px ${N}`, "right"); y += 104; x.fillStyle = "#ddd5c8"; x.fillRect(59, y, W - 126, 2); });
   T(`送料（${t.orders}回分）`, 116, y + 64, `700 34px ${J}`); T(yen(t.ship), W - 100, y + 64, `600 38px ${N}`, "right"); y += 100; x.fillStyle = I; x.fillRect(56, y, W - 120, 5);
-  T("合計", 116, y + 94, `700 42px ${J}`); T(yen(t.all), W - 100, y + 102, `800 78px ${N}`, "right"); y += 130; if (S.w > 1) T(`${S.w}人で分けると、1人 ${yen(Math.ceil(t.all / S.w))}`, W - 100, y + 40, `700 36px ${J}`, "right");
+  T("合計", 116, y + 94, `700 42px ${J}`); T(yen(t.all), W - 100, y + 102, `800 78px ${N}`, "right"); y += 140;
+  x.fillStyle = "#f1ebe1"; x.fillRect(59, y, W - 126, 189); x.fillStyle = I; x.fillRect(56, y, W - 120, 3); T("届くカード類", 116, y + 52, `700 28px ${J}`, "left", "#676270");
+  K.forEach(([n, c], i) => { const w = (W - 216) / K.length, a = 116 + w * i; T(n, a, y + 100, `700 28px ${J}`); T(String(c), a, y + 156, `800 52px ${N}`); const m = x.measureText(String(c)).width; T("枚", a + m + 8, y + 155, `700 28px ${J}`); });
   T("非公式ファンメイド・価格は2026年12月24日に確認", W - 60, H - 28, `500 25px ${J}`, "right", "#676270");
   const u = c.toDataURL("image/png"), d = $("dlg"), h = E("div", "dh"), body = E("div", "db"), f = E("div", "df"), im = E("img", "out"); d.style.setProperty("--c", "#fff"); im.src = u; im.alt = "買うものと合計金額の画像"; h.append(E("b", null, "画像ができました")); body.append(im, E("p", "s", "画像を長押しすると保存できます。"));
   let file; try { file = new File([await new Promise(r => c.toBlob(r, "image/png"))], "moment_box_2027.png", { type: "image/png" }); } catch (e) {}
