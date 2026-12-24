@@ -96,7 +96,7 @@ let S = { q: {}, split: false }, view = "pick";
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.q) { BOX.forEach(b => S.q[b.id] = Math.min(MAX, Math.max(0, s.q[b.id] | 0))); S.split = !!s.split; } } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const chosen = () => BOX.filter(b => S.q[b.id] > 0);
-function sum() { const l = chosen(), n = l.reduce((a, b) => a + S.q[b.id], 0), goods = l.reduce((a, b) => a + b.p * S.q[b.id], 0), orders = !l.length ? 0 : S.split ? l.length : 1; return { l, n, goods, orders, ship: orders * SHIP, all: goods + orders * SHIP }; }
+function sum() { const l = chosen(), n = l.reduce((a, b) => a + S.q[b.id], 0), goods = l.reduce((a, b) => a + b.p * S.q[b.id], 0), can = l.length > 1 && l[0].id === "mz", orders = !l.length ? 0 : S.split && can ? 2 : 1; return { l, n, goods, can, orders, ship: orders * SHIP, all: goods + orders * SHIP }; }
 /* 届くカード類の枚数 */
 const cards = t => ["フォトカード", "ポストカード", "ステッカー"].map((n, i) => [n, t.l.reduce((a, b) => a + b.card[i] * S.q[b.id], 0)]).filter(x => x[1]);
 /* 今が、販売の前・期間中・終わったあとのどれか */
@@ -129,7 +129,7 @@ function result() {
   const t = sum(), o = [E("h1", null, "合計はこちらです")], rc = E("div", "rc"), row = (a, b, c = "") => { const r = E("div", "r " + c), l = E("span"); l.append(...[].concat(a)); r.append(l, E("b", null, b)); rc.append(r); };
   t.l.forEach(b => row([b.n, E("i", null, "×" + S.q[b.id])], yen(b.p * S.q[b.id])));
   row(["送料", E("i", null, t.orders > 1 ? `${t.orders}回分` : "1回分")], yen(t.ship)); row("合計", yen(t.all), "t"); o.push(rc);
-  if (t.l.length > 1) { o.push(E("h2", null, "注文のしかた")); const g = E("div", "seg"); [["まとめて注文", false], ["グループごとに注文", true]].forEach(([n, v]) => { const b = B("", n, () => { S.split = v; save(); draw(); }); b.setAttribute("aria-pressed", S.split === v); g.append(b); }); o.push(g, E("p", "s", S.split ? `送料が${t.orders}回分かかります。まとめるより${yen((t.orders - 1) * SHIP)}高くなります。` : "送料は、1回の注文につき770円です。")); }
+  if (t.can) { o.push(E("h2", null, "注文のしかた")); const g = E("div", "seg"); [["まとめて注文", false], ["MAZZELだけ先に注文", true]].forEach(([n, v]) => { const b = B("", n, () => { S.split = v; save(); draw(); }); b.setAttribute("aria-pressed", S.split === v); g.append(b); }); o.push(g, E("p", "s", S.split ? `送料が2回分かかるので、まとめるより${yen(SHIP)}高くなります。` : "送料は、1回の注文につき770円です。")); if (S.split) { const a = t.l[0].p * S.q.mz + SHIP, k = E("div", "rc"); [["1回目　MAZZEL", a], ["2回目　" + (t.l.length > 2 ? "ほかのグループ" : t.l[1].n), t.all - a]].forEach(([n, v]) => { const r = E("div", "r"); r.append(E("span", null, n), E("b", null, yen(v))); k.append(r); }); k.lastChild.style.border = 0; k.style.paddingBottom = "6px"; o.push(k); } }
   const mz = t.l.find(b => b.id === "mz"); if (mz && phase(mz) < 2) o.push(E("p", "note", "MAZZELだけ数量限定で、締め切りも12/31(木)と早めです。"));
   o.push(E("p", "note", "すぐ届くほかのグッズと一緒に注文すると、全部が3月下旬以降の発送になります。"));
   o.push(E("h2", null, "届くカード類")); const k = E("div", "rc"); cards(t).forEach(([n, c]) => { const r = E("div", "r"); r.append(E("span", null, n), E("b", null, c + "枚")); k.append(r); }); k.lastChild.style.border = 0; k.style.paddingBottom = "6px"; o.push(k);
