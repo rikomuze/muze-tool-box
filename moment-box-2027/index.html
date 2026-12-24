@@ -44,8 +44,8 @@ h2{font-size:18px;margin:30px 0 10px}
 p{margin:0 0 12px}.s{font-size:14px;color:var(--sub)}
 .box{display:grid;grid-template-columns:1fr auto;gap:2px 12px;background:#fff;border:2.5px solid var(--ink);border-radius:8px;padding:14px 14px 12px 24px;margin:0 6px 18px 0;position:relative;box-shadow:6px 6px 0 var(--c);overflow:visible}
 .box:before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;background:var(--c);border-right:2.5px solid var(--ink);border-radius:5px 0 0 5px}
-.box .hd{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px}.box h3{font:800 21px/1.3 var(--num);margin:0}.box .p{font:600 21px/1.3 var(--num);text-align:right}
-.box .d{grid-column:1/-1;font-size:14px;color:var(--sub);margin-bottom:8px}.box .d b{color:var(--ink)}
+.box .hd{grid-column:1/-1;display:grid;grid-template-columns:76px minmax(0,1fr) auto;column-gap:12px;align-content:center;margin-bottom:6px}.pic{grid-row:1/3;width:76px;height:76px;padding:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--c)}.pic img{display:block;width:100%;height:100%}.box h3{font:800 21px/1.3 var(--num);margin:0}.box .p{font:600 21px/1.3 var(--num);text-align:right}
+.box .d{grid-column:2/-1;font-size:14px;line-height:1.5;color:var(--sub)}.box .d b{color:var(--ink);display:block}
 .more{justify-self:start;align-self:center;background:none;border:0;border-bottom:1.5px solid var(--ink);padding:9px 0 3px;font-size:14px;font-weight:700}
 .st{display:flex;align-items:center}.st button{width:46px;height:46px;border:2px solid var(--ink);background:#fff;border-radius:8px;font:600 24px/1 var(--num);padding:0}.st button:disabled{opacity:.28;cursor:default}.st output{width:44px;text-align:center;font:800 22px/1 var(--num)}
 .st .on{background:var(--ink);color:#fff}
@@ -61,7 +61,7 @@ p{margin:0 0 12px}.s{font-size:14px;color:var(--sub)}
 .go{display:flex;justify-content:space-between;text-align:left;align-items:center}
 dialog{border:2.5px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;padding:0;width:min(100%,560px);max-width:none;max-height:86dvh;margin:auto auto 0;color:inherit;background:#fff}
 dialog[open]{display:flex;flex-direction:column;animation:up .24s var(--out)}dialog::backdrop{background:rgba(27,26,36,.5)}@keyframes up{from{transform:translateY(36px);opacity:0}}
-.dh{background:var(--c);border-bottom:2.5px solid var(--ink);padding:16px 18px}.dh b{font:800 21px/1.3 var(--num);display:block}.db{padding:4px 18px 12px;overflow:auto;overscroll-behavior:contain}.db ul{list-style:none;margin:0;padding:0}.db li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:10px 0}.db li span{color:var(--sub);font-size:14px;text-align:right}.db p{margin:14px 0 0}.df{padding:10px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.df *{margin:0}
+.dh{background:var(--c);border-bottom:2.5px solid var(--ink);padding:16px 18px}.dh b{font:800 21px/1.3 var(--num);display:block}.db{padding:4px 18px 12px;overflow:auto;overscroll-behavior:contain}.db ul{list-style:none;margin:0;padding:0}.db li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:10px 0}.db li span{color:var(--sub);font-size:14px;text-align:right}.db p{margin:14px 0 0}.all4{display:block;margin:14px 0 4px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.all4 img{display:block;width:100%;height:auto}.df{padding:10px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.df *{margin:0}
 .out{display:block;width:100%;border:1px solid var(--line);margin:12px 0}
 .view{animation:in .24s var(--out)}@keyframes in{from{opacity:0;transform:translateX(var(--x,0))}}
 footer{border-top:1px solid #cfc6b7;margin-top:28px;padding-top:14px}
@@ -80,15 +80,15 @@ footer{border-top:1px solid #cfc6b7;margin-top:28px;padding-top:14px}
    送料は1回の注文につき770円。MAZZELは公式の告知に「数量限定」、ほかの3つは「受注販売」とある */
 const SHIP = 770, MAX = 3, START = "2026-12-26T12:00:00+09:00", KEY = "muze_moment_box_2027_v1", SHOP = "https://bmsg.shop/products/";
 const BOX = [
-  { id: "mz", n: "MAZZEL", p: 7700, c: "#cbe57c", end: "2026-12-31T23:59:59+09:00", until: "12/31(木) 23:59", kind: "数量限定", after: "販売期間は終わりました。", url: "mazzel-moment-box-2027", theme: "レトロなゲームセンター",
+  { id: "mz", img: [1000, 1217], n: "MAZZEL", p: 7700, c: "#cbe57c", end: "2026-12-31T23:59:59+09:00", until: "12/31(木) 23:59", kind: "数量限定", after: "販売期間は終わりました。", url: "mazzel-moment-box-2027", theme: "レトロなゲームセンター",
     warn: "数量限定なので、期間の途中で売り切れることがあります。",
     in: [["フォトカード", "8枚"], ["ポストカード", "8枚"], ["ステッカー", "8枚"], ["フォトブック", "B5・40ページ"], ["ポスター", "B4"], ["デスクカレンダー", "2027年4月始まり"], ["ダイアリー", "B6・2027年4月始まり"], ["ウォーターリングゲーム", "1個"], ["パッケージ", ""]], card: [8, 8, 8] },
-  { id: "bf", n: "BE:FIRST", p: 7500, c: "#9fc6f2", end: "2027-01-04T23:59:59+09:00", until: "1/4(月) 23:59", kind: "受注販売", after: "受注期間は終わりました。予定数が残っていれば買えます。", url: "be-first-moment-box-2027", theme: "とある日常",
+  { id: "bf", img: [1152, 572], n: "BE:FIRST", p: 7500, c: "#9fc6f2", end: "2027-01-04T23:59:59+09:00", until: "1/4(月) 23:59", kind: "受注販売", after: "受注期間は終わりました。予定数が残っていれば買えます。", url: "be-first-moment-box-2027", theme: "とある日常",
     in: [["フォトカード", "6枚"], ["ポストカード", "6枚"], ["ステッカー", "20枚"], ["フォトブック", "B5・40ページ"], ["ポスター", "514×364mm"], ["デスクカレンダー", "2027年4月始まり"], ["ダイアリー", "B6・2027年4月始まり"], ["パッケージ（缶ケース）", ""]], card: [6, 6, 20] },
-  { id: "sg", n: "STARGLOW", p: 7700, c: "#ffd45e", end: "2027-01-04T23:59:59+09:00", until: "1/4(月) 23:59", kind: "受注販売", after: "受注期間は終わりました。予定数が残っていれば買えます。", url: "starglow-moment-box-2027", theme: "In the Bloom of Youth",
+  { id: "sg", img: [318, 284], n: "STARGLOW", p: 7700, c: "#ffd45e", end: "2027-01-04T23:59:59+09:00", until: "1/4(月) 23:59", kind: "受注販売", after: "受注期間は終わりました。予定数が残っていれば買えます。", url: "starglow-moment-box-2027", theme: "In the Bloom of Youth",
     in: [["フォトカード", "5枚"], ["ポストカード", "8枚"], ["フォトブック", "B5・40ページ"], ["ポスター", "B4"], ["デスクカレンダー", "2027年4月始まり"], ["ダイアリー", "日付を自分で書くタイプ"], ["マスキングテープ", "2個"], ["ミニパズル", "150ピース"], ["パッケージ", ""]], card: [5, 8, 0] },
-  { id: "ha", n: "HANA", p: 8700, c: "#f7a8bd", end: "2027-01-04T23:59:59+09:00", until: "1/4(月) 23:59", kind: "受注販売", after: "受注期間は終わりました。まだ買えるかは、公式ページで確認してください。", url: "hana-moment-box-2027", theme: "",
-    in: [["フォトカード", "7枚"], ["ポストカード", "7枚"], ["フォトブック", "40ページ"], ["ポスター", ""], ["デスクカレンダー", "2027年4月始まり"], ["ダイアリー", "2027年4月始まり"], ["すごろくセット", "駒7種・チップ120枚・サイコロ"], ["パッケージ", ""]], card: [7, 7, 0] }
+  { id: "ha", img: [996, 488], n: "HANA", p: 8700, c: "#f7a8bd", end: "2027-01-04T23:59:59+09:00", until: "1/4(月) 23:59", kind: "受注販売", after: "受注期間は終わりました。まだ買えるかは、公式ページで確認してください。", url: "hana-moment-box-2027", theme: "IKKA DANRAN（一花団欒）",
+    in: [["フォトカード", "7枚"], ["ポストカード", "7枚"], ["フォトブック", "B5・40ページ"], ["ポスター", "B4"], ["デスクカレンダー", "2027年4月始まり"], ["ダイアリー", "B6・2027年4月始まり"], ["すごろくセット", "アクリルの駒7種・チップ120枚・サイコロ"], ["パッケージ", ""]], card: [7, 7, 0] }
 ];
 const $ = i => document.getElementById(i), yen = n => "¥" + n.toLocaleString("ja-JP");
 const E = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -110,19 +110,19 @@ function detail(b) {
   const d = $("dlg"), h = E("div", "dh"), body = E("div", "db"), u = E("ul"), f = E("div", "df"); d.style.setProperty("--c", b.c);
   h.append(E("b", null, b.n)); if (b.theme) h.append(E("span", null, "テーマ：" + b.theme));
   b.in.forEach(([n, x]) => { const li = E("li"); li.append(E("b", null, n), E("span", null, x)); u.append(li); });
-  if (b.warn) body.append(E("p", null, b.warn)); body.append(u); body.append(E("p", "s", "2027年3月下旬から順番に発送される予定です。"));
+  const a = E("a", "all4"), im = E("img"); a.href = im.src = `images/${b.id}.webp`; a.target = "_blank"; im.alt = b.n + "の中身を全部ならべた公式の画像"; [im.width, im.height] = b.img; a.append(im); body.append(a); if (b.img[0] > 600) body.append(E("p", "s", "画像を押すと、大きく見られます。")); else a.removeAttribute("href"); if (b.warn) body.append(E("p", null, b.warn)); body.append(u); body.append(E("p", "s", "2027年3月下旬から順番に発送される予定です。"));
   f.append(B("main", "閉じる", () => d.close())); d.replaceChildren(h, body, f); d.showModal(); body.scrollTop = 0;
 }
 function pick() {
   const o = [E("h1")]; o[0].append(E("span", null, "Moment Box 2027"), "いくらになる？"); o.push(E("p", null, "買う数を入れると、送料を入れた合計が出ます。1人3点まで買えます。"));
   BOX.forEach(b => {
     const x = E("section", "box"), d = E("div", "d"); x.style.setProperty("--c", b.c); d.append(E("b", null, b.kind), " " + period(b));
-    const hd = E("div", "hd"); hd.append(E("h3", null, b.n), E("div", "p", yen(b.p))); x.append(hd, d, B("more", "中身を見る", () => detail(b)), step(S.q[b.id] || 0, MAX, v => { S.q[b.id] = v; save(); draw(b.id); }, b.n)); x.id = "b-" + b.id; o.push(x);
+    const hd = E("div", "hd"); const pic = B("pic", null, () => detail(b)), im = E("img"); im.src = `images/${b.id}-s.webp`; im.alt = ""; im.width = im.height = 76; pic.setAttribute("aria-label", b.n + "の中身を見る"); pic.append(im); hd.append(pic, E("h3", null, b.n), E("div", "p", yen(b.p)), d); x.append(hd, B("more", "中身を見る", () => detail(b)), step(S.q[b.id] || 0, MAX, v => { S.q[b.id] = v; save(); draw(b.id); }, b.n)); x.id = "b-" + b.id; o.push(x);
   });
   const every = BOX.every(b => S.q[b.id] === 1), none = !chosen().length;
   if (!every) o.push(B("sec all", "4つとも1つずつにする", () => { BOX.forEach(b => S.q[b.id] = 1); save(); draw(); }));
   if (!none) o.push(B("sec all", "全部0に戻す", () => { S.q = {}; save(); draw(); }));
-  const f = E("footer"); f.append(E("p", "s", "価格と中身は、2026年12月24日に公式の販売ページで確認しました。変わることもあるので、買う前に公式ページを見てください。"), E("p", "s", "非公式ファンメイドです。BMSG公式とは関係ありません。")); o.push(f); return o;
+  const f = E("footer"); f.append(E("p", "s", "価格と中身は、2026年12月24日に公式の販売ページで確認しました。変わることもあるので、買う前に公式ページを見てください。"), E("p", "s", "商品の画像はBMSG公式のものです。このページは非公式ファンメイドで、BMSG公式とは関係ありません。")); o.push(f); return o;
 }
 function result() {
   const t = sum(), o = [E("h1", null, "合計はこちらです")], rc = E("div", "rc"), row = (a, b, c = "") => { const r = E("div", "r " + c), l = E("span"); l.append(...[].concat(a)); r.append(l, E("b", null, b)); rc.append(r); };
