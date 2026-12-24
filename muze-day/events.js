@@ -2,7 +2,7 @@
    kind: "LIVE"（ファンミ・単独）| "OTHER"（フェスなど、その他のイベント）
    official: 公式の時間（開場・開演）。今後は自動取得にしたい。
    終わった公演は自動でかくれる。時間や会場は必ず公式サイトでも確認すること。
-   最終更新: 2026-12-18 */
+   最終更新: 2026-12-24 */
 window.MUZE_DAY_EVENTS = (function () {
   var FM = "MAZZEL 2nd Fan Meeting -Play at the MUZEUM Vol.2-";
   function fm(id, date, city, venue, open, start, part) {
@@ -21,6 +21,15 @@ window.MUZE_DAY_EVENTS = (function () {
       venue: "お台場 BMSG FES 特設会場",
       official: [{ label: "開場", time: "13:00" }, { label: "開演", time: "15:00" }],
       note: note || ""
+    };
+  }
+  /* 開場・開演は未発表（2026-12-24 時点）。発表されたら official に入れる。id は変えない */
+  function dome(id, date, city, day, venue) {
+    return {
+      id: "dome27-" + id, date: date, kind: "LIVE", tag: "DOME TOUR",
+      name: "DOME TOUR 2027 " + city + " " + day,
+      title: "FINAL MISSION: MAZZEL DOME TOUR 2027 " + city + " " + day,
+      venue: venue, official: [], source: "https://mazzel.tokyo/tour/final_mission"
     };
   }
   return [
@@ -109,7 +118,13 @@ window.MUZE_DAY_EVENTS = (function () {
       name: "JAPAN JAM 2027 DAY1", title: "JAPAN JAM 2027 DAY1",
       venue: "千葉市蘇我スポーツ公園", official: [{ label: "開場（予定）", time: "09:00" }, { label: "開演（予定）", time: "11:30" }],
       note: "MAZZEL出演日。", source: "https://mazzel.tokyo/live/5818/"
-    }
+    },
+    dome("nagoya-1", "2027-05-04", "愛知", "DAY1", "バンテリンドーム ナゴヤ"),
+    dome("nagoya-2", "2027-05-05", "愛知", "DAY2", "バンテリンドーム ナゴヤ"),
+    dome("tokyo-1", "2027-05-19", "東京", "DAY1", "東京ドーム"),
+    dome("tokyo-2", "2027-05-20", "東京", "DAY2", "東京ドーム"),
+    dome("osaka-1", "2027-06-05", "大阪", "DAY1", "京セラドーム大阪"),
+    dome("osaka-2", "2027-06-06", "大阪", "DAY2", "京セラドーム大阪")
   ];
 })();
 
@@ -135,7 +150,8 @@ window.MUZE_EVENT_GROUPS = [
   { label: "マイナビ TGC 2027 S/S", ids: "tgc2027ss-", match: "TGC.*2027|東京ガールズコレクション.*2027" },
   { label: "CENTRAL27", ids: "central27-", match: "CENTRAL\\s*27|セントラルフェス" },
   { label: "ぴあふぇす in OKINAWA 2027", ids: "piafes-okinawa-2027", match: "ぴあふぇす.*OKINAWA" },
-  { label: "JAPAN JAM 2027", ids: "japanjam27-", match: "JAPAN\\s*JAM|ジャパン\\s*ジャム" }
+  { label: "JAPAN JAM 2027", ids: "japanjam27-", match: "JAPAN\\s*JAM|ジャパン\\s*ジャム" },
+  { label: "MAZZEL DOME TOUR 2027", ids: "dome27-", match: "DOME\\s*TOUR|FINAL\\s*MISSION|ドームツアー" }
 ].map(function (g) {
   var dates = (window.MUZE_DAY_EVENTS || []).filter(function (e) { return e.id.indexOf(g.ids) === 0; }).map(function (e) { return e.date; }).sort();
   g.lastDate = dates[dates.length - 1] || "";
