@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:06:01.962Z",
+  "updatedAt": "2026-12-24T04:01:12.087Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -905,6 +905,20 @@
       "end": "2027-01-31",
       "url": "https://tver.jp/series/sryxepp8li",
       "source": "ドラマ＆舞台公式X・TVer"
+    },
+    {
+      "id": "mazzel-moment-box-2027-sale",
+      "short": "MAZZEL Moment Box 2027 購入",
+      "title": "MAZZEL Moment Box 2027 数量限定販売",
+      "category": "goods",
+      "flow": "buy",
+      "tag": "BMSG SHOP",
+      "start": "2026-12-26T12:00:00+09:00",
+      "end": "2026-12-31T23:59:00+09:00",
+      "url": "https://bmsg.shop/",
+      "officialUrl": "https://mazzel.tokyo/news/5835/",
+      "note": "7,700円（税込）。数量限定・完売次第終了。1人3点まで。\n2027年3月下旬発送予定。",
+      "source": "MAZZEL公式"
     }
   ]
 }
