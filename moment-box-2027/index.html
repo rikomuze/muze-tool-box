@@ -117,7 +117,7 @@ function pick() {
   const o = [E("h1")]; o[0].append(E("span", null, "Moment Box 2027"), "いくらになる？"); o.push(E("p", null, "買う数を入れると、送料を入れた合計が出ます。1人3点まで買えます。"));
   BOX.forEach(b => {
     const x = E("section", "box"), d = E("div", "d"); x.style.setProperty("--c", b.c); d.append(E("b", null, b.kind), " " + period(b));
-    const hd = E("div", "hd"); const pic = B("pic", null, () => detail(b)), im = E("img"); im.src = `images/${b.id}-s.webp`; im.alt = ""; im.width = im.height = 76; pic.setAttribute("aria-label", b.n + "の中身を見る"); pic.append(im); hd.append(pic, E("h3", null, b.n), E("div", "p", yen(b.p)), d); x.append(hd, B("more", "中身を見る", () => detail(b)), step(S.q[b.id] || 0, MAX, v => { S.q[b.id] = v; save(); draw(b.id); }, b.n)); x.id = "b-" + b.id; o.push(x);
+    const hd = E("div", "hd"); const pic = B("pic", null, () => detail(b)), im = E("img"); im.src = `images/${b.id}-s.webp?v=2`; im.alt = ""; im.width = im.height = 76; pic.setAttribute("aria-label", b.n + "の中身を見る"); pic.append(im); hd.append(pic, E("h3", null, b.n), E("div", "p", yen(b.p)), d); x.append(hd, B("more", "中身を見る", () => detail(b)), step(S.q[b.id] || 0, MAX, v => { S.q[b.id] = v; save(); draw(b.id); }, b.n)); x.id = "b-" + b.id; o.push(x);
   });
   const every = BOX.every(b => S.q[b.id] === 1), none = !chosen().length;
   if (!every) o.push(B("sec all", "4つとも1つずつにする", () => { BOX.forEach(b => S.q[b.id] = 1); save(); draw(); }));
