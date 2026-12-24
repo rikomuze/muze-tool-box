@@ -126,7 +126,7 @@ function pick() {
   const f = E("footer"); f.append(E("p", "s", "価格と中身は、2026年12月24日に公式の販売ページで確認しました。変わることもあるので、買う前に公式ページを見てください。"), E("p", "s", "商品の画像はBMSG公式のものです。このページは非公式ファンメイドで、BMSG公式とは関係ありません。")); o.push(f); return o;
 }
 function result() {
-  const t = sum(), o = [E("h1", null, "合計はこちらです")], rc = E("div", "rc"), row = (a, b, c = "") => { const r = E("div", "r " + c), l = E("span"); l.append(...[].concat(a)); r.append(l, E("b", null, b)); rc.append(r); };
+  const t = sum(), o = [E("h1", null, "合計")], rc = E("div", "rc"), row = (a, b, c = "") => { const r = E("div", "r " + c), l = E("span"); l.append(...[].concat(a)); r.append(l, E("b", null, b)); rc.append(r); };
   t.l.forEach(b => row([b.n, E("i", null, "×" + S.q[b.id])], yen(b.p * S.q[b.id])));
   row(["送料", E("i", null, t.orders > 1 ? `${t.orders}回分` : "1回分")], yen(t.ship)); row("合計", yen(t.all), "t"); o.push(rc);
   if (t.can) { o.push(E("h2", null, "注文のしかた")); const g = E("div", "seg"); [["まとめて注文", false], ["MAZZELだけ先に注文", true]].forEach(([n, v]) => { const b = B("", n, () => { S.split = v; save(); draw(); }); b.setAttribute("aria-pressed", S.split === v); g.append(b); }); o.push(g, E("p", "s", S.split ? `送料が2回分かかるので、まとめるより${yen(SHIP)}高くなります。` : "送料は、1回の注文につき770円です。")); if (S.split) { const a = t.l[0].p * S.q.mz + SHIP, k = E("div", "rc"); [["1回目　MAZZEL", a], ["2回目　" + (t.l.length > 2 ? "ほかのグループ" : t.l[1].n), t.all - a]].forEach(([n, v]) => { const r = E("div", "r"); r.append(E("span", null, n), E("b", null, yen(v))); k.append(r); }); k.lastChild.style.border = 0; k.style.paddingBottom = "6px"; o.push(k); } }
