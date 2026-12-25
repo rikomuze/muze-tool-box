@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:52:38.714Z",
+  "updatedAt": "2026-12-25T14:01:55.778Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -514,7 +514,8 @@
       "note": "MUZEUM会員対象。\n年間パスをお持ちの方も、パーク入場券付きライブチケットが必要です。",
       "source": "USJ公式・MUZEUM先行案内",
       "url": "https://www.usj.co.jp/web/ja/jp/events/students/spring-2027/live",
-      "saleGroup": "uniharu2027-mazzel"
+      "saleGroup": "uniharu2027-mazzel",
+      "officialUrl": "https://service.bwithu.app/"
     },
     {
       "id": "uniharu2027-mazzel-lotike-pre-request-1",
@@ -915,7 +916,7 @@
       "tag": "BMSG SHOP",
       "start": "2026-12-26T12:00:00+09:00",
       "end": "2026-12-31T23:59:00+09:00",
-      "url": "https://bmsg.shop/",
+      "url": "https://bmsg.shop/products/mazzel-moment-box-2027",
       "officialUrl": "https://mazzel.tokyo/news/5835/",
       "note": "7,700円（税込）。数量限定・完売次第終了。1人3点まで。\n2027年3月下旬発送予定。",
       "source": "MAZZEL公式"
@@ -943,6 +944,33 @@
       "end": "2026-12-30T23:59:00+09:00",
       "note": "MUZEUM会員限定。",
       "source": "MUZEUM公式アーカイブ案内"
+    },
+    {
+      "id": "muzeum-fanmeeting-panel-giveaway-20270104",
+      "short": "ファンミ 会場パネルプレゼント応募",
+      "title": "MUZEUM ファンミーティング会場展示パネル プレゼント応募締切",
+      "category": "event",
+      "flow": "entry",
+      "tag": "MUZEUM",
+      "addedAt": "2026-12-25",
+      "end": "2027-01-04T23:59:00+09:00",
+      "url": "https://service.bwithu.app/",
+      "note": "MUZEUM会員対象。1人1回。",
+      "resultNote": "賞品の発送をもって当選発表",
+      "source": "MUZEUM公式会員案内"
+    },
+    {
+      "id": "muzeum-checkin-reapply-20270131",
+      "short": "CHECK IN スタンプ再申請",
+      "title": "MUZEUM CHECK IN スタンプ再申請締切",
+      "category": "event",
+      "flow": "entry",
+      "tag": "MUZEUM",
+      "addedAt": "2026-12-25",
+      "end": "2027-01-31T23:59:00+09:00",
+      "url": "https://service.bwithu.app/",
+      "note": "2025年 Royal Straight Flush 大阪のオリックス劇場・大阪国際会議場（各2公演）のチェックイン再取得を申請済みの方が対象。",
+      "source": "B with U 公式案内"
     }
   ]
 }
