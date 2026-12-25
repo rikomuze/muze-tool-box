@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T09:09:11.606Z",
+  "updatedAt": "2026-12-25T14:02:04.031Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1385,6 +1385,16 @@
       "url": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/",
       "note": "11/23放送回の再放送。",
       "source": "NHK MUSIC公式X・radiko番組表"
+    },
+    {
+      "id": "app-20261225-touch-bmsgfes26",
+      "short": "Touch BMSG FES'26 ライブ映像（MAZZEL）",
+      "title": "MAZZEL / Touch -from BMSG FES'26- YouTube公開",
+      "media": "stream",
+      "station": "YouTube",
+      "start": "2026-12-25T11:00:00+09:00",
+      "url": "https://www.youtube.com/watch?v=HVLX7DK2z1c",
+      "source": "MAZZEL公式コンテンツカレンダー・YouTube"
     }
   ]
 }
