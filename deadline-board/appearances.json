@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T04:00:15.629Z",
+  "updatedAt": "2026-12-25T09:09:11.606Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1074,14 +1074,15 @@
     },
     {
       "id": "app-20261230-musicline-kouhaku",
-      "short": "ミュージックライン 紅白SP（MAZZEL）",
-      "title": "ミュージックライン 紅白スペシャル（DJ：譜久村聖・MAZZELほか）",
+      "short": "ミュージックライン 紅白SP（NAOYA・RAN）",
+      "title": "NHK-FM「ミュージックライン」紅白スペシャル（DJ：NAOYA・RAN／譜久村聖）",
       "media": "radio",
       "station": "NHK-FM",
       "start": "2026-12-30T21:15:00+09:00",
       "airEnd": "2026-12-30T23:15:00+09:00",
-      "url": "https://x.com/nhk_kouhaku/status/2131209865951695321",
-      "source": "NHK紅白歌合戦 公式X"
+      "url": "https://radiko.jp/mobile/events/14419983?play=auto",
+      "source": "NHK MUSIC・NHK紅白歌合戦公式X・radiko",
+      "xUrl": "https://x.com/nhk_kouhaku/status/2131209865951695321"
     },
     {
       "id": "app-20261220-mimi-jisyushitsu-kairyu",
@@ -1360,6 +1361,30 @@
       "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
       "note": "2026年10月12日の最終日メインステージ映像。プライム会員特典対象。",
       "source": "Amazon公式配信情報・Rolling Stone Japan"
+    },
+    {
+      "id": "app-20261230-musicline-rebroadcast",
+      "short": "ミュージックライン 再放送（TAKUTO・HAYATO）",
+      "title": "NHK-FM「ミュージックライン」再放送（DJ：TAKUTO・HAYATO／ゲスト：原因は自分にある。・小泉光咲・吉澤要人）",
+      "media": "radio",
+      "station": "NHK-FM",
+      "start": "2026-12-30T10:15:00+09:00",
+      "airEnd": "2026-12-30T11:00:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14419926?play=auto",
+      "note": "11/11放送回の再放送。",
+      "source": "NHK MUSIC公式X・radiko"
+    },
+    {
+      "id": "app-20261231-musicline-rebroadcast",
+      "short": "ミュージックライン 再放送（RYUKI・HAYATO）",
+      "title": "NHK-FM「ミュージックライン」再放送（DJ：RYUKI・HAYATO／ゲスト：BUDDiiS・SHOW・FUMIYA）",
+      "media": "radio",
+      "station": "NHK-FM",
+      "start": "2026-12-31T10:15:00+09:00",
+      "airEnd": "2026-12-31T11:00:00+09:00",
+      "url": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/",
+      "note": "11/23放送回の再放送。",
+      "source": "NHK MUSIC公式X・radiko番組表"
     }
   ]
 }
