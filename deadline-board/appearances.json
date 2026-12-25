@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T22:11:17.887Z",
+  "updatedAt": "2026-12-25T01:59:54.205Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1348,6 +1348,17 @@
       "note": "19時台の特別企画。Travis Japan・BE:FIRSTの選抜メンバーと共演。\n19時台に3組のオールラインナップも予定。\n番組全体は17:30〜22:54。",
       "source": "日本テレビ 番組公式・マイナビニュース",
       "officialUrl": "https://www.ntv.co.jp/music-award/"
+    },
+    {
+      "id": "app-20270115-bmsg-fes26-primevideo",
+      "short": "BMSG FES'26 Prime Video 配信開始（MAZZEL）",
+      "title": "Prime Video「BMSG FES'26」独占配信開始（MAZZEL）",
+      "media": "stream",
+      "station": "Prime Video",
+      "start": "2027-01-15",
+      "url": "https://www.aboutamazon.jp/news/entertainment/amazon-prime-video-new-content-january-2027",
+      "note": "2026年10月12日の最終日メインステージ映像。プライム会員特典対象。",
+      "source": "Amazon公式配信情報・Rolling Stone Japan"
     }
   ]
 }
