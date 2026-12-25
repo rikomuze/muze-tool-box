@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T14:02:04.031Z",
+  "updatedAt": "2026-12-25T14:06:52.509Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1395,6 +1395,61 @@
       "start": "2026-12-25T11:00:00+09:00",
       "url": "https://www.youtube.com/watch?v=HVLX7DK2z1c",
       "source": "MAZZEL公式コンテンツカレンダー・YouTube"
+    },
+    {
+      "id": "app-20261226-contents-calendar",
+      "short": "MAZZEL コンテンツ公開予定（詳細未発表）",
+      "title": "MAZZEL 年末年始コンテンツ公開予定",
+      "media": "stream",
+      "station": "公開先未発表",
+      "start": "2026-12-26T21:00:00+09:00",
+      "url": "https://x.com/mazzel_official/status/2134136149476282855",
+      "note": "内容・公開先は未発表。",
+      "source": "MAZZEL公式 CONTENTS CALENDAR"
+    },
+    {
+      "id": "app-20261227-contents-calendar",
+      "short": "MAZZEL コンテンツ公開予定（詳細未発表）",
+      "title": "MAZZEL 年末年始コンテンツ公開予定",
+      "media": "stream",
+      "station": "公開先未発表",
+      "start": "2026-12-27T21:00:00+09:00",
+      "url": "https://x.com/mazzel_official/status/2134136149476282855",
+      "note": "内容・公開先は未発表。",
+      "source": "MAZZEL公式 CONTENTS CALENDAR"
+    },
+    {
+      "id": "app-20261228-contents-calendar",
+      "short": "MAZZEL コンテンツ公開予定（詳細未発表）",
+      "title": "MAZZEL 年末年始コンテンツ公開予定",
+      "media": "stream",
+      "station": "公開先未発表",
+      "start": "2026-12-28T17:00:00+09:00",
+      "url": "https://x.com/mazzel_official/status/2134136149476282855",
+      "note": "内容・公開先は未発表。",
+      "source": "MAZZEL公式 CONTENTS CALENDAR"
+    },
+    {
+      "id": "app-20270101-contents-calendar",
+      "short": "MAZZEL コンテンツ公開予定（詳細未発表）",
+      "title": "MAZZEL 年末年始コンテンツ公開予定",
+      "media": "stream",
+      "station": "公開先未発表",
+      "start": "2027-01-01T21:00:00+09:00",
+      "url": "https://x.com/mazzel_official/status/2134136149476282855",
+      "note": "内容・公開先は未発表。",
+      "source": "MAZZEL公式 CONTENTS CALENDAR"
+    },
+    {
+      "id": "app-20270102-contents-calendar",
+      "short": "MAZZEL コンテンツ公開予定（詳細未発表）",
+      "title": "MAZZEL 年末年始コンテンツ公開予定",
+      "media": "stream",
+      "station": "公開先未発表",
+      "start": "2027-01-02T21:00:00+09:00",
+      "url": "https://x.com/mazzel_official/status/2134136149476282855",
+      "note": "内容・公開先は未発表。",
+      "source": "MAZZEL公式 CONTENTS CALENDAR"
     }
   ]
 }
