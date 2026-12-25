@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T01:59:54.205Z",
+  "updatedAt": "2026-12-25T04:00:15.629Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1266,9 +1266,10 @@
       "media": "stream",
       "station": "FOD",
       "start": "2026-12-25T12:00:00+09:00",
-      "url": "https://fod.fujitv.co.jp/title/71ch",
-      "note": "MAZZEL全員が出演。KAIRYU・RAN、RYUKI・EIKIのミッション。",
-      "source": "MAZZEL公式週間スケジュール・FOD公式"
+      "url": "https://fod.fujitv.co.jp/title/71ch/71ch110013/",
+      "note": "MAZZEL全員出演。KAIRYU・RAN（ビリヤード）、RYUKI・EIKI（ピックルボール）。\n視聴リンクは前編（41分）、番組の公式案内リンクは後編（52分）。",
+      "source": "FOD公式",
+      "officialUrl": "https://fod.fujitv.co.jp/title/71ch/71ch110014/"
     },
     {
       "id": "app-20261225-mtv-vmaj-behind-vol1",
