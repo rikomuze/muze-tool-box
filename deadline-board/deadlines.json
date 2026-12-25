@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T14:01:55.778Z",
+  "updatedAt": "2026-12-25T22:05:40.876Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -971,6 +971,40 @@
       "url": "https://service.bwithu.app/",
       "note": "2025年 Royal Straight Flush 大阪のオリックス劇場・大阪国際会議場（各2公演）のチェックイン再取得を申請済みの方が対象。",
       "source": "B with U 公式案内"
+    },
+    {
+      "id": "piafes-okinawa-2027-official-lottery",
+      "short": "ぴあふぇす沖縄 オフィシャル先行",
+      "title": "ぴあふぇす in OKINAWA 2027 ～琉球海音祭～ オフィシャル先行（抽選）",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "ぴあふぇす",
+      "start": "2026-12-25T18:00:00+09:00",
+      "end": "2027-01-18T23:59:00+09:00",
+      "resultAt": "2027-01-20T18:00:00+09:00",
+      "resultNote": "頃から順次",
+      "note": "MAZZEL出演は4/18(日) DAY2。",
+      "source": "ぴあふぇす公式・チケットぴあ",
+      "officialUrl": "https://piafes.com/okinawa/tickets/",
+      "saleGroup": "piafes-okinawa-2027-day2",
+      "url": "https://t.pia.jp/pia/ticketInformation.do?lotRlsCd=18620"
+    },
+    {
+      "id": "piafes-okinawa-2027-app-lottery",
+      "short": "ぴあふぇす沖縄 ぴあアプリ先行",
+      "title": "ぴあふぇす in OKINAWA 2027 ～琉球海音祭～ ぴあアプリ先行（抽選）",
+      "category": "ticket",
+      "flow": "lottery",
+      "tag": "ぴあふぇす",
+      "start": "2026-12-25T18:00:00+09:00",
+      "end": "2027-01-18T23:59:00+09:00",
+      "resultAt": "2027-01-20T18:00:00+09:00",
+      "resultNote": "頃（予定）",
+      "note": "MAZZEL出演は4/18(日) DAY2。\n「ぴあ」アプリ限定（チケットぴあアプリではありません）。",
+      "source": "ぴあ公式",
+      "officialUrl": "https://piafes.com/okinawa/tickets/",
+      "saleGroup": "piafes-okinawa-2027-day2",
+      "url": "https://lp.p.pia.jp/article/news/530412/index.html"
     }
   ]
 }
