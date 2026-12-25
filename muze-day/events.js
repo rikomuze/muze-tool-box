@@ -2,7 +2,7 @@
    kind: "LIVE"（ファンミ・単独）| "OTHER"（フェスなど、その他のイベント）
    official: 公式の時間（開場・開演）。今後は自動取得にしたい。
    終わった公演は自動でかくれる。時間や会場は必ず公式サイトでも確認すること。
-   最終更新: 2026-12-24 */
+   最終更新: 2026-12-25 */
 window.MUZE_DAY_EVENTS = (function () {
   var FM = "MAZZEL 2nd Fan Meeting -Play at the MUZEUM Vol.2-";
   function fm(id, date, city, venue, open, start, part) {
@@ -77,8 +77,8 @@ window.MUZE_DAY_EVENTS = (function () {
     {
       id: "cdj2627-1", date: "2026-12-26", kind: "OTHER", tag: "その他",
       name: "COUNTDOWN JAPAN 26/27 DAY1", title: "COUNTDOWN JAPAN 26/27 DAY1",
-      venue: "幕張メッセ国際展示場1〜11ホール・イベントホール", official: [],
-      note: "MAZZEL出演日"
+      venue: "幕張メッセ国際展示場1〜11ホール", official: [{ label: "開場", time: "09:30" }, { label: "開演", time: "12:00" }, { label: "MAZZEL出演", time: "15:20" }],
+      note: "MAZZELはGALAXY STAGEに出演。", source: "https://countdownjapan.jp/2627/timetable/"
     },
     {
       id: "fukuoka-music-fes27", date: "2027-01-30", kind: "OTHER", tag: "その他",
