@@ -979,31 +979,72 @@ function shortLabel(a){
  if(/^MUZEUM館内放送/.test(n))return "館内放送";
  return n.replace(/\s*(見逃し|アーカイブ|聴き逃し|（生配信）)$/,"")
 }
-function digest(air,due){
- const names=arr=>[...new Set(arr.map(shortLabel))].join("、");
- const lines=[],add=(arr,make,strong=false)=>{if(arr.length)lines.push({text:make(names(arr)),strong})};
- const apply=due.filter(a=>kindOf(a).c==="apply");
- const watch=due.filter(a=>["listen","watch"].includes(flowOf(a))&&vb(a)!==FLOW_DOWNLOAD&&vb(a)!==FLOW_PHOTO_SAVE);
- const other=due.filter(a=>!apply.includes(a)&&!watch.includes(a));
- // 先に締め切りをすべて案内し、それから出演。重要な種類はすべて太字。
- add(apply,n=>n+"は今日が応募締切だよ。",true);
- for(const kind of ["アーカイブ","見逃し","聴き逃し","視聴"]){
-  add(watch.filter(a=>kindOf(a).l===kind),n=>n+"の"+(kind==="視聴"?"視聴期限":kind)+"は今日までだよ。",true)
+// ひとことは予定一覧ではなく、今日の行動に役立つ案内。長い登録名を並べない。
+const briefLen=s=>Array.from(s).length;
+function briefName(a){
+ const s=shortLabel(a).replace(/^MAZZEL\s+(?=コンテンツ公開予定)/, "").replace(/\s*（(?:詳細未発表|再放送|初回|MAZZEL)）/g,"").trim();
+ if(/今年イチバン聴いた歌/.test(s))return "今年イチバン聴いた歌";
+ if(/プレミアMelodiX!/.test(s))return "プレミアMelodiX!";
+ if(/CDTV.*年越し/.test(s))return "CDTV年越し";
+ if(/JAPAN JAM.*入金/.test(s))return "JAPAN JAMの入金";
+ if(/MUZEUM館内放送|^館内放送/.test(s))return "館内放送";
+ return s;
+}
+function briefTime(a){
+ if(isD(a.start))return "";
+ const band=(a.short||"").match(/(?:^|\s)(\d{1,2})時台/);
+ return band?band[1]+"時台":hm(ts(a.start));
+}
+function briefDue(list,day){
+ const active=list.filter(a=>!a.endsOnSellout&&Number.isFinite(dueMs(a)));
+ if(!active.length)return null;
+ const priority=a=>kindOf(a).c==="apply"||flowOf(a)==="pay"?0:["watch","listen"].includes(flowOf(a))?1:2;
+ const a=active.slice().sort((x,y)=>priority(x)-priority(y)||dueMs(x)-dueMs(y))[0];
+ const k=kindOf(a),f=flowOf(a);
+ const kind=f==="pay"?"入金":k.c==="apply"?"応募":vb(a)===FLOW_PHOTO_SAVE?"写真保存":vb(a)===FLOW_DOWNLOAD?"ダウンロード":k.l==="アーカイブ"?"アーカイブ":k.c==="watch"?k.l:"購入";
+ let name=briefName(a);
+ if(!/応募|入金|支払|購入|受付|先行|一般発売|保存|DL|ダウンロード|視聴|配信|見逃し|聴き逃し|アーカイブ/.test(name))name+="の"+kind;
+ if(briefLen(name)>23){const tag=a.tag||"";name=tag&&briefLen(tag)<=12?tag+"の"+kind:kind;}
+ const time=isD(a.end)?day:day+hm(dueMs(a));
+ const rest=active.length>1?"（ほか"+(active.length-1)+"件）":"";
+ return {text:name+"は"+time+"まで！"+rest,strong:true};
+}
+function briefAir(list,day,now){
+ if(!list.length)return null;
+ const generic=a=>/コンテンツ公開予定/.test(nameOf(a))&&/未発表|未定/.test([nameOf(a),a.station,a.note].join(" "));
+ const priority=a=>channel(a)==="地上波"?0:generic(a)?3:["BS","CS"].includes(channel(a))?2:1;
+ const a=list.slice().sort((x,y)=>priority(x)-priority(y)||ts(x.start)-ts(y.start))[0];
+ const name=briefName(a),live=day==="今日"&&isLive(a,now);
+ let time=briefTime(a);
+ if(/時台$/.test(time)){
+  const bands=[...new Set(list.filter(x=>briefName(x)===name).map(briefTime).filter(t=>/^\d{1,2}時台$/.test(t)))].sort((x,y)=>parseInt(x)-parseInt(y));
+  if(bands.length>1&&bands.length<=3)time=bands.map(t=>parseInt(t)).join("・")+"時台";
  }
- add(other,n=>n+"は今日が締切だよ。");
- const terrestrial=air.filter(a=>channel(a)==="地上波");
- add(terrestrial,n=>"今日は地上波の"+n+"に出演！",true);
- const extra=air.filter(a=>!terrestrial.includes(a));
- const satellite=extra.filter(a=>["BS","CS"].includes(channel(a)));
- const main=extra.filter(a=>!satellite.includes(a));
- const compact=main.filter(a=>channel(a)==="配信").length>=2||main.length>=3;
- if(compact&&satellite.length){
-  add(main,n=>"今日は"+n+(terrestrial.length?"もあるよ。":"があるよ。"));
-  lines.push({text:"ほかにもBS・CS放送があるよ。",strong:false});
- }else{
-  add(extra,n=>"今日は"+n+(terrestrial.length?"もあるよ。":"があるよ。"));
+ const prefix=day==="明日"?"明日":live?"ただいま":"";
+ if(generic(a))return {text:(prefix+(time||(prefix?"":"今日")))+"にコンテンツ公開予定だよ。",strong:false};
+ const channelName=channel(a),broadcast=["地上波","BS","CS","ラジオ"].includes(channelName);
+ const label=briefLen(name)<=19?name:channelName==="配信"?"配信":channelName==="出演"?"出演予定":channelName+"の出演";
+ const when=live?"":time?time+"、":"";
+ const suffix=live?"放送中！":broadcast?"！":"があるよ。";
+ return {text:prefix+when+label+suffix,strong:channelName==="地上波"};
+}
+function digest(air,due,tomorrowAir,tomorrowDue,soonest,now,results){
+ const lines=[],add=line=>{if(line&&lines.length<2)lines.push(line)};
+ add(briefDue(due,"今日"));
+ if(results.length&&lines.length<2){
+  const r=results[0],name=briefName(r),time=hm(ts(r.resultAt));
+  add({text:(briefLen(name)<=18?name+"の":"")+"当落は"+time+"。確認してね。",strong:true});
  }
- return lines
+ add(briefAir(air,"今日",now));
+ if(lines.length<2)add(briefDue(tomorrowDue,"明日"));
+ if(lines.length<2)add(briefAir(tomorrowAir.filter(x=>channel(x)==="地上波"),"明日",now));
+ if(!lines.length){
+  if(soonest&&dueMs(soonest)<dayStart(now)+7*DAY&&!soonest.endsOnSellout){
+   const name=briefName(soonest),date=mdBoard(dueMs(soonest));
+   add({text:"次の締切は"+date+(briefLen(name)<=17?"、"+name:"")+"だよ。",strong:true});
+  }else add({text:"今日は急ぎの予定はないよ。",strong:false});
+ }
+ return lines;
 }
 function renderShows(){
   const sec=$("shows"),box=$("showsBox"),now=Date.now();
@@ -1040,9 +1081,15 @@ function renderSoon(all){
  const msg=el("div"),j=jst(now);
  if(portrait)b.append(portrait);
  msg.append(el("small",null,j.m+"月"+j.d+"日（"+j.w+"）"));
- const lines=digest(air,today);
- if(!gotDue||!gotAir)lines.push({text:"一部の予定を取得できませんでした",strong:false});
- if(!lines.length)lines.push({text:soonest?"次の締め切りは "+dueStamp(soonest)+"、"+nameOf(soonest)+" だよ。":"直近の予定はありません",strong:!!soonest});
+ const tomorrowAir=appearances.filter(a=>ts(a.start)>=next&&ts(a.start)<next+DAY);
+ const results=all.filter(a=>a._i.sub==="applied"&&ts(a.resultAt)>=start&&ts(a.resultAt)<next).sort(by("resultAt"));
+ const lines=digest(air,today,tomorrowAir,due.filter(a=>dueMs(a)>=next),soonest,now,results);
+ if(!gotDue||!gotAir){
+  if(!gotDue&&!gotAir)lines.splice(0,lines.length);
+  else if(lines[0]?.text==="今日は急ぎの予定はないよ。")lines.shift();
+  lines.splice(1);
+  lines.push({text:"一部の予定を取得できませんでした",strong:false});
+ }
  lines.forEach(line=>msg.append(el(line.strong?"b":"span",null,line.text)));b.append(msg);
  const rows=[...air.map(a=>({a,time:ts(a.start),show:true})),...due.map(a=>({a,time:dueMs(a)}))].sort((a,b)=>a.time-b.time);
  for(const tomorrow of [false,true]){
