@@ -327,6 +327,11 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
 .mine{margin:0 0 9px}.tab[aria-selected=true],.tab[aria-selected=true] .n{background:none;color:var(--berryInk)}.tab[aria-selected=true]{box-shadow:inset 0 -3px var(--berryInk)}.card:nth-child(n){border-top:1px solid #e7dfd7}.stub{border:none}
 #pick label,.opts label,#portrait button,.ranges button,#previews a{display:flex;align-items:center;min-height:44px;gap:6px}#pick input,.opts input{accent-color:#b73960;width:18px;height:18px}.opts,.ranges{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}.ranges button,#portrait button{background:none;border:1px solid #d8cfc8;border-radius:9px;padding:0 10px;justify-content:center;flex:1;color:inherit;font-weight:600}.ranges button[aria-pressed=true]{background:var(--pencil);color:white}
 #upload{max-width:100%;margin:10px 0;font-size:16px}#previews img{display:block;width:100%}#previews a{color:var(--berryInk)}#shareMsg{font-size:13px}#timeline canvas{width:100%;display:block;touch-action:manipulation}#timeline h2{margin-top:0}
+.gShareHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#timeline .gShareHead h2{margin:0;min-width:0}
+.gShareHead button{min-height:44px;flex-shrink:0;padding:6px 12px;border:1px solid var(--action);border-radius:9px;background:var(--paper);color:var(--action);font-size:13px;font-weight:650;cursor:pointer;touch-action:manipulation}
+.gShareHead button:disabled{opacity:.4;cursor:default}
+#shareSettings[hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){button:active{transform:scale(.97)}.toast span{animation:appear .2s ease-out}@keyframes appear{from{opacity:0;transform:translateY(5px)}}}
 #pick label,.opts label{flex-direction:row;justify-content:flex-start;color:var(--pencil);font-size:14px}.opts label{font-size:12px}.opts{padding-left:10px;border-left:3px solid #f6d2d5}
 #brief>div{min-width:0;overflow-wrap:anywhere}#brief img{flex-shrink:0}
@@ -1215,7 +1220,10 @@ function chartPages(list,start,end){
 function renderChart(all){
  const host=$("timeline"),start=dayStart(Date.now())+offsetDays*DAY,nav=el("div","ranges");
  const n=7,end=start+7*DAY;
- host.replaceChildren(el("h2",null,"締め切りガント"),nav);
+ const titleRow=el("div","gShareHead"),share=el("button",null,"ガントをシェア");
+ share.type="button";share.disabled=!gotDue;share.onclick=()=>openChartShare(start);
+ titleRow.append(el("h2",null,"締め切りガント"),share);
+ host.replaceChildren(titleRow,nav);
  for(const [label,k] of [["‹ 前の週",-7],["今日",0],["次の週 ›",7]]){
   const btn=el("button",null,label);btn.onclick=()=>{offsetDays=k?offsetDays+k:0;render()};nav.append(btn)
  }
@@ -1253,10 +1261,14 @@ function renderChart(all){
 
 }
 
-let files=[],urls=[],generation=0;
+let files=[],urls=[],generation=0,chartShareStart=null;
 function models(now){
  const start=dayStart(now),end=start+days(start)*DAY,out=[];
  const publicItems=catalog.filter(a=>!a.parentId);
+ if(chartShareStart!==null){
+  if(!gotDue)throw Error("共通の締め切りを取得できません。再読み込みしてください");
+  return chartPages(publicItems,chartShareStart,chartShareStart+7*DAY);
+ }
  for(const input of $("pick").querySelectorAll(":checked")){
   const k=+input.value,air=k===1||k===0&&$("shareApp").checked,due=k>1||k===0&&$("shareDue").checked;
   if(!air&&!due)throw Error("今日の出演か締め切りを選んでください");
@@ -1286,7 +1298,7 @@ async function paintShare(){
  document.querySelector(".opts").hidden=!$("pick").querySelector("input").checked;
  $("period").hidden=!$("pick").querySelector("input:not([value='0']):checked");
  try{
-  $("chosen").textContent=[...$("pick").querySelectorAll(":checked")].map(b=>b.value==="0"?"今日のまとめ":(b.value==="3"?"見逃し配信":labels[+b.value])+"の"+(spanDays===30?"1か月":spanDays+"日")+"分").join(" ＋ ");
+  $("chosen").textContent=chartShareStart!==null?"締め切りガント "+mdBoard(chartShareStart)+" 〜 "+mdBoard(chartShareStart+6*DAY):[...$("pick").querySelectorAll(":checked")].map(b=>b.value==="0"?"今日のまとめ":(b.value==="3"?"見逃し配信":labels[+b.value])+"の"+(spanDays===30?"1か月":spanDays+"日")+"分").join(" ＋ ");
   const pages=models(now);
   if(!pages.length)throw Error("画像の種類を選んでください");
   msg.textContent="画像を準備しています…";
@@ -1302,16 +1314,22 @@ async function paintShare(){
    const link=el("a",null,(i+1)+"枚目を保存"),img=el("img"),url=URL.createObjectURL(file);
    urls.push(url);img.src=url;img.alt=pages[i].title;link.href=url;link.download=file.name;$("previews").append(img,link)
   });
-  const message="MAZZEL　"+[...new Set(pages.map(m=>m.title))].join("・")+"\nhttps://rikomuze.github.io/muze-tool-box/deadline-board/";
+  const message="MAZZEL　"+(chartShareStart!==null?"締め切りガント "+mdBoard(chartShareStart)+"〜"+mdBoard(chartShareStart+6*DAY):[...new Set(pages.map(m=>m.title))].join("・"))+"\nhttps://rikomuze.github.io/muze-tool-box/deadline-board/";
   $("shareX2").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(message);
   $("shareTextOnly").hidden=false;msg.textContent=files.length+"枚の画像を作成しました。個人の予定や記録は含まれません。";
   $("shareNative").hidden=!navigator.share||!navigator.canShare?.({files});$("manualX").open=$("shareNative").hidden;$("shareSave").disabled=false;$("shareSave").textContent=files.length>1?"全"+files.length+"枚を保存":"画像を保存"
  }catch(e){if(g===generation)msg.textContent=e.message}
 }
-function openShare(){
+function openShare(){openShareFor(null)}
+function openChartShare(start){openShareFor(start)}
+function openShareFor(start){
+ chartShareStart=start;
+ const chartOnly=start!==null;
  $("manualX").open=false;
  spanDays=7;ranges($("period"));$("shareSettings").open=false;
- $("pick").querySelectorAll("input").forEach((b,k)=>b.checked=k===0||k===3);
+ $("shareSettings").hidden=chartOnly;
+ $("shareH").textContent=chartOnly?"ガントをシェア":"Xにシェア";
+ $("pick").querySelectorAll("input").forEach((b,k)=>b.checked=chartOnly?k===2:k===0||k===3);
  $("shareApp").checked=$("shareDue").checked=true;
  $("shareDlg").showModal();lockPage();$("shareDlg").querySelector(".sheet").scrollTop=0;paintShare()}
 async function shareNative(){
