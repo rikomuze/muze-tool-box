@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T03:36:59.746Z",
+  "updatedAt": "2026-12-26T22:02:58.916Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1152,7 +1152,7 @@
       "url": "https://radiko.jp/mobile/events/14380559?play=auto",
       "source": "TBSラジオ・radiko",
       "note": "「目指せ47都道府県！日本列島リスナー生電話SP」。RAN・RYUKIは22:00からと23時台に生出演。",
-      "officialUrl": "https://www.tbsradio.jp/talk/"
+      "officialUrl": "https://www.youtube.com/watch?v=V-jDeofSWh0"
     },
     {
       "id": "app-20261222-premier-melodix-year-end",
@@ -1382,7 +1382,7 @@
       "station": "NHK-FM",
       "start": "2026-12-31T10:15:00+09:00",
       "airEnd": "2026-12-31T11:00:00+09:00",
-      "url": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/",
+      "url": "https://radiko.jp/mobile/events/14424827?play=auto",
       "note": "11/23放送回の再放送。",
       "source": "NHK MUSIC公式X・radiko番組表"
     },
@@ -1450,6 +1450,19 @@
       "url": "https://x.com/mazzel_official/status/2134136149476282855",
       "note": "内容・公開先は未発表。",
       "source": "MAZZEL公式 CONTENTS CALENDAR"
+    },
+    {
+      "id": "app-20270102-talkabout-kairyu",
+      "short": "TALK ABOUT（KAIRYU）",
+      "title": "TBSラジオ「TALK ABOUT」KAIRYU（MC・スペシャルライブ）",
+      "media": "radio",
+      "station": "TBSラジオ",
+      "start": "2027-01-02T22:00:00+09:00",
+      "airEnd": "2027-01-02T23:30:00+09:00",
+      "url": "https://bangumi.org/radio_events/r_14415780",
+      "officialUrl": "https://www.tbsradio.jp/talk/",
+      "note": "新年特別企画「2027年注目のNEWアーティスト」。23時台にKAIRYUのスペシャルライブ。",
+      "source": "TBSラジオ・Gガイド番組表"
     }
   ]
 }
