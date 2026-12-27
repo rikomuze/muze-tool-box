@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T10:43:29.458Z",
+  "updatedAt": "2026-12-27",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1464,6 +1464,19 @@
       "officialUrl": "https://www.tbsradio.jp/talk/",
       "note": "新年特別企画「2027年注目のNEWアーティスト」。23時台にKAIRYUのスペシャルライブ。",
       "source": "TBSラジオ・Gガイド番組表"
+    },
+    {
+      "id": "app-20270109-talkabout-kairyu",
+      "short": "TALK ABOUT（KAIRYU）",
+      "title": "TBSラジオ「TALK ABOUT」KAIRYU（MC）",
+      "media": "radio",
+      "station": "TBSラジオ",
+      "start": "2027-01-09T22:00:00+09:00",
+      "airEnd": "2027-01-09T23:30:00+09:00",
+      "url": "https://www.tbsradio.jp/talk/",
+      "officialUrl": "https://starglow.tokyo/news/media/1701/",
+      "note": "ゲスト：STARGLOWのKANON・GOICHI（生出演）。",
+      "source": "STARGLOW公式・TBSラジオ"
     }
   ]
 }
