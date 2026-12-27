@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1477,6 +1477,19 @@
       "officialUrl": "https://starglow.tokyo/news/media/1701/",
       "note": "ゲスト：STARGLOWのKANON・GOICHI（生出演）。",
       "source": "STARGLOW公式・TBSラジオ"
+    },
+    {
+      "id": "app-20261228-zip-mazzel",
+      "short": "ZIP! エンタメアワード（MAZZEL）",
+      "title": "日本テレビ「ZIP!」エンタメアワード2026（MAZZEL）",
+      "media": "tv",
+      "station": "日本テレビ",
+      "start": "2026-12-28T05:50:00+09:00",
+      "airEnd": "2026-12-28T09:00:00+09:00",
+      "url": "https://www.ntv.co.jp/zip/",
+      "officialUrl": "https://bangumi.org/tv_events/AmewQQMAUAM",
+      "note": "2026年のエンタメ取材を振り返る企画。番組内でMAZZELを紹介予定。",
+      "source": "日本テレビ・Gガイド番組表・ZIP!公式X"
     }
   ]
 }
