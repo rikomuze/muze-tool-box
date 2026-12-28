@@ -1173,9 +1173,10 @@
       "station": "日本テレビ系",
       "start": "2026-12-28T18:00:00+09:00",
       "url": "https://www.ntv.co.jp/music-award/",
-      "note": "MAZZELの出演は18時台。番組放送は17:30〜22:54。",
-      "source": "日本テレビ 番組公式タイムテーブル",
-      "airEnd": "2026-12-28T22:54:00+09:00"
+      "note": "18時台に「BANQUET BANG」披露。\n番組全体は17:30〜22:54。",
+      "source": "日テレ番組公式・MAZZEL公式・TVer",
+      "officialUrl": "https://tver.jp/episodes/epgh7lugow",
+      "xUrl": "https://x.com/mazzel_official/status/2137480773330727142"
     },
     {
       "id": "app-20270103-premier-melodix-sp-2027",
@@ -1348,10 +1349,10 @@
       "station": "日本テレビ系",
       "start": "2026-12-28T19:00:00+09:00",
       "url": "https://www.ntv.co.jp/music-award/",
-      "note": "19時台の特別企画。Travis Japan・BE:FIRSTの選抜メンバーと共演。\n19時台に3組のオールラインナップも予定。\n番組全体は17:30〜22:54。",
-      "source": "日本テレビ 番組公式・マイナビニュース",
-      "officialUrl": "https://www.ntv.co.jp/music-award/",
-      "airEnd": "2026-12-28T22:54:00+09:00"
+      "note": "選抜4名が「Smooth Criminal」、Travis Japan・BE:FIRST・MAZZELの3組が「Bad」で共演。\n番組全体は17:30〜22:54。",
+      "source": "日テレ番組公式・MAZZEL公式・TVer",
+      "officialUrl": "https://tver.jp/episodes/epa7xppsk8",
+      "xUrl": "https://x.com/mazzel_official/status/2137417543854031003"
     },
     {
       "id": "app-20270115-bmsg-fes26-primevideo",
@@ -1423,14 +1424,15 @@
     },
     {
       "id": "app-20261228-contents-calendar",
-      "short": "MAZZEL コンテンツ公開予定（詳細未発表）",
-      "title": "MAZZEL 年末年始コンテンツ公開予定",
+      "short": "BANQUET BANG ライブ映像公開（MAZZEL）",
+      "title": "MAZZEL / BANQUET BANG -from MAZZEL 1st Arena Tour 2026 “Shall we hit the Banquet?”-",
       "media": "stream",
-      "station": "公開先未発表",
+      "station": "YouTube",
       "start": "2026-12-28T17:00:00+09:00",
-      "url": "https://x.com/mazzel_official/status/2134136149476282855",
-      "note": "内容・公開先は未発表。",
-      "source": "MAZZEL公式 CONTENTS CALENDAR"
+      "url": "https://youtu.be/KlvNhm6oF3Q",
+      "note": "2027/1/13発売のライブ映像作品収録。",
+      "source": "MAZZEL公式X",
+      "xUrl": "https://x.com/mazzel_official/status/2137458782133277129"
     },
     {
       "id": "app-20270101-contents-calendar",
@@ -1452,7 +1454,8 @@
       "start": "2027-01-02T21:00:00+09:00",
       "url": "https://www.youtube.com/@mazzel_official",
       "note": "プレミア公開。",
-      "source": "MAZZEL公式週間スケジュール"
+      "source": "MAZZEL公式週間スケジュール",
+      "xUrl": "https://x.com/mazzel_official/status/2137417345916445049"
     },
     {
       "id": "app-20270102-talkabout-kairyu",
