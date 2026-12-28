@@ -1174,7 +1174,8 @@
       "start": "2026-12-28T18:00:00+09:00",
       "url": "https://www.ntv.co.jp/music-award/",
       "note": "MAZZELの出演は18時台。番組放送は17:30〜22:54。",
-      "source": "日本テレビ 番組公式タイムテーブル"
+      "source": "日本テレビ 番組公式タイムテーブル",
+      "airEnd": "2026-12-28T22:54:00+09:00"
     },
     {
       "id": "app-20270103-premier-melodix-sp-2027",
@@ -1349,7 +1350,8 @@
       "url": "https://www.ntv.co.jp/music-award/",
       "note": "19時台の特別企画。Travis Japan・BE:FIRSTの選抜メンバーと共演。\n19時台に3組のオールラインナップも予定。\n番組全体は17:30〜22:54。",
       "source": "日本テレビ 番組公式・マイナビニュース",
-      "officialUrl": "https://www.ntv.co.jp/music-award/"
+      "officialUrl": "https://www.ntv.co.jp/music-award/",
+      "airEnd": "2026-12-28T22:54:00+09:00"
     },
     {
       "id": "app-20270115-bmsg-fes26-primevideo",
@@ -1443,14 +1445,14 @@
     },
     {
       "id": "app-20270102-contents-calendar",
-      "short": "MAZZEL コンテンツ公開予定（詳細未発表）",
-      "title": "MAZZEL 年末年始コンテンツ公開予定",
+      "short": "MAZZEL ROOM プレミア公開（MAZZEL）",
+      "title": "MAZZEL ROOM #まぜべや プレミア公開（MAZZEL）",
       "media": "stream",
-      "station": "公開先未発表",
+      "station": "YouTube",
       "start": "2027-01-02T21:00:00+09:00",
-      "url": "https://x.com/mazzel_official/status/2134136149476282855",
-      "note": "内容・公開先は未発表。",
-      "source": "MAZZEL公式 CONTENTS CALENDAR"
+      "url": "https://www.youtube.com/@mazzel_official",
+      "note": "プレミア公開。",
+      "source": "MAZZEL公式週間スケジュール"
     },
     {
       "id": "app-20270102-talkabout-kairyu",
@@ -1497,10 +1499,23 @@
       "title": "FOD「有野屋書店2号店」第4回 無料配信開始（EIKI）",
       "media": "stream",
       "station": "FOD",
-      "start": "2026-12-28",
+      "start": "2026-12-28T12:00:00+09:00",
       "url": "https://fod.fujitv.co.jp/title/502r/502r110006/",
       "note": "ゲスト：髙橋大翔。",
-      "source": "FOD公式作品ページ"
+      "source": "FOD公式・MAZZEL公式"
+    },
+    {
+      "id": "app-20270101-radio-de-hajimaru-2027",
+      "short": "ラジオで始まる2027（RYUKI・HAYATO）",
+      "title": "NHKラジオ「ラジオで始まる2027」午後1時台（RYUKI・HAYATO）",
+      "media": "radio",
+      "station": "NHK AM",
+      "start": "2027-01-01T13:05:00+09:00",
+      "airEnd": "2027-01-01T13:55:00+09:00",
+      "url": "https://radiko.jp/mobile/events/14430361?play=auto",
+      "officialUrl": "https://www.nhk.jp/p/rs/STREQRD2ZT/",
+      "note": "コメント出演。番組全体は7:20〜14:55。",
+      "source": "NHK番組表・radiko・MAZZEL公式週間スケジュール"
     }
   ]
 }
