@@ -1113,7 +1113,7 @@
       "start": "2027-01-08T18:00:00+09:00",
       "end": "2027-01-17T23:59:00+09:00",
       "url": "https://fukuokamusic-fes.com/2027/app/index.html",
-      "note": "各種先行購入者・ダイヤモンドシートも申込必須。\n公式アプリから購入者・同行者それぞれ申込。",
+      "note": "先行購入者対象。ダイヤモンドシートも申込必須。\n購入者・同行者それぞれ申込。一緒に観覧する場合は希望アーティストの順番もそろえる。\n電子券は公式アプリで分配してから申込（同行者がスマホ未所持の場合は専用フォーム）。",
       "source": "福フェス公式"
     },
     {
@@ -1129,7 +1129,7 @@
       "start": "2027-01-15T18:00:00+09:00",
       "end": "2027-01-17T23:59:00+09:00",
       "url": "https://fukuokamusic-fes.com/2027/app/index.html",
-      "note": "対象となる購入期限内に一般発売で購入した方。\n公式アプリから購入者・同行者それぞれ申込。",
+      "note": "対象購入期限内の一般発売購入者。\n購入者・同行者それぞれ申込。一緒に観覧する場合は希望アーティストの順番もそろえる。\n電子券は公式アプリで分配してから申込（同行者がスマホ未所持の場合は専用フォーム）。",
       "source": "福フェス公式"
     },
     {
@@ -1159,6 +1159,34 @@
       "url": "https://fukuokamusic-fes.com/2027/goods/index.html",
       "note": "当日会場受取。アーティストグッズ整理券は別受付。",
       "source": "福フェス公式"
+    },
+    {
+      "id": "ntv-music-award-2026-part1-tver",
+      "short": "今年イチバン聴いた歌 PART1（MAZZEL）",
+      "title": "発表！今年イチバン聴いた歌2026 PART1 TVer見逃し（MAZZEL）",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "start": "2026-12-28",
+      "end": "",
+      "url": "https://tver.jp/episodes/epgh7lugow",
+      "officialUrl": "https://mazzel.tokyo/media/5821/",
+      "note": "「BANQUET BANG」披露。\n配信終了まで1週間以上。",
+      "source": "TVer当該回・MAZZEL公式"
+    },
+    {
+      "id": "ntv-music-award-2026-part4-tver",
+      "short": "今年イチバン聴いた歌 PART4（RAN・SEITO・RYUKI・TAKUTO／MAZZEL）",
+      "title": "発表！今年イチバン聴いた歌2026 PART4 マイケル・ジャクソンSP TVer見逃し（RAN・SEITO・RYUKI・TAKUTO／MAZZEL）",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "start": "2026-12-28",
+      "end": "",
+      "url": "https://tver.jp/episodes/epa7xppsk8",
+      "officialUrl": "https://mazzel.tokyo/media/5821/",
+      "note": "選抜4名「Smooth Criminal」、3組の「Bad」共演。\n配信終了まで1週間以上。",
+      "source": "TVer当該回・MAZZEL公式"
     }
   ]
 }
