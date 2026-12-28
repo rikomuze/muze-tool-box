@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T03:59:08.979Z",
+  "updatedAt": "2026-12-28",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1018,6 +1018,19 @@
       "url": "https://radiko.jp/mobile/events/14361892?play=auto",
       "source": "radiko当該回・公式タイムフリー案内",
       "note": "12/20放送回（19時台の約22分半から）。\n放送から7日間の無料タイムフリー期間。終了時刻不明。\n放送エリア外はエリアフリー対応プランが必要。"
+    },
+    {
+      "id": "arinoya4-20261228-fod",
+      "short": "有野屋書店2号店 第4回 無料配信（EIKI）",
+      "title": "FOD「有野屋書店2号店」第4回 無料配信期限（EIKI）",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "FOD",
+      "addedAt": "2026-12-28",
+      "end": "2027-01-12T23:59:00+09:00",
+      "url": "https://fod.fujitv.co.jp/title/502r/502r110006/",
+      "note": "ゲスト：髙橋大翔。",
+      "source": "FOD公式作品ページ"
     }
   ]
 }
