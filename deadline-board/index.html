@@ -414,6 +414,7 @@ summary{cursor:pointer;padding:13px 0;font-weight:bold;border-top:1px solid #e7d
 #shareDlg #previews{grid-auto-flow:row dense}
 #shareDlg #chosen{color:var(--action);font-size:15px}
 @media(max-width:350px){.top .shareb{font-size:0;gap:0;padding:9px}.gHead button{font-size:12px}}
+.route-options{display:grid;gap:6px;margin:8px 0 14px}.route-option{text-align:left;padding:9px 12px;border:1px solid #e5d6d0;border-radius:10px;background:#fffaf6;font:inherit;color:inherit;overflow-wrap:anywhere}.route-option[aria-pressed="true"]{border-color:#b73960;background:#fff0ed}.route-option small{display:block;font-size:11px;color:#756863;margin-top:3px}.gCell.bar.ends.still:before{right:0}.route-continues{position:absolute;right:1px;top:50%;transform:translateY(-50%);color:var(--cap);font-weight:bold}.gName small{overflow-wrap:anywhere}
 </style><style>#manualX{order:2}#manualX[open] summary{margin-bottom:4px}#manualX #shareSave{width:100%;margin-bottom:9px}#shareDlg .share-acts{gap:4px}#timeline .gHead{padding-top:2px}#timeline button.gRow{min-height:54px}.event em{overflow-wrap:anywhere}</style></head>
 <body>
 <div class="wrap">
@@ -611,6 +612,43 @@ function left(ms){const d=ms-Date.now();if(isNaN(d)||d<0)return{t:"",u:false,d};
 const toIn=s=>{const ms=ts(s);if(isNaN(ms))return"";const j=jst(ms);return`${dayKey(ms)}T${j.h}:${j.mi}`};
 const fromIn=v=>v?v+":00+09:00":"";
 const nameOf=it=>it.short||it.title||"(無題)";
+// 同じ公演・同種の並行受付。個々のID・期日・申込記録は変更しない。
+const routeSets=[
+ ["fukuoka-general","福フェス 一般発売",[
+  ["fukuoka-music-fes-2027-general-eplus","イープラス"],["fukuoka-music-fes-2027-general-pia","ぴあ"],["fukuoka-music-fes-2027-general-lawson","ローチケ"]]],
+ ["central-member","CENTRAL27 光回線会員先行",[
+  ["central27-all-access-nuro-lottery","NURO 光"],["central27-all-access-sonet-lottery","So-net 光"]]],
+ ["piafes-parallel","ぴあふぇす沖縄 先行",[
+  ["piafes-okinawa-2027-official-lottery","オフィシャル"],["piafes-okinawa-2027-app-lottery","ぴあアプリ"]]]
+];
+const routeIndex=new Map(routeSets.flatMap(([key,title,routes])=>routes.map(([id,label])=>[id,{key,title,label}])));
+function routeGroup(it){
+ if(it._custom)return null;
+ return it.parallelGroup&&it.parallelTitle&&it.parallelRoute?{key:it.parallelGroup,title:it.parallelTitle,label:it.parallelRoute}:routeIndex.get(it.id)||null;
+}
+function relatedRoutes(it){
+ const g=routeGroup(it);return g?items.filter(x=>routeGroup(x)?.key===g.key):[];
+}
+function groupedRows(list,keyFn=x=>routeGroup(x)?.key){
+ const groups=new Map(),rows=[];
+ for(const a of list){
+  const g=routeGroup(a),key=g&&keyFn(a);
+  if(!key){rows.push({a,routes:[a]});continue}
+  let row=groups.get(key);
+  if(!row){row={a,routes:[],group:g};groups.set(key,row);rows.push(row)}
+  row.routes.push(a)
+ }
+ return rows
+}
+function routeSummary(routes){
+ const dates=new Map();
+ for(const a of routes){
+  const date=a.end?fmt(a.end):a.endsOnSellout?"売り切れ次第終了":"未定";
+  if(!dates.has(date))dates.set(date,[]);
+  dates.get(date).push(routeGroup(a)?.label||nameOf(a))
+ }
+ return [...dates].map(([d,labels])=>labels.join("・")+" "+d).join("\n")
+}
 
 /* カレンダーに追加（.ics / Googleカレンダー） */
 const ALARMS={eve20:"前日20時",morn9:"当日の朝9時",h3:"3時間前",h1:"1時間前"};
@@ -815,8 +853,13 @@ function card(it,kind){
   else st.append(el("b",null,"?"));
   // middle
   const m=el("button","mid");m.type="button";m.setAttribute("aria-label",`${nameOf(it)} の詳細`);
-  m.append(titleParts(it));
+  const group=routeGroup(it),routeCard=active&&group&&relatedRoutes(it).length>1;
+  if(routeCard)m.append(el("b","ttl",group.title));else m.append(titleParts(it));
   const sub=el("span","sub");
+  if(routeCard){
+    const sameDay=relatedRoutes(it).filter(r=>r.end===it.end&&["before","undecided"].includes(info(r).sub));
+    sub.append(el("span","ks",kind==="end"?sameDay.map(r=>routeGroup(r).label).join("・"):group.label+"ほか"))
+  }
   if(active){
     if(it.endsOnSellout&&!it.end)sub.append(el("span","cd","売り切れ次第終了"));
     else if(!isNaN(startMs)&&startMs>now)sub.append(el("span","cd",`${md(it.start)}から`));
@@ -835,13 +878,14 @@ function card(it,kind){
   const sb=null;
   // 右側：カレンダーの印（押すと今と同じくわしくシートを開いて、カレンダー欄まで送る）と、記録のボタン
   const acts=actionsFor(it,i),side=el("div","side");
-  if(canCal(it,i)){
+  if(canCal(it,i)&&!routeCard){
     const cb=el("button","calb");cb.type="button";cb.setAttribute("aria-label",`${nameOf(it)} をカレンダーに追加`);
     cb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.2v4.6M9.7 15.5h4.6"/></svg>';
     cb.onclick=e=>{e.stopPropagation();openDetail(it);requestAnimationFrame(()=>{const sh=$("detailBody"),b=sh.querySelector(".calbox");$("detail").scrollTop=0;if(b)sh.scrollTop=Math.max(0,b.offsetTop-sh.clientHeight/2+b.offsetHeight/2)})};
     side.append(cb);
   }
-  if(acts.length){const a=el("div","act"+(acts.length>1?" two":""));acts.forEach(x=>a.append(pbtn(x,it)));side.append(a)}
+  if(routeCard){const a=el("button","pb","受付選択");a.type="button";a.onclick=()=>openDetail(it);side.append(a)}
+  else if(acts.length){const a=el("div","act"+(acts.length>1?" two":""));acts.forEach(x=>a.append(pbtn(x,it)));side.append(a)}
   c.append(side);
   if(sb){sb.classList.add("row");c.append(sb);c.classList.add("has-steps")}
   return c;
@@ -907,7 +951,16 @@ function renderCal(all){
   dl.append(el("h3",null,`${sj.m}/${sj.d}（${sj.w}）${selDay===todayK?" 今日":""}`));
   const evs=map.get(selDay)||[];
   if(!evs.length)dl.append(el("div","empty","この日はなにもないよ"));
-  evs.forEach(e=>dl.append(e.kind==="air"?calendarAirRow(e.it):card(e.it,e.kind)));
+  const same=new Set();
+  evs.forEach(e=>{
+   if(e.kind==="air"){dl.append(calendarAirRow(e.it));return}
+   const g=routeGroup(e.it);
+   const plain=e.it._i.sub==="undecided"||e.it._i.sub==="before";
+   const key=plain&&g?g.key+"|"+e.kind+"|"+e.ms:null;
+   if(key&&same.has(key))return;
+   if(key)same.add(key);
+   dl.append(card(e.it,e.kind))
+  });
   if(loaded&&!gotAir)dl.append(el("p","src","出演情報を読み込めませんでした。再読み込みしてください。"));
 }
 function calendarAirRow(a){
@@ -1196,7 +1249,7 @@ function drawPage(model,index,total,pic,now){
     const left=Math.max(174,pos(r.from));rect(left,cy-5,Math.max(1,right-left),10,continues?"#bde1d6":"#f1bdcc")
    }
    if(continues)text(452,cy,"›",24,800,teal,"center");
-   else{x.beginPath();x.arc(right,cy,5,0,Math.PI*2);x.fillStyle=rose;x.fill()}
+   for(const m of r.ends||[until])if(m>=start&&m<end){x.beginPath();x.arc(pos(m),cy,5,0,Math.PI*2);x.fillStyle=rose;x.fill()}
   }
   rect(20,r.y+r.height-1,440,.8,"#e6ded7")
  }
@@ -1213,8 +1266,16 @@ function barFrom(a){
  const added=ts(a.addedAt);if(Number.isFinite(added))return added;
  const own=a._custom&&/^my-([0-9a-z]{8})$/.exec(a.id);return own?parseInt(own[1],36):NaN
 }
+function chartRows(list,start,end){
+ const visible=list.filter(a=>dueMs(a)>=start&&!(barFrom(a)>=end)&&Number.isFinite(dueMs(a))).sort(by("end"));
+ return groupedRows(visible).map(({a,routes,group})=>{
+  const starts=routes.map(barFrom).filter(Number.isFinite);
+  const from=starts.length?Math.min(...starts):NaN,until=Math.max(...routes.map(dueMs));
+  return {a,routes,group,name:group?group.title:nameOf(a).replace(/（MAZZEL）$/,"").replace("LINE先行","\nLINE先行"),from,until,ends:[...new Set(routes.map(dueMs))],sub:group?routeSummary(routes):(a.start&&ts(a.start)>=start?stampBoard(ts(a.start))+" 〜 ":"")+"〆 "+dueStamp(a)}
+ })
+}
 function chartPages(list,start,end){
- const rows=list.filter(a=>dueMs(a)>=start&&!(barFrom(a)>=end)&&Number.isFinite(dueMs(a))).sort(by("end")).map(a=>({a,name:nameOf(a).replace(/（MAZZEL）$/,"").replace("LINE先行","\nLINE先行"),from:barFrom(a),until:dueMs(a),sub:(a.start&&ts(a.start)>=start?stampBoard(ts(a.start))+" 〜 ":"")+"〆 "+dueStamp(a)}));
+ const rows=chartRows(list,start,end);
  return layout(rows,true).map(page=>({page,start,end,chart:true,title:labels[2],due:true}))
 }
 function renderChart(all){
@@ -1229,7 +1290,7 @@ function renderChart(all){
  }
  if(!loaded){host.append(el("p",null,"読み込み中…"));return}
  if(!gotDue)host.append(el("p",null,"共通の締め切りを取得できませんでした"));
- const list=all.filter(a=>dueMs(a)>=start&&!(barFrom(a)>=end)&&Number.isFinite(dueMs(a))).sort((a,b)=>dueMs(a)-dueMs(b));
+ const list=chartRows(all,start,end);
  const win=el("div","scrollGrid"),head=el("div","gRow gHead");
  win.style.setProperty("--days",n);
  host.append(el("strong","gDates",mdBoard(start)+" 〜 "+mdBoard(end-DAY)),el("p","gNote","日付を押すとカレンダーを開きます"),win);
@@ -1243,16 +1304,18 @@ function renderChart(all){
   c.append(el("small",null,j.w));head.append(c)
  }
  win.append(head);
- for(const a of list){
-  const btn=el("button","gRow"),name=el("span","gName",parts(a)[0].replace(/\s+(見逃し|アーカイブ)$/,"")),until=dueMs(a),from=barFrom(a);
+ for(const {a,routes,group,name:label,from,until,ends,sub} of list){
+  const btn=el("button","gRow"),name=el("span","gName",group?label:parts(a)[0].replace(/\s+(見逃し|アーカイブ)$/,""));
   if(["watch","listen"].includes(flowOf(a)))btn.classList.add("replay");
-  btn.setAttribute("aria-label",nameOf(a)+" 〆 "+dueStamp(a));
-  name.append(el("small",null,(a._custom?"自分 · ":"")+(btn.classList.contains("replay")?kindOf(a).l+" ":"〆 ")+jst(until).m+"/"+jst(until).d+(isD(a.end)?"":" "+hm(until))));
+  btn.setAttribute("aria-label",group?label+" "+sub.replace(/\n/g,"、"):nameOf(a)+" 〆 "+dueStamp(a));
+  if(group){for(const line of sub.split("\n"))name.append(el("small",null,line))}
+  else name.append(el("small",null,(a._custom?"自分 · ":"")+(btn.classList.contains("replay")?kindOf(a).l+" ":"〆 ")+jst(until).m+"/"+jst(until).d+(isD(a.end)?"":" "+hm(until))));
   btn.append(name);btn.onclick=()=>openDetail(a);
   for(let i=0;i<n;i++){
    const m=start+i*DAY,cell=el("span","gCell "+cols[i]);cell.setAttribute("aria-hidden","true");
-   if(from<m+DAY&&until>=m)cell.classList.add("bar");if(i===6&&until>=end)cell.classList.add("continues");
-   if(dayStart(until)===m)cell.classList.add("ends");
+   if(from<m+DAY&&until>=m)cell.classList.add("bar");
+   if(ends.some(t=>dayStart(t)===m)){cell.classList.add("ends");if(until>=m+DAY)cell.classList.add("still")}
+   if(i===6&&until>=end){if(cell.classList.contains("ends"))cell.append(el("span","route-continues","›"));else cell.classList.add("continues")}
    btn.append(cell)
   }
   win.append(btn)
@@ -1503,6 +1566,19 @@ function openDetail(it,fromDeadline=false){openId=it.id;openFromDeadline=fromDea
 function fillDetail(it){
   const i=info(it),[,sc,lab]=look(it,i),B=$("detailBody"),now=Date.now();B.textContent="";
   const mr=el("div","meta-row");mr.append(el("span","stamp "+sc,lab));if(it.tag)mr.append(el("span","tagt",it.tag));mr.append(el("span","tagt",flowOf(it)==="entry"?"全員もらえる（抽選なし）":flowOf(it)==="buy"&&it.category==="ticket"?"先着（抽選なし）":CATS[it.category]||""));if(it._custom)mr.append(el("span","tagt","・自分で追加"));B.append(mr);
+  const group=routeGroup(it),routes=relatedRoutes(it);
+  if(group&&routes.length>1){
+   B.append(el("h3",null,group.title));
+   const box=el("div","route-options");
+   box.append(el("p","src","受付ごとに締切・申込記録を確認できます。"));
+   for(const r of routes){
+    const label=routeGroup(r).label,ri=info(r),b=el("button","route-option",label+"　"+(r.end?"〆 "+dueStamp(r):"締切未定"));
+    b.type="button";b.setAttribute("aria-pressed",String(r.id===it.id));
+    b.append(el("small",null,look(r,ri)[2]+(r.resultAt?" ／ 当落 "+fmt(r.resultAt):"")));
+    b.onclick=()=>openDetail(r,openFromDeadline);box.append(b)
+   }
+   B.append(box)
+  }
   B.append(el("h3",null,it.title||nameOf(it)));
   if(i.ph!=="pass")B.append(stepBar(it,i,true));
   const tl=el("ol","tl"),steps=[];
