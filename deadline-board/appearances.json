@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T14:02:59.888Z",
+  "updatedAt": "2026-12-30T04:07:18.887Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1532,6 +1532,58 @@
       "officialUrl": "https://www.mtvjapan.com/music/programs/202612-094",
       "note": "独占インタビューとライブ映像。",
       "source": "MTV公式・放送局公式番組表（Gガイド）"
+    },
+    {
+      "id": "app-20270104-musicline-encore",
+      "short": "ミュージックライン アンコールSP（RAN・TAKUTO）",
+      "title": "NHK-FM「ミュージックライン」もう一度聴きたい！アンコールSP BE:FIRST（DJ：RAN・TAKUTO／ゲスト：SHUNTO・JUNON）",
+      "media": "radio",
+      "station": "NHK-FM",
+      "start": "2027-01-04T21:45:00+09:00",
+      "airEnd": "2027-01-04T22:30:00+09:00",
+      "url": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/episode/re/PWCK9B327W/",
+      "officialUrl": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/schedule/",
+      "note": "7/14放送回のアンコール。",
+      "source": "NHK公式番組表・エピソード情報"
+    },
+    {
+      "id": "app-20270105-am-musicline-encore",
+      "short": "ミュージックライン アンコールSP（RAN・TAKUTO）",
+      "title": "NHK-FM「ミュージックライン」もう一度聴きたい！アンコールSP BE:FIRST（DJ：RAN・TAKUTO／ゲスト：SHUNTO・JUNON）",
+      "media": "radio",
+      "station": "NHK-FM",
+      "start": "2027-01-05T10:15:00+09:00",
+      "airEnd": "2027-01-05T11:00:00+09:00",
+      "url": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/episode/re/PWCK9B327W/",
+      "officialUrl": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/schedule/",
+      "note": "7/14放送回のアンコールの再放送。",
+      "source": "NHK公式番組表・エピソード情報"
+    },
+    {
+      "id": "app-20270105-pm-musicline-encore",
+      "short": "ミュージックライン アンコールSP（EIKI・HAYATO）",
+      "title": "NHK-FM「ミュージックライン」もう一度聴きたい！アンコールSP モナキ（DJ：EIKI・HAYATO／ゲスト：じん・ケンケン）",
+      "media": "radio",
+      "station": "NHK-FM",
+      "start": "2027-01-05T21:45:00+09:00",
+      "airEnd": "2027-01-05T22:30:00+09:00",
+      "url": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/episode/re/RTFGRBP871/",
+      "officialUrl": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/schedule/",
+      "note": "6/22放送回のアンコール。",
+      "source": "NHK公式番組表・エピソード情報"
+    },
+    {
+      "id": "app-20270106-musicline-encore",
+      "short": "ミュージックライン アンコールSP（EIKI・HAYATO）",
+      "title": "NHK-FM「ミュージックライン」もう一度聴きたい！アンコールSP モナキ（DJ：EIKI・HAYATO／ゲスト：じん・ケンケン）",
+      "media": "radio",
+      "station": "NHK-FM",
+      "start": "2027-01-06T10:15:00+09:00",
+      "airEnd": "2027-01-06T11:00:00+09:00",
+      "url": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/episode/re/RTFGRBP871/",
+      "officialUrl": "https://www.nhk.jp/p/ml/rs/Z9WGYY3GP5/schedule/",
+      "note": "6/22放送回のアンコールの再放送。",
+      "source": "NHK公式番組表・エピソード情報"
     }
   ]
 }
