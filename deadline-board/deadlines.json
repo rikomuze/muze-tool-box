@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:07:02.231Z",
+  "updatedAt": "2026-12-30T22:04:46.540Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1202,6 +1202,21 @@
       "note": "11/11放送回の再放送。ゲスト：原因は自分にある。小泉光咲・吉澤要人。",
       "source": "NHK公式 らじる★らじる",
       "addedAt": "2026-12-30"
+    },
+    {
+      "id": "musicline-20261230-kouhaku-nhk",
+      "short": "ミュージックライン 紅白SP 聴き逃し（NAOYA・RAN）",
+      "title": "NHK-FM「ミュージックライン」紅白スペシャル 聴き逃し（NAOYA・RAN）",
+      "category": "stream",
+      "flow": "listen",
+      "tag": "らじる★らじる",
+      "start": "",
+      "addedAt": "2026-12-31",
+      "end": "2027-01-06T23:15:00+09:00",
+      "url": "https://www.nhk.or.jp/radio/player/ondemand.html?p=Z9WGYY3GP5_01_4344186&cid=jp-Z9WGYY3GP5",
+      "officialUrl": "https://www.nhk.or.jp/radio/ondemand/detail.html?p=Z9WGYY3GP5_01",
+      "note": "DJ：NAOYA・RAN・譜久村聖。ゲスト：imase・jo0ji。",
+      "source": "NHK公式 らじる★らじる"
     }
   ]
 }
