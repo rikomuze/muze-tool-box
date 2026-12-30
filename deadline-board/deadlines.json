@@ -1195,12 +1195,13 @@
       "category": "stream",
       "flow": "listen",
       "tag": "らじる★らじる",
-      "start": "2026-12-30T11:00:00+09:00",
+      "start": "",
       "end": "2027-01-06T11:00:00+09:00",
       "url": "https://www.nhk.or.jp/radio/player/ondemand.html?p=Z9WGYY3GP5_01_4344148&cid=jp-Z9WGYY3GP5",
       "officialUrl": "https://www.nhk.or.jp/radio/ondemand/detail.html?p=Z9WGYY3GP5_01",
       "note": "11/11放送回の再放送。ゲスト：原因は自分にある。小泉光咲・吉澤要人。",
-      "source": "NHK公式 らじる★らじる"
+      "source": "NHK公式 らじる★らじる",
+      "addedAt": "2026-12-30"
     }
   ]
 }
