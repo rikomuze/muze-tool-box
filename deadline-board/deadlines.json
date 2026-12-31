@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T04:01:25.745Z",
+  "updatedAt": "2026-12-31T13:57:53.801Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1232,6 +1232,20 @@
       "officialUrl": "https://www.nhk.or.jp/radio/ondemand/detail.html?p=Z9WGYY3GP5_01",
       "note": "11/23放送回の再放送。ゲスト：BUDDiiS SHOW・FUMIYA。",
       "source": "NHK公式 らじる★らじる"
+    },
+    {
+      "id": "muzeum-hayato-birthday-20261231-archive",
+      "short": "HAYATO BIRTHDAY アーカイブ（HAYATO・RYUKI）",
+      "title": "12/31 MUZEUM HAYATO BIRTHDAY 生配信（HAYATO・RYUKI）アーカイブ配信期限",
+      "flow": "watch",
+      "category": "stream",
+      "tag": "MUZEUM",
+      "start": "",
+      "addedAt": "2026-12-31",
+      "end": "2027-01-07T23:59:00+09:00",
+      "url": "https://service.bwithu.app/",
+      "note": "MUZEUM会員限定。",
+      "source": "MUZEUM公式アーカイブ案内"
     }
   ]
 }
