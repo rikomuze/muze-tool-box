@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T22:04:46.540Z",
+  "updatedAt": "2026-12-31T04:01:25.745Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1216,6 +1216,21 @@
       "url": "https://www.nhk.or.jp/radio/player/ondemand.html?p=Z9WGYY3GP5_01_4344186&cid=jp-Z9WGYY3GP5",
       "officialUrl": "https://www.nhk.or.jp/radio/ondemand/detail.html?p=Z9WGYY3GP5_01",
       "note": "DJ：NAOYA・RAN・譜久村聖。ゲスト：imase・jo0ji。",
+      "source": "NHK公式 らじる★らじる"
+    },
+    {
+      "id": "musicline-20261231-rebroadcast-nhk",
+      "short": "ミュージックライン 聴き逃し（RYUKI・HAYATO）",
+      "title": "NHK-FM「ミュージックライン」BUDDiiS 再放送 聴き逃し（RYUKI・HAYATO）",
+      "category": "stream",
+      "flow": "listen",
+      "tag": "らじる★らじる",
+      "start": "",
+      "addedAt": "2026-12-31",
+      "end": "2027-01-07T11:00:00+09:00",
+      "url": "https://www.nhk.or.jp/radio/player/ondemand.html?p=Z9WGYY3GP5_01_4344272&cid=jp-Z9WGYY3GP5",
+      "officialUrl": "https://www.nhk.or.jp/radio/ondemand/detail.html?p=Z9WGYY3GP5_01",
+      "note": "11/23放送回の再放送。ゲスト：BUDDiiS SHOW・FUMIYA。",
       "source": "NHK公式 らじる★らじる"
     }
   ]
