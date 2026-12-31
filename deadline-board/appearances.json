@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T03:31:55.239Z",
+  "updatedAt": "2026-12-31T10:42:54.535Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1294,8 +1294,8 @@
       "station": "TBS系",
       "start": "2027-01-01T03:00:00+09:00",
       "url": "https://www.tbs.co.jp/cdtv_livelive/",
-      "note": "「Touch」披露。MAZZELの出演は1/1(金)深夜3時台（目安）。番組全体は12/31(木)23:45〜翌5:00。",
-      "source": "TBS公式タイムテーブル"
+      "note": "「Touch」披露。MAZZELの出演は1/1(金)午前3時台（目安）。番組全体は12/31(木)23:45〜翌5:00。\nTVerリアルタイム配信は休止予定。",
+      "source": "TBS公式タイムテーブル・TVer番組表"
     },
     {
       "id": "app-20261223-seito-birthday-live",
