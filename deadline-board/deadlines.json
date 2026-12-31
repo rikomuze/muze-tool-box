@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T13:57:53.801Z",
+  "updatedAt": "2026-12-31T22:04:16.149Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1246,6 +1246,19 @@
       "url": "https://service.bwithu.app/",
       "note": "MUZEUM会員限定。",
       "source": "MUZEUM公式アーカイブ案内"
+    },
+    {
+      "id": "nonstop-20260609-mazzel-tver",
+      "short": "ノンストップ！ MAZZEL独占取材",
+      "title": "ノンストップ！ MAZZEL独占取材 TVer見逃し",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "addedAt": "2026-12-19T04:02:59Z",
+      "end": "2027-01-02T23:59:00+09:00",
+      "url": "https://tver.jp/episodes/eptg9ah8ag",
+      "note": "6/9(火)放送。アリーナツアーファイナルの取材に未放送インタビューを加えた特別版。",
+      "source": "TVer当該回"
     }
   ]
 }
