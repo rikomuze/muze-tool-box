@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T03:34:13.911Z",
+  "updatedAt": "2027-01-01T03:58:19.220Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1273,6 +1273,20 @@
       "note": "MUZEUM会員対象。各メンバーにつき抽選で1名。\n1人1回限り、重複応募は無効。",
       "resultNote": "賞品発送（2月上旬頃予定）をもって当選発表",
       "source": "MUZEUM公式会員案内"
+    },
+    {
+      "id": "bmsg-new-year-goods-2027",
+      "short": "BMSG New Year Goods 2027",
+      "title": "BMSG New Year Goods 2027 数量限定予約販売（MAZZEL 和装フォトカードほか）",
+      "category": "goods",
+      "flow": "buy",
+      "tag": "BMSG SHOP",
+      "start": "2027-01-02T12:00:00+09:00",
+      "end": "2027-01-08T23:59:00+09:00",
+      "url": "https://bmsg.shop/",
+      "officialUrl": "https://bmsg.tokyo/goods/newyeargoods2027/",
+      "note": "MAZZELの和装フォトカード＋タッセルキーホルダーなど。各商品1人3点まで、数量限定・完売次第終了。\n2月下旬より順次発送予定。",
+      "source": "BMSG公式・BMSG公式プレスリリース"
     }
   ]
 }
