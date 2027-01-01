@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T10:42:54.535Z",
+  "updatedAt": "2027-01-01T14:02:30.873Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1435,14 +1435,15 @@
     },
     {
       "id": "app-20270101-contents-calendar",
-      "short": "MAZZEL コンテンツ公開予定（詳細未発表）",
-      "title": "MAZZEL 年末年始コンテンツ公開予定",
+      "short": "T.O.P アリーナツアー映像公開（MAZZEL）",
+      "title": "MAZZEL / T.O.P -from MAZZEL 1st Arena Tour 2026 “Shall we hit the Banquet?”-",
       "media": "stream",
-      "station": "公開先未発表",
+      "station": "YouTube",
       "start": "2027-01-01T21:00:00+09:00",
-      "url": "https://x.com/mazzel_official/status/2134136149476282855",
-      "note": "内容・公開先は未発表。",
-      "source": "MAZZEL公式 CONTENTS CALENDAR"
+      "url": "https://youtu.be/TLapljXxuQ4",
+      "note": "ライブ映像公開。",
+      "source": "MAZZEL公式YouTube・CONTENTS CALENDAR",
+      "xUrl": "https://x.com/mazzel_official/status/2134136149476282855"
     },
     {
       "id": "app-20270102-contents-calendar",
