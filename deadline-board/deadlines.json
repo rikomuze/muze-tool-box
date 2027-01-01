@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T04:00:50.525Z",
+  "updatedAt": "2027-01-01T14:02:30.873Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1283,9 +1283,9 @@
       "tag": "BMSG SHOP",
       "start": "2027-01-02T12:00:00+09:00",
       "end": "2027-01-08T23:59:00+09:00",
-      "url": "https://bmsg.shop/",
+      "url": "https://bmsg.shop/collections/BMSG/tag-New-Year-Goods-2027",
       "officialUrl": "https://bmsg.tokyo/goods/newyeargoods2027/",
-      "note": "MAZZELの和装フォトカード＋タッセルキーホルダーなど。各商品1人3点まで、数量限定・完売次第終了。\n2月下旬より順次発送予定。",
+      "note": "和装フォトカード＋タッセルキーホルダー（メンバー選択式・税込1,400円）など。\n各商品1人3点まで、数量限定・完売次第終了。2月下旬より順次発送予定。",
       "source": "BMSG公式・BMSG公式プレスリリース"
     },
     {
@@ -1301,6 +1301,20 @@
       "officialUrl": "https://www.tbs.co.jp/cdtv_livelive/data/",
       "note": "「Touch」1:04:22から。\n配信終了まで1週間以上。",
       "source": "TVer当該回・TBS公式"
+    },
+    {
+      "id": "radio-de-hajimaru-20270101-nhk",
+      "short": "ラジオで始まる2027（RYUKI・HAYATO）",
+      "title": "NHKラジオ「ラジオで始まる2027」午後1時台 聴き逃し（RYUKI・HAYATO）",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "らじる★らじる",
+      "start": "2027-01-01",
+      "end": "2027-01-08T13:55:00+09:00",
+      "url": "https://www.nhk.or.jp/radio/player/ondemand.html?p=STREQRD2ZT_01_4344370&cid=jp-STREQRD2ZT",
+      "officialUrl": "https://www.nhk.jp/p/rs/STREQRD2ZT/episode/re/8M71NZYTR6/",
+      "note": "1/1午後1時台の放送。RYUKI・HAYATOが今年の抱負を語る。",
+      "source": "NHK公式・らじる★らじる"
     }
   ]
 }
