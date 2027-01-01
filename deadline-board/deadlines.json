@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T03:58:19.220Z",
+  "updatedAt": "2027-01-01T04:00:50.525Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1287,6 +1287,20 @@
       "officialUrl": "https://bmsg.tokyo/goods/newyeargoods2027/",
       "note": "MAZZELの和装フォトカード＋タッセルキーホルダーなど。各商品1人3点まで、数量限定・完売次第終了。\n2月下旬より順次発送予定。",
       "source": "BMSG公式・BMSG公式プレスリリース"
+    },
+    {
+      "id": "cdtv-countdown-2026-2027-part3-tver",
+      "short": "CDTV年越しSP Part.3（MAZZEL）",
+      "title": "CDTVライブ！ライブ！年越しSP2026→2027 Part.3 TVer見逃し（MAZZEL）",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "addedAt": "2027-01-01",
+      "end": "",
+      "url": "https://tver.jp/episodes/epfblgbo8b",
+      "officialUrl": "https://www.tbs.co.jp/cdtv_livelive/data/",
+      "note": "「Touch」1:04:22から。\n配信終了まで1週間以上。",
+      "source": "TVer当該回・TBS公式"
     }
   ]
 }
