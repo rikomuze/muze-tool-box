@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:04:16.149Z",
+  "updatedAt": "2027-01-01T03:34:13.911Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1259,6 +1259,20 @@
       "url": "https://tver.jp/episodes/eptg9ah8ag",
       "note": "6/9(火)放送。アリーナツアーファイナルの取材に未放送インタビューを加えた特別版。",
       "source": "TVer当該回"
+    },
+    {
+      "id": "muzeum-newyear-card-giveaway-20270105",
+      "short": "MUZEUM 直筆年賀状プレゼント応募",
+      "title": "MUZEUM メンバー直筆年賀状プレゼント応募締切",
+      "category": "event",
+      "flow": "entry",
+      "tag": "MUZEUM",
+      "start": "2027-01-01T12:00:00+09:00",
+      "end": "2027-01-05T23:59:00+09:00",
+      "url": "https://service.bwithu.app/",
+      "note": "MUZEUM会員対象。各メンバーにつき抽選で1名。\n1人1回限り、重複応募は無効。",
+      "resultNote": "賞品発送（2月上旬頃予定）をもって当選発表",
+      "source": "MUZEUM公式会員案内"
     }
   ]
 }
