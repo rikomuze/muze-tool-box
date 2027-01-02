@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:02:30.873Z",
+  "updatedAt": "2027-01-02T14:07:29.134Z",
   "items": [
     {
       "id": "auto-20261013-02",
@@ -1315,6 +1315,33 @@
       "officialUrl": "https://www.nhk.jp/p/rs/STREQRD2ZT/episode/re/8M71NZYTR6/",
       "note": "1/1午後1時台の放送。RYUKI・HAYATOが今年の抱負を語る。",
       "source": "NHK公式・らじる★らじる"
+    },
+    {
+      "id": "dayday-20261209-eiki-nazenaze-tver",
+      "short": "DayDay. ナゼ？ナゼ？（EIKI）",
+      "title": "DayDay. 12/9放送「ナゼ？ナゼ？ 新語『ギュられる』」（EIKI）TVer見逃し",
+      "category": "stream",
+      "flow": "watch",
+      "tag": "TVer",
+      "addedAt": "2027-01-02",
+      "end": "2027-01-09T17:59:00+09:00",
+      "url": "https://tver.jp/episodes/epoxaawsd6",
+      "officialUrl": "https://mazzel.tokyo/media/5799/",
+      "note": "12/9(水)放送の新語特集。",
+      "source": "TVer当該回・日本テレビ系列番組表"
+    },
+    {
+      "id": "muzeum-newyear-digital-membership-card-20270103",
+      "short": "MUZEUM 新年デジタル会員証 対象期限",
+      "title": "MUZEUM「HAPPY NEW YEAR 2027」デジタル会員証プレゼント 対象入会期限",
+      "category": "event",
+      "flow": "entry",
+      "tag": "MUZEUM",
+      "addedAt": "2027-01-02",
+      "end": "2027-01-03T23:59:00+09:00",
+      "url": "https://service.bwithu.app/",
+      "note": "期限までに入会済みの会員が対象。応募不要。",
+      "source": "MUZEUM公式会員案内"
     }
   ]
 }
