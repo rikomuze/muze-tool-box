@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:02:30.873Z",
+  "updatedAt": "2027-01-02T04:03:28.143Z",
   "note": "MAZZELのテレビ・ラジオ・配信の出演。start=放送・配信の開始、airEnd=放送の終了（なければ放送中の表示はしない）。見逃し・聴き逃しの期限は deadlines.json に入れる。",
   "items": [
     {
@@ -1447,14 +1447,14 @@
     },
     {
       "id": "app-20270102-contents-calendar",
-      "short": "MAZZEL ROOM プレミア公開（MAZZEL）",
-      "title": "MAZZEL ROOM #まぜべや プレミア公開（MAZZEL）",
+      "short": "まぜべや Ep.80 新年書き初め（MAZZEL）",
+      "title": "Ep.80 | 【新年2027】ドームツアーを成功させるぞ！今年の目標を書き初め！[MAZZEL ROOM #まぜべや]（MAZZEL）",
       "media": "stream",
       "station": "YouTube",
       "start": "2027-01-02T21:00:00+09:00",
-      "url": "https://www.youtube.com/@mazzel_official",
+      "url": "https://youtu.be/ZJUpG9xJmUU",
       "note": "プレミア公開。",
-      "source": "MAZZEL公式週間スケジュール",
+      "source": "MAZZEL公式YouTube・公式週間スケジュール",
       "xUrl": "https://x.com/mazzel_official/status/2137417345916445049"
     },
     {
